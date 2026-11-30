@@ -30,7 +30,7 @@ head:
   [iPhone 与 iPad](/zh/guide/ios#确认设置已经生效)、[Mac](/zh/guide/macos#确认设置已经生效)
   指南的“确认设置已经生效”。
 - **Fallback 组**：你在 Fallback 组里固定选中的节点改名或被删掉后，会改用第一个能用的
-  节点；那个节点回来后，又会换回你选的。详见[代理组](./proxy-groups)。
+  节点；那个节点回来后，又会换回你选的。详见[策略组](./proxy-groups)。
 - **大型模块**：规则很多的大型模块不再因为内存不够而断开；模块对 IPv6 网站也会生效。
   详见[模块与 HTTPS 解密](/zh/guide/modules)。
 - **更稳定**：Mac 长时间开着时更省内存；流量统计里，直连的流量不再算进代理；修好了
@@ -58,7 +58,7 @@ head:
   网络，Clash 支持的协议由此增至 24 种。iPhone、iPad 与 Apple TV 会保留 EasyTier
   节点，但拒绝经过它的连接。详见[协议清单](/zh/guide/protocols)。
 - **负载均衡按用户固定出口**：`load-balance` 组可以用 `hash-key: in-user` 让同一个
-  入站认证用户始终使用同一个出口。详见[代理组](./proxy-groups)。
+  入站认证用户始终使用同一个出口。详见[策略组](./proxy-groups)。
 - **终端操控**：Clash Mac 版内置 [clash-cli](/zh/guide/clash-cli)，可以在终端里查看
   和操控 Clash。
 
@@ -73,9 +73,9 @@ head:
   <a href="/zh/guide/config/inbounds"><strong>入站</strong><span>代理端口、TUN 与 listeners</span></a>
   <a href="/zh/guide/config/proxies"><strong>出站代理</strong><span>节点类型与协议参数</span></a>
   <a href="/zh/guide/config/proxy-providers"><strong>代理集合</strong><span>加载和更新节点资源</span></a>
-  <a href="/zh/guide/config/proxy-groups"><strong>代理组</strong><span>手动选择与自动切换</span></a>
+  <a href="/zh/guide/config/proxy-groups"><strong>策略组</strong><span>手动选择与自动切换</span></a>
   <a href="/zh/guide/config/rules"><strong>路由规则</strong><span>按条件选择流量出口</span></a>
-  <a href="/zh/guide/config/rule-providers"><strong>规则集合</strong><span>加载和更新规则资源</span></a>
+  <a href="/zh/guide/config/rule-providers"><strong>规则集</strong><span>加载和更新规则资源</span></a>
   <a href="/zh/guide/config/sub-rules"><strong>子规则</strong><span>组织可引用的规则</span></a>
   <a href="/zh/guide/config/tunnels"><strong>流量隧道</strong><span>端口转发</span></a>
   <a href="/zh/guide/config/ntp"><strong>NTP</strong><span>协议时间同步</span></a>

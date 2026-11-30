@@ -1,10 +1,10 @@
 ---
-title: 代理组
+title: 策略组
 ---
 
-# 代理组
+# 策略组
 
-代理组把节点组合成一个出口，路由规则引用组名。下面的 `Proxy` 让你手动选择自动测速组或直连；`Subscription` 需要在[代理集合](./proxy-providers)中定义。
+策略组把节点组合成一个出口，路由规则引用组名。下面的 `Proxy` 让你手动选择自动测速组或直连；`Subscription` 需要在[代理集合](./proxy-providers)中定义。
 
 ```yaml
 proxy-groups:
@@ -49,7 +49,7 @@ rules:
 | `expected-status` | 期望 HTTP 状态，例如 `204` 或 `200/204` |
 | `disable-udp` | 为 `true` 时禁用这个组的 UDP |
 
-建议在代理集合中明确配置 `health-check`。代理组显式设置 `url` 时，也可为 `use` 引入的集合注册检查；已有的检查地址、间隔及 `lazy` 会影响实际检查安排。
+建议在代理集合中明确配置 `health-check`。策略组显式设置 `url` 时，也可为 `use` 引入的集合注册检查；已有的检查地址、间隔及 `lazy` 会影响实际检查安排。
 
 ## 平台说明与字段状态
 

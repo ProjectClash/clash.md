@@ -8,7 +8,7 @@ title: AnyTLS
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -33,6 +33,6 @@ proxies:
 | `client-metadata` | 只有服务器需要时才填客户端元数据。 |
 | `disable-reuse` | 设为 true 时每条连接单独建立会话，不复用；默认 false。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/anytls/).

@@ -8,7 +8,7 @@ title: Tailscale
 
 ## 完整示例 {#example}
 
-下面是一份可用的最小配置：一个 Tailscale 节点、一个代理组，再加两条规则，把 Tailnet 的域名和地址交给它。替换 `auth-key` 即可；`ts`、`TAILNET` 可以改名，但引用要同步。
+下面是一份可用的最小配置：一个 Tailscale 节点、一个策略组，再加两条规则，把 Tailnet 的域名和地址交给它。替换 `auth-key` 即可；`ts`、`TAILNET` 可以改名，但引用要同步。
 
 ```yaml
 proxies:
@@ -125,6 +125,6 @@ proxies:
 | `state-dir` | 设备身份的保存目录，不写时为配置目录下的 `tailscale` 文件夹，见[上文](#state-dir)。 |
 | `ephemeral` | 以临时设备加入，离线后由 Tailscale 自动移除。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/tailscale/).

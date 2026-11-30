@@ -588,9 +588,9 @@ export default defineConfig({
                       { text: 'OpenVPN', link: '/zh/guide/config/outbound/openvpn' }
                     ] },
                     { text: '代理集合', link: '/zh/guide/config/proxy-providers' },
-                    { text: '代理组', link: '/zh/guide/config/proxy-groups' },
+                    { text: '策略组', link: '/zh/guide/config/proxy-groups' },
                     { text: '路由规则', link: '/zh/guide/config/rules' },
-                    { text: '规则集合', link: '/zh/guide/config/rule-providers' },
+                    { text: '规则集', link: '/zh/guide/config/rule-providers' },
                     { text: '子规则', link: '/zh/guide/config/sub-rules' },
                     { text: '流量隧道', link: '/zh/guide/config/tunnels' },
                     { text: 'NTP', link: '/zh/guide/config/ntp' },

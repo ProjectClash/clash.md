@@ -8,7 +8,7 @@ title: VLESS
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -34,6 +34,6 @@ proxies:
 | `network` | 按服务端选 tcp、ws、http、h2、grpc 或 xhttp，并填写对应 opts。 |
 | `packet-encoding` / `encryption` | UDP 编码和 VLESS Encryption 参数直接按服务端提供值填写；未启用时省略。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/vless/).

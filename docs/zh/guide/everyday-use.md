@@ -17,7 +17,7 @@ jsonLd:
       name: Rule、Global 与 Direct 有什么区别？
       acceptedAnswer:
         "@type": Answer
-        text: Rule 按 Profile 规则处理每条连接，Global 将流量交给全局代理组，Direct 不经过代理。
+        text: Rule 按 Profile 规则处理每条连接，Global 将流量交给全局策略组，Direct 不经过代理。
     - "@type": Question
       name: 为什么切换模式或节点后，出口没有立即变化？
       acceptedAnswer:

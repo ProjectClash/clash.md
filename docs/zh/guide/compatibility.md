@@ -61,7 +61,7 @@ Clash 在远程配置与协议互通层覆盖广泛。常见代理 App 的模块
 | --- | --- | --- |
 | Surge 模块（`.sgmodule`）、Shadowrocket 模块（`.module`） | 其余 INI 格式都按这一种读取 | 规则、URL 与请求头 / 正文重写、本地映射、`[MITM]` 主机名、脚本、`[Host]` 与面板；`[Proxy]`、`[Proxy Group]` 跳过 |
 | Loon 插件（`.plugin`、`.lpx`） | 后缀，或含 `[Rewrite]`、`[Argument]` 段 | `[Argument]` 变成模块“设置”；规则、重写、脚本与 MITM 主机名；`[General]` 只认部分键 |
-| Stash 覆写（`.stoverride`） | 后缀，或 YAML 内容 | 规则与规则集合、`http` 下的 MITM / 重写 / 脚本、定时脚本，tiles 变成面板；`proxies` 跳过 |
+| Stash 覆写（`.stoverride`） | 后缀，或 YAML 内容 | 规则与规则集、`http` 下的 MITM / 重写 / 脚本、定时脚本，tiles 变成面板；`proxies` 跳过 |
 | Quantumult X 资源（`.conf`、`.snippet`） | 后缀，或含 `rewrite_local`、`filter_local`、`task_local` 等段 | 只读本地段：`[rewrite_local]`、`[mitm]`、`[filter_local]`、`[task_local]`；`rewrite_remote`、`filter_remote` 指向的远程资源不会跟着读取 |
 
 各格式里的 DNS 脚本、规则脚本和更换证书的写法不会生效，模块详情的“已跳过”会

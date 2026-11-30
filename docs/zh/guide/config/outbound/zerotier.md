@@ -8,7 +8,7 @@ title: ZeroTier
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -32,7 +32,7 @@ proxies:
 | `remote-dns-resolve` / `dns` | 需要时使用虚拟网络内可达的 DNS 解析目标。 |
 | `ip-stack` | 节点内部的协议栈。iOS 与 iPadOS 1.0.14、macOS 1.0.16、tvOS 1.0.17 起，Clash 只有一种协议栈：`mode` 写 `auto`、`gvisor` 或 `mips` 都能照常连接，统一按它运行，App 会提示这一项不生效。`congestion-controller` 指定 TCP 拥塞控制算法：cubic（默认）、reno 或 bbr；写 bbr3 时按 bbr 运行。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/zerotier/).
 

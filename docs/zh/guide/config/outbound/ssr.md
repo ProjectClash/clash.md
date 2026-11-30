@@ -8,7 +8,7 @@ SSR 的加密、协议、混淆是三组独立设置。分享链接中的 protoc
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -31,6 +31,6 @@ proxies:
 | `protocol` / `protocol-param` | SSR 协议及其参数；参数为空时可省略 protocol-param。 |
 | `obfs` / `obfs-param` | 混淆方式及其参数，必须与服务端相符。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/ssr/).

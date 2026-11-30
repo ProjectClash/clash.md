@@ -8,7 +8,7 @@ title: Snell
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -48,6 +48,6 @@ proxies:
 | `user-key` | 仅 v6，服务端为你分配了用户密钥时填写，最长 255 字节。v1 到 v5 的节点会忽略这一项。 |
 | `obfs-opts` | 仅在服务端启用混淆时添加，包含 mode 和 host 等对应字段。v6 由 `mode` 取代简单的 HTTP/TLS 混淆，不再支持后者；ShadowTLS、Restls 与 JLS 包装仍可使用。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/snell/).

@@ -8,7 +8,7 @@ title: SOCKS5
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -29,6 +29,6 @@ proxies:
 | `udp` | 需要 UDP 转发时开启，服务端也必须支持 UDP ASSOCIATE。 |
 | `tls` | 只在服务器提供 TLS 包装时开启；TLS 名称使用 server，本类型没有 sni 字段。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/socks/).

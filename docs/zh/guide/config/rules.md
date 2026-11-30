@@ -33,7 +33,7 @@ rules:
 | `GEOSITE` | `category-ads-all` | 域名数据集中的分类，需有该分类数据 |
 | `DST-PORT` / `SRC-PORT` | `443` / `10000-20000` | 目标或来源端口 |
 | `NETWORK` | `TCP` / `UDP` | 连接传输类型 |
-| `RULE-SET` | `Work` | 引用[规则集合](./rule-providers) |
+| `RULE-SET` | `Work` | 引用[规则集](./rule-providers) |
 | `SUB-RULE` | `(NETWORK,UDP),UDP-Traffic` | 进入[子规则](./sub-rules) |
 
 `no-resolve` 放在目标 IP 规则末尾，表示不要为了这条规则额外解析域名；已有 IP 信息仍可参与匹配。它不会关闭整个 DNS。
@@ -54,7 +54,7 @@ iOS/iPadOS 和 tvOS 无法可靠地按这些进程身份分流，请改用目标
 
 App 签名和 Team ID 不能用于此处的规则匹配。
 
-规则资源见[规则集合](./rule-providers)，规则分组见[子规则](./sub-rules)。
+规则资源见[规则集](./rule-providers)，规则分组见[子规则](./sub-rules)。
 
 <ConfigFieldMatrix lang="zh" category="rules" />
 

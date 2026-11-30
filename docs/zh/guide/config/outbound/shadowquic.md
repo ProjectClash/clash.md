@@ -8,7 +8,7 @@ ShadowQUIC 已内置 JLS 认证，不需要再添加 `jls-opts`。优先使用�
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -34,6 +34,6 @@ proxies:
 | `keep-alive-interval` | 保活间隔，单位毫秒。 |
 | `congestion-controller` | cubic、new_reno、bbr 或 bbr_meta_v1；不填写时为 new_reno。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/shadowquic/).

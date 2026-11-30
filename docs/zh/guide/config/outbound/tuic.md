@@ -8,7 +8,7 @@ title: TUIC
 
 ## 节点示例
 
-将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但代理组中的引用必须同步。
+将以下节点合并到配置的 `proxies` 列表。替换示例地址、身份和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
 ```yaml
 proxies:
@@ -36,6 +36,6 @@ proxies:
 | `ip` | 指定实际连接的 IP 地址；`server` 仍用作 TLS 域名。 |
 | `udp-over-stream` | 通过流传送 UDP。这是 mihomo 服务端的扩展，官方 TUIC 服务端不支持，只在服务端明确启用时打开。 |
 
-[如何加入代理组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
+[如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/tuic/).
