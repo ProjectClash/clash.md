@@ -114,8 +114,8 @@ Open **Proxies**, find the policy group responsible for the traffic, and choose
 a node inside it. The node in use has a checkmark, with its latency, failure, or
 timeout on the right.
 
-**Node Sources** at the top chooses which sources this Profile uses and which
-nodes from each. Tap ⓘ beside a policy group to view and edit it, and use **New
+If **Node Sources** appears at the top, use it to choose which sources this
+Profile uses and which nodes from each. Tap ⓘ beside a policy group to view and edit it, and use **New
 Policy Group** at the bottom to add one.
 
 When connected, use **Test All** to compare response times on the current

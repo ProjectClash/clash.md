@@ -116,8 +116,8 @@ Open **Proxies**, expand a policy group, and choose a node. The selected card
 uses a highlighted background and leading accent line. Cards also report a
 latency value, failure, or timeout.
 
-Use the **Node Sources** row at the top to tick which sources this
-configuration uses. Click ⓘ on a group header to open **Policy Group Details**;
+If a **Node Sources** row appears at the top, click it to tick which sources
+this configuration uses. Click ⓘ on a group header to open **Policy Group Details**;
 changes apply at once. Right-click a node to test it, edit it, copy its YAML, or
 remove it from this configuration.
 
