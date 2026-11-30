@@ -41,8 +41,6 @@ try {
     for (const mode of ['light', 'dark']) {
       webp(`${temporary}/apple-product-lockup-official-${mode}-${suffix}.png`, `${output}/hero/apple-product-lockup-official-${mode}${mobileSuffix}.webp`, 3460)
     }
-    copyFileSync(`${temporary}/apple-device-lockup-${suffix}.png`, `${output}/hero/apple-device-lockup-${suffix}.png`)
-    webp(`${temporary}/apple-device-lockup-${suffix}.png`, `${output}/hero/apple-device-lockup-${suffix}.webp`, 2400)
   }
 } finally {
   rmSync(temporary, { recursive: true, force: true })
