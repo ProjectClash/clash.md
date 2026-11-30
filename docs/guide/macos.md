@@ -166,6 +166,12 @@ The optional **External IP** card on Home provides another signal, but it proves
 only where that particular lookup went. In Rule mode, it cannot represent every
 destination.
 
+From 1.0.19, while connected in Rule mode, you can click the card: the External
+IP page lists each exit address with the routes that use it and the node each
+one ends on, plus the region and ISP. When you open it again, it looks up only
+the nodes it hasn't checked yet; to check them all again, click Refresh or
+press ⌘R.
+
 ## What happens to existing connections?
 
 - **Switch Profile:** a successful switch normally ends current active
