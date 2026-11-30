@@ -52,11 +52,13 @@ confirming a setting, this page covers only iPhone and iPad.
 ### Open the Profile list
 
 - iPhone: tap the current Profile name at the top left of Home to open
-  **Profile Center**, then its profile library.
+  **Profile Center**; your Profiles are listed at the top.
 - iPad: at regular width, open **Profiles** from the sidebar; narrow split views
   use the same path as iPhone.
 
-The **Add Profile** card in the library offers three ways in: paste a Profile
+Below the list come **Modules**, **Nodes**, **Rules**, and **Overrides**; each
+item in the last three says which Profile uses it. The **Add Profile** card
+further down offers three ways in: paste a Profile
 URL into its link field, **Scan QR Code** (or choose a QR code from Photos), or
 **Import File**. To combine existing nodes and rules into a new configuration,
 tap ⊕ at the top right and choose **Create Profile**, then pick nodes and rules.
@@ -69,11 +71,14 @@ Tap a row's ⓘ to open its configuration page:
 
 - **Name**, at the top of the **Configuration** section, can be edited in place;
   it saves when you leave the field.
-- **Configuration Override** chooses a rule scheme and adds custom rules and an
-  override script.
+- **Configuration Override**: **Rule Scheme** lists built-in schemes, yours,
+  those from Profile URLs, and those from files; tap one to switch. **Custom
+  Rules** opens this Profile's rules page, where **Edit** lets you delete and
+  drag rules. Under **Override Script**, tap a script to use it and tap it again
+  to stop.
 - Sections such as General Configuration, DNS, Inbounds, Proxy Groups, and
   Route Rules list every setting in the configuration.
-- At the bottom are **Edit Source**, **Check Configuration**, **Save as Rule
+- Further down are **Edit Source**, **Check Configuration**, **Save as Rule
   Scheme**, **Duplicate Profile**, and **Export**. When a configuration is too
   large to edit, **Edit Source** becomes **View Source**: you can jump through
   its outline, search, and copy lines, but not change them.
@@ -106,14 +111,17 @@ can't be used, Clash shows **Global Mode Unavailable** with the reason.
 ## Choose a route
 
 Open **Proxies**, find the policy group responsible for the traffic, and choose
-a node inside it. The selected card uses a highlighted background and leading
-accent line. Cards also report a latency value, failure, or timeout.
+a node inside it. The node in use has a checkmark, with its latency, failure, or
+timeout on the right.
+
+**Node Sources** at the top chooses which sources this Profile uses and which
+nodes from each. Tap ⓘ beside a policy group to view and edit it, and use **New
+Policy Group** at the bottom to add one.
 
 When connected, use **Test All** to compare response times on the current
 network; after a search, it tests only the results. **Jump to Current Node** on
 a group header scrolls to the node in use. Lower latency can be useful, but it
-does not guarantee higher throughput on every network. iPad uses a multi-column
-grid at wider sizes.
+does not guarantee higher throughput on every network. iPad works the same way.
 
 A node whose test failed shows a red dot. Open its ⓘ **Node Details**; under
 **Latency Test** you see the reason reported by the core, such as an MTU out of

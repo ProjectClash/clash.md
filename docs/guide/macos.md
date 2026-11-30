@@ -18,7 +18,7 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: Add a Profile
-      text: Start from a Profile URL, configuration file, pasted content, blank Profile, or QR image.
+      text: Start from a Profile URL, configuration file, pasted content, or QR image.
     - "@type": HowToStep
       position: 2
       name: Choose a mode and route
@@ -49,35 +49,39 @@ inspection, this page covers the complete Mac workflow.
 
 ## Manage Profiles
 
-Open **Profiles** from the sidebar; its toolbar switches between the profile,
-node, and rule libraries. The quick-add card in the profile library can paste a
-Profile URL or configuration text, scan a QR code (including one in an image),
-or import a file. **Add Profile** walks you through choosing node sources and a
-rule scheme, or using the original configuration as is.
+Open **Profiles** from the sidebar to go straight to your configurations.
+Below the list are **Modules**, then **Nodes**, **Rules**, and **Overrides**;
+click one to open that library, and press ⌘[ to go back. The **Add Profile**
+card can paste a Profile URL or configuration text, scan a QR code (including
+one in an image), or import a file. ＋ in the toolbar opens **Add Profile**,
+which walks you through choosing node sources and a rule scheme, or using the
+original configuration as is.
 
-Click a row to switch; the active Profile and switching progress stay visible in
-the list. Each row's **⋯** button or right-click menu offers **Update**, **Copy
-Link**, **Use This Profile**, **Move Up**, **Move Down**, and **Delete**. ⟳ in
-the toolbar updates every Profile.
+Click the circle at the start of a row to switch, or the row itself to open its
+page; the active Profile and switching progress stay visible in the list. Each
+row's **⋯** button or right-click menu can update, copy the link, edit the
+source, duplicate, export, move, or delete it, and you can drag rows to reorder
+them. ⟳ in the toolbar updates Profile URLs, the links in Nodes, and rule sets
+in one go.
 
 Open a Profile to change any of its settings; changes apply immediately:
 
 - **Name** at the top can be edited in place.
 - Below it are the rule scheme, custom rules, override script, and every
-  configuration section, such as General, DNS, Inbounds, Proxy Groups, and
-  Rules.
+  configuration section, such as General Configuration, DNS, Inbounds, Proxy
+  Groups, and Route Rules.
 - At the bottom are **Edit Source…**, **Check Configuration**, **Save as Rule
   Scheme…**, **Duplicate**, and **Export…**. When a configuration is too large
-  to edit, **Edit Source…** opens it in a read-only window.
+  to edit, that button becomes **View Source…** and only shows it.
 
 Rules can live directly in the configuration file; even a configuration with
-two million rules imports and runs. The **Modules** row in the profile library
-opens Modules; see [Modules and HTTPS decryption](/guide/modules). Modules are
+two million rules imports and runs. The row under **Modules** on the Profiles
+page opens Modules; see [Modules and HTTPS decryption](/guide/modules). Modules are
 available on Mac from 1.0.15.
 
-Deleting a source, rule scheme, node you created, or script does not ask for
-confirmation; undo within 10 seconds or press ⌘Z. **iCloud Backup & Restore**
-in the Data group at the bottom of the profile library backs up and restores
+After deleting a node source, rule scheme, node you created, override script,
+policy group, or rule, undo within 10 seconds or press ⌘Z. **iCloud Backup &
+Restore** in the Data group at the bottom of the Profiles page backs up and restores
 your configurations; turn on **Sync Profiles to Apple TV** there so Apple TV
 can restore this Mac's configurations from iCloud.
 
@@ -112,7 +116,13 @@ Open **Proxies**, expand a policy group, and choose a node. The selected card
 uses a highlighted background and leading accent line. Cards also report a
 latency value, failure, or timeout.
 
-Search, expand-all, and collapse-all controls are in the window toolbar. When
+Use the **Node Sources** row at the top to tick which sources this
+configuration uses. Click ⓘ on a group header to open **Policy Group Details**;
+changes apply at once. Right-click a node to test it, edit it, copy its YAML, or
+remove it from this configuration.
+
+Search and collapsing groups are in the window toolbar, and ＋ there adds a node
+source or a new node. When
 connected, use **Test All** to compare response times on the current network.
 Lower latency does not guarantee higher throughput on every network.
 
@@ -127,8 +137,9 @@ configuration. Home then reports connection state, duration, and live traffic.
 Use the menu bar to connect, disconnect, switch Mode, and choose nodes without
 opening the main window; groups with many nodes expand to show all of them. If
 switching a node or mode, or starting the connection, fails, a notice appears
-even while the main window is closed. Return to the main window when you need to
-inspect Profiles, rules, DNS, logs, or connection details.
+even while the main window is closed. To inspect Profiles, rules, DNS, logs, or
+connection details, click **Open Clash** at the top of the menu to return to the
+main window.
 
 To open Clash when you log in, choose **Settings…** (⌘,) to go to **More**, then
 turn on **Launch Clash at login** under **General** in **App Settings › Client

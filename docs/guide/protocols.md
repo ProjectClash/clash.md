@@ -41,7 +41,7 @@ YAML. Other entry points are platform-specific:
 
 - iPhone and iPad: YAML files, the share sheet, clipboard content, QR codes
   containing a Profile URL, and the node editor;
-- Mac: YAML files, clipboard content, blank configurations, and the node editor;
+- Mac: YAML files, clipboard content, and the node editor;
 - Apple TV: Profile URLs and the nodes contained in those Profiles.
 
 For standalone node links such as `ss://`, `ssr://`, and `vmess://`, or a

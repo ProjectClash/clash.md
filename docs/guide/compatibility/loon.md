@@ -51,7 +51,7 @@ Match the transport, TLS, Reality, obfuscation, encryption, authentication and U
 
 Loon defines a plugin as a collection of rules, rewrites and scripts, and Clash
 [Modules](/guide/modules) share that structure: paste a plugin link (`.plugin`
-or `.lpx`) under **Modules** in the profile library.
+or `.lpx`) on the **Modules** page.
 
 - `[Argument]` becomes **Settings** in module details, where you can change it;
 - rules, rewrites, scripts, and MITM hostnames take effect, in both the classic

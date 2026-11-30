@@ -50,7 +50,7 @@ Clash 不附带服务器或线路。准备一份你自己选择并信任的 Clas
 
 iPhone 在首页点左上角的配置名，进入“配置中心”；iPad 与 Mac 从侧边栏进入“配置（Profiles）”。
 然后选择“添加配置（Add Profile）”。iPhone、iPad 与 Mac
-可以使用 Profile 地址、配置文件、粘贴内容或空白配置；iPhone 与 iPad 还可以
+可以使用 Profile 地址、配置文件或粘贴内容；iPhone 与 iPad 还可以
 扫描二维码。Apple TV 使用 HTTP 或 HTTPS Profile 地址。
 
 <figure class="guide-steps">
@@ -63,7 +63,7 @@ iPhone 在首页点左上角的配置名，进入“配置中心”；iPad 与 M
 
 ### 2. 选择线路
 
-进入“代理（Proxies）”或“节点（Nodes）”，找到负责这类流量的策略组，查看
+进入“代理（Proxies）”（Apple TV 上是“节点（Nodes）”），找到负责这类流量的策略组，查看
 延迟并选择线路。自动选择类策略组会按照配置中的健康检查自行决定结果。
 
 <figure class="guide-steps">

@@ -44,7 +44,7 @@ server and protocol parameters.
 ## How do Surge modules work in Clash?
 
 Surge modules (`.sgmodule`) import directly into Clash [Modules](/guide/modules):
-paste the module link under **Modules** in the profile library. Rules, URL /
+paste the module link on the **Modules** page. Rules, URL /
 header / body rewrites, local mappings, `[MITM]` hostnames, scripts, `[Host]`,
 and panels take effect; `[Proxy]` and `[Proxy Group]` are skipped. DNS scripts, rule scripts, and certificate replacements are skipped, and **Skipped** in module details explains why. Parts that need HTTPS decryption take effect once the certificate is installed and trusted.
 

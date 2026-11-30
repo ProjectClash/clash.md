@@ -17,7 +17,7 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: Open Modules
-      text: In Profile Center, choose Modules in the profile library.
+      text: In Profile Center, choose Modules.
     - "@type": HowToStep
       position: 2
       name: Add a module
@@ -54,9 +54,11 @@ apps as they are, and every configuration shares the same set of modules.
 ## Open Modules
 
 - iPhone: tap the current Profile name at the top left of Home, then open
-  **Profile Center** › profile library › **Modules**.
-- iPad: open **Profiles** from the sidebar › profile library › **Modules**.
-- Mac: open **Profiles** from the sidebar › profile library › **Modules**.
+  **Profile Center**, then tap **Modules** below your Profiles.
+- iPad: open **Profiles** from the sidebar, then tap **Modules** below your
+  Profiles.
+- Mac: open **Profiles** from the sidebar, then click the row under **Modules**
+  below your Profiles.
 
 The **Modules** row shows its state: **Certificate Needed**, **N Modules On**,
 or off.

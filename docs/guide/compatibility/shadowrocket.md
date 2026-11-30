@@ -41,8 +41,8 @@ them in the node editor.
 ## How do I import Shadowrocket modules?
 
 Shadowrocket modules (`.module` or `.sgmodule`) import directly into Clash
-[Modules](/guide/modules): paste the module link under **Modules** in the
-profile library. Rules, URL / header / body rewrites, local mappings, `[MITM]`
+[Modules](/guide/modules): paste the module link on the **Modules**
+page. Rules, URL / header / body rewrites, local mappings, `[MITM]`
 hostnames, scripts, and panels take effect; lines that add nodes or policy
 groups are skipped. DNS scripts, rule scripts, and certificate replacements are skipped, and **Skipped** in module details explains why. Parts that need HTTPS decryption take effect once the certificate is installed and trusted.
 

@@ -43,7 +43,7 @@ Stash 官方文档说明它可以导入 [Stash / Clash 格式配置](https://sta
 
 ## Stash 覆写怎么导入？
 
-覆写文件（`.stoverride`）可以直接导入 Clash 的[模块](/zh/guide/modules)：在配置库的“模块”里
+覆写文件（`.stoverride`）可以直接导入 Clash 的[模块](/zh/guide/modules)：在“模块”页
 粘贴覆写链接即可。规则与规则集、`http` 下的 MITM、重写与脚本、定时脚本、DNS 与
 hosts 都会生效，tiles 会变成模块详情里的面板。覆写里添加的节点（`proxies`）会跳过，
 需要写进配置本身；`dns.enhanced-mode` 等与 Clash 设置冲突的项，以 Clash 为准。

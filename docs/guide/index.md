@@ -52,7 +52,7 @@ unredacted logs.
 On iPhone, tap the Profile name at the top left of Home to open **Profile
 Center**; on iPad and Mac, open **Profiles** from the sidebar. Then choose
 **Add Profile**. iPhone, iPad, and Mac can start
-from a Profile URL, configuration file, pasted content, or a blank Profile;
+from a Profile URL, configuration file, or pasted content;
 iPhone and iPad can also scan a QR code. Apple TV uses an HTTP or HTTPS Profile
 URL.
 
@@ -66,7 +66,7 @@ URL.
 
 ### 2. Choose a route
 
-Open **Proxies** or **Nodes**, find the policy group responsible for the traffic
+Open **Proxies** (**Nodes** on Apple TV), find the policy group responsible for the traffic
 you want to change, check latency, and select a route. Automatic groups follow
 the health-check behavior defined by the Profile.
 

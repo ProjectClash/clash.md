@@ -42,8 +42,8 @@ Snell 通常通过 mihomo YAML、返回 mihomo YAML 的兼容配置地址或节�
 
 ## Surge 模块怎么用？
 
-Surge 模块（`.sgmodule`）可以直接导入 Clash 的[模块](/zh/guide/modules)：在配置库的
-“模块”里粘贴模块链接即可。规则、URL 与请求头 / 正文重写、本地映射、`[MITM]` 主机名、
+Surge 模块（`.sgmodule`）可以直接导入 Clash 的[模块](/zh/guide/modules)：在
+“模块”页粘贴模块链接即可。规则、URL 与请求头 / 正文重写、本地映射、`[MITM]` 主机名、
 脚本、`[Host]` 与面板都会生效；`[Proxy]`、`[Proxy Group]`、DNS 脚本、规则脚本和更换证书的写法会跳过，模块详情的“已跳过”会写明原因。需要 HTTPS 解密的部分，在安装并信任证书后生效。
 
 模块在 iPhone、iPad 与 Mac 上可用（iOS 与 iPadOS 1.0.13、macOS 1.0.15 起）；Apple TV 不支持模块。

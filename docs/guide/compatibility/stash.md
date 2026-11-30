@@ -44,8 +44,8 @@ The Stash documentation says it imports [Stash / Clash formatted configurations]
 ## How do I import Stash overrides?
 
 Override files (`.stoverride`) import directly into Clash
-[Modules](/guide/modules): paste the override link under **Modules** in the
-profile library. Rules and rule providers, MITM, rewrites, and scripts under
+[Modules](/guide/modules): paste the override link on the **Modules**
+page. Rules and rule providers, MITM, rewrites, and scripts under
 `http`, scheduled scripts, DNS, and hosts take effect, and tiles become panels
 in module details. Nodes an override adds under `proxies` are skipped, so put
 them in the configuration itself; settings such as `dns.enhanced-mode` that

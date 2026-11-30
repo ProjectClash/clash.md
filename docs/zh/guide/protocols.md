@@ -38,7 +38,7 @@ Profile 地址获取。
 
 - iPhone 与 iPad：YAML 文件、系统共享、剪贴板、包含 Profile 地址的二维码，
   以及节点编辑器；
-- Mac：YAML 文件、剪贴板、空白配置与节点编辑器；
+- Mac：YAML 文件、剪贴板与节点编辑器；
 - Apple TV：通过 Profile 地址获取配置和其中的节点。
 
 对于 `ss://`、`ssr://`、`vmess://` 等单节点分享链接，以及 Base64 节点列表，
