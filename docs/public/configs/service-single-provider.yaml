@@ -300,7 +300,7 @@ proxy-groups:
   - DIRECT
 - name: Copilot
   type: select
-  icon: https://cdn.jsdelivr.net/gh/Hawaiine/Oasisic-Icons@main/icons/Microsoft/Copilot-1.png
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/microsoft-copilot.png
   proxies:
   - 🇺🇸 US-Auto
   - 🇸🇬 SG-Auto
