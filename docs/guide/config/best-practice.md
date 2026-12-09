@@ -216,7 +216,7 @@ the observed resolver or answer change unexpectedly. If that happens:
    template below rather than carrying sensitive traffic with these files.
 
 The templates also contact third-party DNS services, download rule sets from
-GitHub, and fetch policy-group icons from CDNs. Those endpoints and maintainers
+GitHub and clash.md, and fetch policy-group icons from CDNs. Those endpoints and maintainers
 become part of your trust boundary. Read the source before importing when you
 need the exact list.
 
