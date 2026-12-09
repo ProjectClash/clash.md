@@ -774,7 +774,7 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml
+    url: https://clash.md/rules/Apple.yaml
   Apple_Domain:
     type: http
     behavior: domain
@@ -786,7 +786,7 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/AdvertisingLite/AdvertisingLite.yaml
+    url: https://clash.md/rules/AdvertisingLite.yaml
   AdvertisingLite_Domain:
     type: http
     behavior: domain
@@ -798,7 +798,7 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Privacy/Privacy.yaml
+    url: https://clash.md/rules/Privacy.yaml
   Privacy_Domain:
     type: http
     behavior: domain
@@ -822,7 +822,7 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/ChinaMax/ChinaMax.yaml
+    url: https://clash.md/rules/ChinaMax.yaml
   ChinaMax_Domain:
     type: http
     behavior: domain
