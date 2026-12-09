@@ -8,7 +8,9 @@
     "docs:config-sync": "node scripts/generate-config-reference.mjs",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "check:leaks": "node scripts/check-leaks.mjs",
+    "deploy": "npm run docs:build && node scripts/check-leaks.mjs --dist docs/.vitepress/dist && npx wrangler pages deploy docs/.vitepress/dist --project-name clash-md --branch main --commit-dirty=true"
   },
   "engines": {
     "node": ">=20.0.0"

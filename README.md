@@ -27,13 +27,24 @@ VitePress source lives on `main`. The production site at `https://clash.md` is
 hosted by the Cloudflare Pages project `clash-md`. Publish a production build:
 
 ```sh
-npm run docs:build
-npx wrangler pages deploy docs/.vitepress/dist --project-name clash-md --branch main
+npm run deploy
 ```
 
-The GitHub Pages workflow remains available, but a push to GitHub does not
-update the Cloudflare deployment. Legacy `/hako` and `/zh/hako` links redirect
-to `/core` and `/zh/core` through `docs/public/_redirects`.
+This builds the site, runs `scripts/check-leaks.mjs` on the build and on the
+commits not yet pushed, and uploads to Cloudflare Pages only when the check
+passes. A push to GitHub does not update the Cloudflare deployment. Legacy
+`/hako` and `/zh/hako` links redirect to `/core` and `/zh/core` through
+`docs/public/_redirects`.
+
+The check blocks home-directory paths, credentials, AI attribution trailers,
+commits by anyone other than `The Clash Authors` (or Dependabot), and the
+private words listed in `~/.config/clash-md/leak-words.txt` or in the file
+named by `CLASH_LEAK_WORDS`. That list stays outside the repository. To run the
+same check before every push:
+
+```sh
+git config core.hooksPath scripts/hooks
+```
 
 ## Content
 
