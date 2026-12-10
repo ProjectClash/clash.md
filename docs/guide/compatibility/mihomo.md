@@ -27,7 +27,7 @@ These are representative community projects:
 | Client | Common platforms | Moving to Clash |
 | --- | --- | --- |
 | [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) | Windows, macOS, Linux | Import the mihomo YAML or add the same profile URL |
-| [FlClash](https://github.com/chen08209/FlClash) | Windows, macOS, Linux, Android | Import the mihomo YAML or add the same profile URL |
+| [FlClash](https://github.com/concord-net/FlClash) | Windows, macOS, Linux, Android | Import the mihomo YAML or add the same profile URL |
 | [Clash Nyanpasu](https://github.com/libnyanpasu/clash-nyanpasu) | Windows, macOS, Linux | Import the mihomo YAML or add the same profile URL |
 | [ClashMi](https://github.com/KaringX/clashmi) | iOS, macOS, Android, Windows, Linux | Import the mihomo YAML or add the same profile URL |
 | [OpenClash](https://github.com/vernesong/OpenClash) | OpenWrt | Import standard mihomo YAML; keep plugin settings managed by OpenWrt |

@@ -27,7 +27,7 @@ head:
 | 客户端 | 常见平台 | 迁移到 Clash |
 | --- | --- | --- |
 | [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) | Windows、macOS、Linux | 导入原 mihomo YAML 或添加同一个配置地址 |
-| [FlClash](https://github.com/chen08209/FlClash) | Windows、macOS、Linux、Android | 导入原 mihomo YAML 或添加同一个配置地址 |
+| [FlClash](https://github.com/concord-net/FlClash) | Windows、macOS、Linux、Android | 导入原 mihomo YAML 或添加同一个配置地址 |
 | [Clash Nyanpasu](https://github.com/libnyanpasu/clash-nyanpasu) | Windows、macOS、Linux | 导入原 mihomo YAML 或添加同一个配置地址 |
 | [ClashMi](https://github.com/KaringX/clashmi) | iOS、macOS、Android、Windows、Linux | 导入原 mihomo YAML 或添加同一个配置地址 |
 | [OpenClash](https://github.com/vernesong/OpenClash) | OpenWrt | 导入标准 mihomo YAML；插件设置继续由 OpenWrt 管理 |

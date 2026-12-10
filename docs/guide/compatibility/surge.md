@@ -18,7 +18,7 @@ head:
 
 **Shared node protocols continue to work, while routing policies can be organized as mihomo YAML.**
 
-[Surge uses its own profile format](https://manual.nssurge.com/overview/quick-start.html), with sections such as `[General]`, `[Proxy]`, `[Proxy Group]` and `[Rule]`. For migration, organize nodes and policy groups as mihomo YAML; Surge modules can be imported directly into Clash Modules.
+[Surge uses its own profile format](https://manual.nssurge.com/getting-started/quick-start.html), with sections such as `[General]`, `[Proxy]`, `[Proxy Group]` and `[Rule]`. For migration, organize nodes and policy groups as mihomo YAML; Surge modules can be imported directly into Clash Modules.
 
 ## Which Surge nodes can be reused?
 

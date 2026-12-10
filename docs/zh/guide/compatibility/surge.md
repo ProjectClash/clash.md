@@ -18,7 +18,7 @@ head:
 
 **共同的节点协议可以继续使用，分流策略可以整理为 mihomo YAML。**
 
-[Surge 使用自己的 Profile 格式](https://manual.nssurge.com/overview/quick-start.html)，包含 `[General]`、`[Proxy]`、`[Proxy Group]`、`[Rule]` 等段落。迁移时可把节点与策略组整理为 mihomo YAML；Surge 模块可以直接导入 Clash 的模块。
+[Surge 使用自己的 Profile 格式](https://manual.nssurge.com/getting-started/quick-start.html)，包含 `[General]`、`[Proxy]`、`[Proxy Group]`、`[Rule]` 等段落。迁移时可把节点与策略组整理为 mihomo YAML；Surge 模块可以直接导入 Clash 的模块。
 
 ## 哪些 Surge 节点可以继续使用？
 
