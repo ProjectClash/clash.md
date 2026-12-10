@@ -110,12 +110,11 @@ macOS 的进程/UID 分流使用规则配置；`tun.include-uid` 等字段在三
 | --- | --- |
 | `dns-hijack` | 由 Clash 统一设置为 0.0.0.0:53，接管进入隧道的 TCP/UDP 53 端口 DNS 请求。不解密 DoH/DoT。 |
 | `dns-mode` | 可以写，但 Clash 始终将其置空：在 Apple 设备上，系统 DNS 由 VPN 的网络设置决定。进入隧道的 53 端口 DNS 请求仍由 `dns-hijack` 接管。 |
-| `inet6-address` | 设置隧道 IPv6 地址，不写时用默认地址；写成空就不接管 IPv6。iPhone、iPad 与 Mac 按配置运行：`ipv6` 为 true（默认）、这一项没被写空，并且连接时设备有 IPv6，隧道才接管 IPv6，之后跟着当前网络。iPhone 与 iPad 配了 IPv4 回环地址、隧道只走 IPv4 时，隧道不声明 IPv6，这一项也不生效，见[回环地址](#loopback-address)。Apple TV 还受「更多 › IP Stack」里「IPv6」一组影响，见[配置 IPv6 时要区分什么](#配置-ipv6-时要区分什么)。 |
+| `inet6-address` | 设置隧道 IPv6 地址，不写时用默认地址；写成空就不接管 IPv6。iPhone、iPad 与 Mac 按配置运行：`ipv6` 为 true（默认）、这一项没被写空，并且连接时设备有 IPv6，隧道才接管 IPv6，之后跟着当前网络。Apple TV 还受「更多 › IP Stack」里「IPv6」一组影响，见[配置 IPv6 时要区分什么](#配置-ipv6-时要区分什么)。 |
 | `udp-timeout` | UDP 会话状态超时，单位为秒；不影响 VPN 可以连接多久。 |
 | `endpoint-independent-nat` | 配置可以读取，但更改它不会改变当前 NAT 行为。 |
 | `disable-icmp-forwarding` | 固定为 true，ICMP 应答在本地生成。请用实际访问验证代理连接，不要只看 ping。 |
 | `icmp-timeout` | ICMP 状态超时，单位为秒；设置它不会开启远端 ICMP 转发。 |
-| `loopback-address` | 发往这些地址的连接折回本机，用作环回 VPN，见[回环地址](#loopback-address)。 |
 
 :::
 
@@ -163,8 +162,7 @@ iPhone、iPad 与 Mac 上已经没有「IP Stack」设置，以前存过的选�
 `ipv6`、`dns.ipv6` 与 `tun.inet6-address` 照写的运行。`ipv6` 为 true（默认）、
 `tun.inet6-address` 没被写空（有默认值），并且连接时设备有 IPv6，隧道才接管 IPv6；
 之后跟着当前网络，网络没有 IPv6 时暂停接管。连接时没有 IPv6 的，换到有 IPv6 的网络
-后要重新连接。iPhone 与 iPad 配了 IPv4 回环地址、隧道只走 IPv4 时，隧道不声明 IPv6，
-`tun.inet6-address` 也不生效，见[回环地址](#loopback-address)。
+后要重新连接。
 
 Apple TV 仍有 **更多 › IP Stack** 页，分两组，各自独立，默认都是「跟随配置」。只有
 「跟随配置」完全按配置运行；其他选项只在运行时盖过配置，不会改配置文件。连接时改动，
@@ -184,62 +182,6 @@ Clash 会重新连接。
 - 自动：配置没写 `tun.inet6-address` 也用默认地址，跟着当前网络；
 - 始终：不看网络，一直接管。
 
-## 回环地址（loopback-address） {#loopback-address}
-
-有些工具要通过「环回 VPN」连回本机上运行的服务：发往一个约定地址的连接，经 VPN
-折回这台设备。侧载工具、自动化工具和本机上的开发服务常这样用，例如 SideStore、
-[Swipt](https://swipt.io/zh-Hans/docs/setup/#环回-vpn) 都把 10.7.0.1 当作设备地址。`tun.loopback-address` 就是做这件事的。Clash 在 mihomo 上游的基础上
-多做了几件事，下面分开说明。
-
-### mihomo 上游 {#loopback-upstream}
-
-- 发往这些地址的 TCP 连接，会折回发起它的本机。上游的各个协议栈（gvisor、system、
-  mixed、mips）都只处理 TCP，UDP 照常转发。
-- 上游不会为它单独加路由，这个地址要落在隧道的路由里。auto-route 的默认路由一般
-  已经覆盖它；但写了 `route-address` 把范围收窄、`route-exclude-address` 盖住了它，
-  或者本地有更具体的路由（比如局域网正好是 10.7.0.0/24）时，要自己处理。
-
-### Clash（Apple 客户端） {#loopback-clash}
-
-最小配置：
-
-```yaml
-tun:
-  loopback-address:
-    - 10.7.0.1
-```
-
-- TCP 和 UDP 都会折回本机。
-- Clash 自动把每个 IPv4 回环地址按 /32 主机路由放进隧道，不用另写 `route-address`；
-  IPv6 回环地址按 /128 放进去，前提是隧道声明了 IPv6。既要回环又要代理时，不要写
-  `route-address`；只做环回、不代理其他流量时，可以写 `route-address: [10.7.0.1/32]`，
-  这时只有发往回环地址的流量进隧道。
-- 保存后断开再重新连接。
-
-**iPhone 与 iPad：只走 IPv4。**配了 IPv4 回环地址，又没开「HomeKit 兼容」、也没有
-同时开 `tun.strict-route` 和「强制路由」时，隧道只走 IPv4（默认路由加回环地址的
-/32），不声明 IPv6，`tun.inet6-address` 也不生效；需要连回本机的工具能直接找到设备。代价是这时整台设备的 IPv6 不可用：
-
-- 走 fake-ip 的域名照常，只有 IPv6 的网站也能打开；
-- fake-ip-filter 里的域名、redir-host 模式下的真实地址、直接写的 IPv6 地址：只有
-  IPv6 的网站打不开，同时有 IPv4 的网站自动改走 IPv4；
-- Clash 自己直连或经节点发出的 IPv6 连接不受影响。
-
-开了「HomeKit 兼容」，或者 `strict-route` 和「强制路由」同时开着时，隧道照旧带
-IPv6（配置开了 IPv6 时），没有上面那几条 IPv6 代价，但要在工具里手动填设备地址，
-例如 10.7.0.1。只开「强制路由」不算。
-
-iPhone 与 iPad 上配了 IPv4 回环地址时，配置里的 `dns.fake-ip-range6` 都不生效。
-
-**iPhone 与 iPad：关掉「包括所有网络」。**它开着时，部分本机服务的 TCP 会连不上；
-遇到连不上，先把它关掉。入口在 **更多 › 连接行为 › VPN**。有的模块会把这个开关盖成
-打开，这时那一行会注明是哪个模块盖过了这里，先到[模块](/zh/guide/modules)页停用它。
-
-**Mac 与 Apple TV：**只是多一条主机路由，其他照旧，没有只走 IPv4 的限制。Apple TV
-没有「包括所有网络」这个开关。
-
-以上适用于 iOS 与 iPadOS 1.0.14、macOS 1.0.16、tvOS 1.0.17 起的 Clash。
-
 ## 其他入站设置
 
 本地代理端口、`allow-lan`、listeners 和外部控制器用于提供本地服务，按需设置即可。
@@ -257,10 +199,8 @@ Linux 的 `routing-mark`、iptables、TPROXY 路由，以及用 `interface-name`
 
 更新于 2026-09-14，依据 Clash Core `5bca0bcb73cd6dcb2d276be31f3a149211388c6d`；
 2026-10-10 补充 mihomo 1.19.32 的 `mips` 协议栈与 `congestion-controller`；
-2026-10-22 补充 mihomo 1.19.33 的 `dns-mode`；2026-10-24 按 SDK v1.19.33-clash.3 更新 `loopback-address`；2026-10-29 按 v1.19.33-clash.4 补充隧道读包失败时的处理；
-2026-11-07 按 SDK v1.19.33-clash.5（iOS 与 iPadOS 1.0.14、macOS 1.0.16、tvOS 1.0.17）改为只有一种协议栈，并更新 `loopback-address` 的路由与 iOS 上的 IPv6；
-2026-11-08 在 `loopback-address` 一节补充 Swipt，并去掉「包括所有网络」开着时 UDP 的说法；
-同日按 iPad 实测补充只做环回时的 `route-address` 写法，并改写「包括所有网络」开着时的说明。
+2026-10-22 补充 mihomo 1.19.33 的 `dns-mode`；2026-10-29 按 v1.19.33-clash.4 补充隧道读包失败时的处理；
+2026-11-07 按 SDK v1.19.33-clash.5（iOS 与 iPadOS 1.0.14、macOS 1.0.16、tvOS 1.0.17）改为只有一种协议栈。
 此参考版本不代表所有 App Store 版本均已包含相同功能。
 字段名称可对照 [mihomo TUN 文档](https://wiki.metacubex.one/config/inbound/tun/)。
 

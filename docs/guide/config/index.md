@@ -41,9 +41,6 @@ and less likely to produce surprising behavior after an update.
   time; traffic stats no longer count direct traffic as proxy traffic; an
   occasional crash is fixed, and after reloading a configuration the app no
   longer reports a failed start the next time it opens.
-- **Loopback VPN**: `tun.loopback-address` sends connections to the addresses
-  you name back to this device, ready for sideloading tools and services on the
-  device. See [Loopback addresses](./inbound#loopback-address).
 - **One network stack**: starting with Clash for iOS and iPadOS 1.0.14, macOS
   1.0.16, and tvOS 1.0.17, whatever TUN's `stack` and the `ip-stack` of
   WireGuard, OpenVPN, MASQUE, and ZeroTier nodes say, the configuration
