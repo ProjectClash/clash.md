@@ -1,6 +1,6 @@
 ---
 title: Clash Core 配置参考
-description: Clash Core 的 mihomo YAML 配置参考，提供 185 项配置索引、含 EasyTier 的协议指南及 Apple 平台支持说明。
+description: Clash Core 的 mihomo YAML 配置参考，提供 184 项配置索引、含 EasyTier 的协议指南及 Apple 平台支持说明。
 keywords: [Clash Core 配置, mihomo YAML, Clash 配置, iOS Clash, macOS Clash, tvOS Clash]
 head:
   - - link
@@ -94,12 +94,12 @@ head:
 
 ## 版本说明
 
-本页提供 185 项配置索引；`proxies`、`listeners` 等项目下的协议参数，请查对应专题。
+本页提供 184 项配置索引；`proxies`、`listeners` 等项目下的协议参数，请查对应专题。
 部分行为随版本变化，以已安装版本提供的功能为准。
 
 ::: details 文档参考版本
 
-185 项字段表于 2026-09-14 按 Clash Core
+184 项字段表于 2026-09-14 按 Clash Core
 `5bca0bcb73cd6dcb2d276be31f3a149211388c6d` 核对。
 
 出站类型清单与 EasyTier 专题于 2026-09-24 按

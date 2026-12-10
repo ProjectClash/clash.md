@@ -5,7 +5,7 @@
   "sdkLockRevision": "869ba8f5eccc205f2a69f52f91aecff68562a6e2",
   "shippedBuildVerification": "not-verified",
   "source": {
-    "fieldCount": 185,
+    "fieldCount": 184,
     "note": "Reviewed inventory entries; container entries do not enumerate all nested protocol options."
   },
   "fields": [
@@ -2947,23 +2947,6 @@
       },
       "tvos": {
         "status": "na",
-        "note": "tun-audited"
-      }
-    },
-    {
-      "path": "tun.loopback-address",
-      "type": "[]netip.Addr",
-      "category": "tun",
-      "ios": {
-        "status": "limited",
-        "note": "tun-audited"
-      },
-      "macos": {
-        "status": "limited",
-        "note": "tun-audited"
-      },
-      "tvos": {
-        "status": "limited",
         "note": "tun-audited"
       }
     },

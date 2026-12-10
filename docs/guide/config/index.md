@@ -1,6 +1,6 @@
 ---
 title: Clash Core configuration reference
-description: A mihomo YAML reference for Clash Core, with 185 configuration entries, protocol guides including EasyTier, and Apple platform support notes.
+description: A mihomo YAML reference for Clash Core, with 184 configuration entries, protocol guides including EasyTier, and Apple platform support notes.
 keywords: [Clash Core configuration, mihomo YAML, Clash configuration, iOS Clash, macOS Clash, tvOS Clash]
 head:
   - - link
@@ -15,7 +15,7 @@ head:
 # Clash Core configuration reference
 
 Use this reference whenever you need to inspect mihomo YAML. A first
-configuration does not need to begin with 185 fields: start with the
+configuration does not need to begin with 184 fields: start with the
 [best-practice template](/guide/config/best-practice), then return to the exact
 field when a specific need appears.
 
@@ -110,13 +110,13 @@ Additional notes: [Apple platforms](./apple-platforms) · [Security](./security)
 
 ## Version notes
 
-This index contains 185 entries. For nested protocol parameters under entries
+This index contains 184 entries. For nested protocol parameters under entries
 such as `proxies` and `listeners`, consult the relevant guide. Some behavior
 changes between versions; use the features available in your installed version.
 
 ::: details Documentation reference version
 
-The 185-entry field matrix was reviewed on 2026-09-14 against Clash Core
+The 184-entry field matrix was reviewed on 2026-09-14 against Clash Core
 `5bca0bcb73cd6dcb2d276be31f3a149211388c6d`.
 
 The outbound type list and EasyTier guide were checked on 2026-09-24 against

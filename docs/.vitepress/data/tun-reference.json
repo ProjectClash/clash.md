@@ -200,13 +200,6 @@
       "en": "ICMP state timeout in seconds; does not enable remote ICMP forwarding."
     },
     {
-      "path": "tun.loopback-address",
-      "group": "network",
-      "status": "limited",
-      "zh": "用于 TCP 回环地址处理；不用于排除网段或选择应用。",
-      "en": "Used for TCP loopback address handling; does not exclude networks or select apps."
-    },
-    {
       "path": "tun.include-interface",
       "group": "filters",
       "status": "unsupported",

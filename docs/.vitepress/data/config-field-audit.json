@@ -1836,11 +1836,6 @@
       "category": "tun"
     },
     {
-      "path": "tun.loopback-address",
-      "type": "[]netip.Addr",
-      "category": "tun"
-    },
-    {
       "path": "tun.mtu",
       "type": "uint32",
       "category": "tun"

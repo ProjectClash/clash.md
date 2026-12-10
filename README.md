@@ -102,7 +102,7 @@ YAML or constructor validation does not establish server or device connectivity.
 
 The September 24 protocol update checks the outbound type list and EasyTier
 against public Hako SDK `v1.19.31-hako.1`, revision
-`7ea70d15bf8b67257928efe45c12f16d4ffc9f61`. It is separate from the 185-entry
+`7ea70d15bf8b67257928efe45c12f16d4ffc9f61`. It is separate from the 184-entry
 field audit above. Keep the EasyTier platform restriction, DNS notes, protocol
 count, sidebar links, and both language versions in sync; the mobile SDK accepts
 EasyTier only as a REJECT placeholder.
