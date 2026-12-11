@@ -23,7 +23,7 @@ const fields = audit.fields.map(field => ({
 })).concat(audit.tunInventory.map(field => {
   const reviewed = tunMap.get(field.path)
   if (!reviewed) throw new Error(`Unreviewed field: ${field.path}`)
-  return { ...field, ...Object.fromEntries(platforms.map(platform => [platform, { status: reviewed.status, note: 'tun-audited' }])) }
+  return { ...field, ...Object.fromEntries(platforms.map(platform => [platform, { status: reviewed.platforms?.[platform] ?? reviewed.status, note: 'tun-audited' }])) }
 })).sort((a, b) => a.category.localeCompare(b.category) || a.path.localeCompare(b.path))
 if (new Set(fields.map(field => field.path)).size !== fields.length) throw new Error('Duplicate field')
 for (const field of fields) {

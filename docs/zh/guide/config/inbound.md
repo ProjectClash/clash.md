@@ -115,6 +115,7 @@ macOS 的进程/UID 分流使用规则配置；`tun.include-uid` 等字段在三
 | `endpoint-independent-nat` | 配置可以读取，但更改它不会改变当前 NAT 行为。 |
 | `disable-icmp-forwarding` | 固定为 true，ICMP 应答在本地生成。请用实际访问验证代理连接，不要只看 ping。 |
 | `icmp-timeout` | ICMP 状态超时，单位为秒；设置它不会开启远端 ICMP 转发。 |
+| `loopback-address` | 发往这些地址的连接折回本机，用作环回 VPN；只在 Mac 与 Apple TV 上生效，见[回环地址](#loopback-address)。 |
 
 :::
 
@@ -182,6 +183,40 @@ Clash 会重新连接。
 - 自动：配置没写 `tun.inet6-address` 也用默认地址，跟着当前网络；
 - 始终：不看网络，一直接管。
 
+## 回环地址（loopback-address） {#loopback-address}
+
+有些工具和本机上的开发服务要通过「环回 VPN」连回本机：发往一个约定地址的连接，经
+VPN 折回这台设备。`tun.loopback-address` 就是做这件事的。Clash 在 mihomo 上游的
+基础上多做了几件事，下面分开说明。
+
+**只在 Mac 与 Apple TV 上生效。**iPhone 与 iPad 不支持这一项，配置里写了也不生效。
+
+### mihomo 上游 {#loopback-upstream}
+
+- 发往这些地址的 TCP 连接，会折回发起它的本机。上游的各个协议栈（gvisor、system、
+  mixed、mips）都只处理 TCP，UDP 照常转发。
+- 上游不会为它单独加路由，这个地址要落在隧道的路由里。auto-route 的默认路由一般
+  已经覆盖它；但写了 `route-address` 把范围收窄、`route-exclude-address` 盖住了它，
+  或者本地有更具体的路由（比如局域网正好是 10.7.0.0/24）时，要自己处理。
+
+### Clash（Mac 与 Apple TV） {#loopback-clash}
+
+最小配置：
+
+```yaml
+tun:
+  loopback-address:
+    - 10.7.0.1
+```
+
+- TCP 和 UDP 都会折回本机。
+- Clash 自动把每个 IPv4 回环地址按 /32 主机路由放进隧道，不用另写 `route-address`；
+  IPv6 回环地址按 /128 放进去，前提是隧道声明了 IPv6。除了这几条主机路由，隧道的
+  其他设置照旧。
+- 保存后断开再重新连接。
+
+以上适用于 macOS 1.0.16、tvOS 1.0.17 起的 Clash。
+
 ## 其他入站设置
 
 本地代理端口、`allow-lan`、listeners 和外部控制器用于提供本地服务，按需设置即可。
@@ -199,8 +234,8 @@ Linux 的 `routing-mark`、iptables、TPROXY 路由，以及用 `interface-name`
 
 更新于 2026-09-14，依据 Clash Core `5bca0bcb73cd6dcb2d276be31f3a149211388c6d`；
 2026-10-10 补充 mihomo 1.19.32 的 `mips` 协议栈与 `congestion-controller`；
-2026-10-22 补充 mihomo 1.19.33 的 `dns-mode`；2026-10-29 按 v1.19.33-clash.4 补充隧道读包失败时的处理；
-2026-11-07 按 SDK v1.19.33-clash.5（iOS 与 iPadOS 1.0.14、macOS 1.0.16、tvOS 1.0.17）改为只有一种协议栈。
+2026-10-22 补充 mihomo 1.19.33 的 `dns-mode`；2026-10-24 按 SDK v1.19.33-clash.3 更新 `loopback-address`；2026-10-29 按 v1.19.33-clash.4 补充隧道读包失败时的处理；
+2026-11-07 按 SDK v1.19.33-clash.5（iOS 与 iPadOS 1.0.14、macOS 1.0.16、tvOS 1.0.17）改为只有一种协议栈，并更新 `loopback-address` 的路由。
 此参考版本不代表所有 App Store 版本均已包含相同功能。
 字段名称可对照 [mihomo TUN 文档](https://wiki.metacubex.one/config/inbound/tun/)。
 

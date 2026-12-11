@@ -200,6 +200,16 @@
       "en": "ICMP state timeout in seconds; does not enable remote ICMP forwarding."
     },
     {
+      "path": "tun.loopback-address",
+      "group": "network",
+      "status": "limited",
+      "platforms": {
+        "ios": "unsupported"
+      },
+      "zh": "发往这些地址的连接折回本机；只在 Mac 与 Apple TV 上生效，iPhone 与 iPad 不支持。",
+      "en": "Connections to these addresses loop back to this device; works on Mac and Apple TV only, not on iPhone or iPad."
+    },
+    {
       "path": "tun.include-interface",
       "group": "filters",
       "status": "unsupported",

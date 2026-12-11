@@ -1,6 +1,6 @@
 ---
 title: Clash Core 配置参考
-description: Clash Core 的 mihomo YAML 配置参考，提供 184 项配置索引、含 EasyTier 的协议指南及 Apple 平台支持说明。
+description: Clash Core 的 mihomo YAML 配置参考，提供 185 项配置索引、含 EasyTier 的协议指南及 Apple 平台支持说明。
 keywords: [Clash Core 配置, mihomo YAML, Clash 配置, iOS Clash, macOS Clash, tvOS Clash]
 head:
   - - link
@@ -35,6 +35,8 @@ head:
   详见[模块与 HTTPS 解密](/zh/guide/modules)。
 - **更稳定**：Mac 长时间开着时更省内存；流量统计里，直连的流量不再算进代理；修好了
   偶发的闪退，以及重新载入配置后，下次打开 App 时误报启动失败。
+- **环回 VPN**：Mac 与 Apple TV 上，`tun.loopback-address` 让发往指定地址的连接折回本机，
+  本机上的服务可以直接用。详见[回环地址](./inbound#loopback-address)。
 - **只有一种协议栈**：iOS 与 iPadOS 1.0.14、macOS 1.0.16、tvOS 1.0.17 起，TUN 的 `stack`
   与 WireGuard、OpenVPN、MASQUE、ZeroTier 节点的 `ip-stack` 写什么都能照常连接，统一按同一种协议栈运行，App 会提示这一项不生效。
   详见 [TUN](./inbound#example)。
@@ -94,12 +96,12 @@ head:
 
 ## 版本说明
 
-本页提供 184 项配置索引；`proxies`、`listeners` 等项目下的协议参数，请查对应专题。
+本页提供 185 项配置索引；`proxies`、`listeners` 等项目下的协议参数，请查对应专题。
 部分行为随版本变化，以已安装版本提供的功能为准。
 
 ::: details 文档参考版本
 
-184 项字段表于 2026-09-14 按 Clash Core
+185 项字段表于 2026-09-14 按 Clash Core
 `5bca0bcb73cd6dcb2d276be31f3a149211388c6d` 核对。
 
 出站类型清单与 EasyTier 专题于 2026-09-24 按

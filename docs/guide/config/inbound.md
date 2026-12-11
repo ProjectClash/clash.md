@@ -127,6 +127,7 @@ do not change your saved YAML.
 | `endpoint-independent-nat` | Accepted, but changing it does not change current NAT behavior. |
 | `disable-icmp-forwarding` | Always true, with local ICMP replies. Verify the proxy by accessing a destination, rather than relying on ping alone. |
 | `icmp-timeout` | ICMP state timeout in seconds; does not enable remote ICMP forwarding. |
+| `loopback-address` | Connections to these addresses loop back to this device, as a loopback VPN; Mac and Apple TV only. See [Loopback addresses](#loopback-address). |
 
 :::
 
@@ -202,6 +203,46 @@ The **IPv6** group decides whether the tunnel captures IPv6:
   `tun.inet6-address`, and follows the current network;
 - Always: captures IPv6 all the time, whatever the network.
 
+## Loopback addresses (loopback-address) {#loopback-address}
+
+Some tools and local development services reach this device through a
+"loopback VPN": connections to an agreed address go into the VPN and come back
+to the same device. `tun.loopback-address` does this. Clash does more than
+upstream mihomo here, so the two are described separately below.
+
+**Mac and Apple TV only.** iPhone and iPad do not support this field; it has no
+effect there even when the configuration sets it.
+
+### Upstream mihomo {#loopback-upstream}
+
+- TCP connections to these addresses loop back to the device that opened them.
+  Every upstream stack (gvisor, system, mixed, mips) handles TCP only; UDP is
+  forwarded as usual.
+- Upstream adds no route of its own, so the address has to fall inside the
+  tunnel's routes. The auto-route default route usually covers it. You need to
+  handle it yourself when `route-address` narrows the range,
+  `route-exclude-address` covers the address, or a more specific local route
+  exists (for example, a local network that happens to be 10.7.0.0/24).
+
+### Clash (Mac and Apple TV) {#loopback-clash}
+
+Minimal configuration:
+
+```yaml
+tun:
+  loopback-address:
+    - 10.7.0.1
+```
+
+- TCP and UDP both loop back to this device.
+- Clash adds each IPv4 loopback address to the tunnel as a /32 host route, so
+  no `route-address` entry is needed. IPv6 loopback addresses go in as /128
+  routes when the tunnel declares IPv6. Apart from these host routes, the
+  tunnel's other settings are unchanged.
+- Save, then disconnect and reconnect.
+
+This applies to Clash for macOS 1.0.16 and tvOS 1.0.17 and later.
+
 ## Other inbound settings
 
 Local proxy ports, `allow-lan`, listeners, and external controllers provide local
@@ -221,10 +262,11 @@ versions; use the features available in your installed version.
 
 Updated 2026-09-14, based on Clash Core `5bca0bcb73cd6dcb2d276be31f3a149211388c6d`;
 the `mips` stack and `congestion-controller` from mihomo 1.19.32 were added on 2026-10-10,
-and `dns-mode` from mihomo 1.19.33 on 2026-10-22. Tunnel read-failure handling
-for v1.19.33-clash.4 was added on 2026-10-29. On 2026-11-07, the guide moved to
-the single network stack of SDK v1.19.33-clash.5 (Clash for iOS and iPadOS
-1.0.14, macOS 1.0.16, and tvOS 1.0.17).
+and `dns-mode` from mihomo 1.19.33 on 2026-10-22. `loopback-address` was updated
+for SDK v1.19.33-clash.3 on 2026-10-24, and tunnel read-failure handling for
+v1.19.33-clash.4 on 2026-10-29. On 2026-11-07, the guide moved to the single
+network stack of SDK v1.19.33-clash.5 (Clash for iOS and iPadOS 1.0.14, macOS
+1.0.16, and tvOS 1.0.17), and updated `loopback-address` routing.
 Not every App Store version necessarily includes the same features. For field
 names, see the
 [mihomo TUN documentation](https://wiki.metacubex.one/config/inbound/tun/).
