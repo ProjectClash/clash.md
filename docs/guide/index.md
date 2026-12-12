@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Add your own Clash or mihomo configuration on iPhone, iPad, Mac, or Apple TV, choose a route, and make your first connection.
+description: Add your own Clash or mihomo configuration on iPhone, iPad, Mac, or Apple TV, pick a server, and make your first connection.
 keywords:
   - Clash guide
   - add Clash profile on iPhone
@@ -11,7 +11,7 @@ jsonLd:
   "@context": https://schema.org
   "@type": HowTo
   name: How to get started with Clash on Apple platforms
-  description: Add your own Clash or mihomo configuration, choose a route, and make your first connection.
+  description: Add your own Clash or mihomo configuration, pick a server, and make your first connection.
   inLanguage: en-US
   supply:
     - "@type": HowToSupply

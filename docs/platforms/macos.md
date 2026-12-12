@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Clash for Mac
-description: Clash for Mac keeps browsers, downloads, and development tools on the right routes, with connection, mode, and speed controls in the menu bar.
+description: Clash for Mac sends browsers, downloads, and developer tools where your rules say, with connect, mode, and live speed right in the menu bar.
 keywords:
   - Clash for Mac
   - Clash macOS
@@ -13,7 +13,7 @@ jsonLd:
   "@id": https://clash.md/platforms/macos#webpage
   url: https://clash.md/platforms/macos
   name: Clash for Mac
-  description: Clash for Mac keeps browsers, downloads, and development tools on the right routes, with connection, mode, and speed controls in the menu bar.
+  description: Clash for Mac sends browsers, downloads, and developer tools where your rules say, with connect, mode, and live speed right in the menu bar.
   inLanguage: en-US
   isPartOf:
     "@id": https://clash.md/#website

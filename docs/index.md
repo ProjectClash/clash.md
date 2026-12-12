@@ -1,9 +1,11 @@
 ---
 layout: doc
-title: Clash for Apple Platforms
-titleTemplate: Clash for Apple Platforms
-description: Clash is a native, rule-based proxy utility for iPhone, iPad, Mac, and Apple TV, built on mihomo with both its client and Clash Core open source.
+title: 'Clash: the official app for iPhone, iPad, Mac, and Apple TV'
+titleTemplate: 'Clash: the official app for iPhone, iPad, Mac, and Apple TV'
+description: "The official Clash app on the App Store: a native, rule-based proxy for iPhone, iPad, Mac, and Apple TV. Fully open source, completely free."
 keywords:
+  - official Clash app
+  - Clash App Store
   - Clash for Apple platforms
   - Clash iOS
   - Clash macOS
@@ -15,7 +17,7 @@ jsonLd:
   "@graph":
     - "@type": Organization
       "@id": https://clash.md/#organization
-      name: Clash Team
+      name: ProjectClash
       url: https://clash.md/
       logo: https://clash.md/brand/clash-app-icon.png
       sameAs:
@@ -26,7 +28,7 @@ jsonLd:
       "@id": https://clash.md/#website
       url: https://clash.md/
       name: Clash
-      alternateName: Clash for Apple Platforms
+      alternateName: Clash for iPhone, iPad, Mac, and Apple TV
       publisher:
         "@id": https://clash.md/#organization
       about:
@@ -37,7 +39,7 @@ jsonLd:
     - "@type": SoftwareApplication
       "@id": https://clash.md/#app
       name: Clash
-      description: Clash is a native, rule-based proxy utility for iPhone, iPad, Mac, and Apple TV, built on mihomo with both its client and Clash Core open source.
+      description: "The official Clash app on the App Store: a native, rule-based proxy for iPhone, iPad, Mac, and Apple TV. Fully open source, completely free."
       applicationCategory: UtilitiesApplication
       operatingSystem:
         - iOS

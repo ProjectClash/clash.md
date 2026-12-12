@@ -1,6 +1,6 @@
 ---
 layout: doc
-title: Clash Core · Apple 代理内核
+title: Clash Core · 驱动 Clash 的开源代理内核
 description: Clash Core 是驱动 Clash、面向 Apple NetworkExtension 调校的完整开源 mihomo 代理内核，提供 SDK 发行版、构建信息与真机实测。
 keywords:
   - Clash Core
@@ -14,7 +14,7 @@ jsonLd:
     - "@type": WebPage
       "@id": https://clash.md/zh/core#webpage
       url: https://clash.md/zh/core
-      name: Clash Core · Apple 代理内核
+      name: Clash Core · 驱动 Clash 的开源代理内核
       description: Clash Core 是驱动 Clash、面向 Apple NetworkExtension 调校的完整开源 mihomo 代理内核，提供 SDK 发行版、构建信息与真机实测。
       inLanguage: zh-CN
       isPartOf:

@@ -1,6 +1,6 @@
 ---
 title: Mac guide
-description: Add and switch Clash profiles, choose modes and routes, use the menu bar, check Connections, and make sure a new setting has taken effect on Mac.
+description: Add and switch Clash profiles, pick a mode and a node, use the menu bar, check Connections, and make sure a new setting has kicked in on Mac.
 keywords:
   - Clash Mac guide
   - Clash macOS Profile

@@ -1,6 +1,6 @@
 ---
 title: Apple TV guide
-description: Add and switch Clash profiles, choose modes and nodes, connect, check Connections, and make sure a new setting has taken effect on Apple TV.
+description: Add and switch Clash profiles, pick a mode and a node, connect, check Connections, and make sure a new setting has kicked in on Apple TV.
 keywords:
   - Clash Apple TV guide
   - Clash tvOS Profile

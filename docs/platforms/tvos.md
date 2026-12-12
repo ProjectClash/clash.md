@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Clash for Apple TV
-description: Put Clash directly on Apple TV, choose your own profile and route, and leave the router alone—with a native interface built for the big screen and Siri Remote.
+description: "Clash for Apple TV: add your own profile, pick a route with the Siri Remote, and start watching. No router changes, nothing else in the house affected."
 keywords:
   - Clash for Apple TV
   - Clash tvOS
@@ -13,7 +13,7 @@ jsonLd:
   "@id": https://clash.md/platforms/tvos#webpage
   url: https://clash.md/platforms/tvos
   name: Clash for Apple TV
-  description: Put Clash directly on Apple TV, choose your own profile and route, and leave the router alone—with a native interface built for the big screen and Siri Remote.
+  description: "Clash for Apple TV: add your own profile, pick a route with the Siri Remote, and start watching. No router changes, nothing else in the house affected."
   inLanguage: en-US
   isPartOf:
     "@id": https://clash.md/#website

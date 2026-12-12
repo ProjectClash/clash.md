@@ -1,9 +1,11 @@
 ---
 layout: doc
-title: Clash Apple 原生客户端
-titleTemplate: Clash Apple 原生客户端
-description: Clash 是面向 iPhone、iPad、Mac 与 Apple TV 的原生规则分流工具，基于 mihomo，客户端与 Clash Core 均已完整开源。
+title: Clash 官方正版 · iPhone、iPad、Mac 与 Apple TV 原生 App
+titleTemplate: Clash 官方正版 · iPhone、iPad、Mac 与 Apple TV 原生 App
+description: App Store 上的 Clash 官方正版，用 Apple 原生打造的规则分流工具，支持 iPhone、iPad、Mac 与 Apple TV。还是原来的配置，还是熟悉的规则，全开源、全免费。
 keywords:
+  - Clash 官方正版
+  - Clash App Store
   - Clash Apple全平台
   - Clash iOS
   - Clash macOS
@@ -15,7 +17,7 @@ jsonLd:
   "@graph":
     - "@type": Organization
       "@id": https://clash.md/#organization
-      name: Clash Team
+      name: ProjectClash
       url: https://clash.md/
       logo: https://clash.md/brand/clash-app-icon.png
       sameAs:
@@ -26,7 +28,7 @@ jsonLd:
       "@id": https://clash.md/#website
       url: https://clash.md/
       name: Clash
-      alternateName: Clash Apple 原生客户端
+      alternateName: Clash 官方正版
       publisher:
         "@id": https://clash.md/#organization
       about:
@@ -37,7 +39,7 @@ jsonLd:
     - "@type": SoftwareApplication
       "@id": https://clash.md/#app
       name: Clash
-      description: Clash 是面向 iPhone、iPad、Mac 与 Apple TV 的原生规则分流工具，基于 mihomo，客户端与 Clash Core 均已完整开源。
+      description: App Store 上的 Clash 官方正版，用 Apple 原生打造的规则分流工具，支持 iPhone、iPad、Mac 与 Apple TV。还是原来的配置，还是熟悉的规则，全开源、全免费。
       applicationCategory: UtilitiesApplication
       operatingSystem:
         - iOS

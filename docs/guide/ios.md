@@ -1,6 +1,6 @@
 ---
 title: iPhone and iPad guide
-description: Add and switch Clash profiles, choose modes and routes, connect, check Connections, and make sure a new setting has taken effect on iPhone and iPad.
+description: Add and switch Clash profiles, pick a mode and a node, connect, check Connections, and make sure a new setting has kicked in on iPhone and iPad.
 keywords:
   - Clash iPhone guide
   - Clash iPad guide

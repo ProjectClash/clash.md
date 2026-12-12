@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Clash for iPhone and iPad
-description: Clash for iPhone and iPad responds as networks change, with system shortcuts close at hand and profiles, routes, and connections easy to see.
+description: "Clash for iPhone and iPad: connect from Control Center, Shortcuts, or Siri, follow your own rules as you move between Wi-Fi and cellular, and see where every connection goes."
 keywords:
   - Clash for iPhone
   - Clash for iPad
@@ -14,7 +14,7 @@ jsonLd:
   "@id": https://clash.md/platforms/ios#webpage
   url: https://clash.md/platforms/ios
   name: Clash for iPhone and iPad
-  description: Clash for iPhone and iPad responds as networks change, with system shortcuts close at hand and profiles, routes, and connections easy to see.
+  description: "Clash for iPhone and iPad: connect from Control Center, Shortcuts, or Siri, follow your own rules as you move between Wi-Fi and cellular, and see where every connection goes."
   inLanguage: en-US
   isPartOf:
     "@id": https://clash.md/#website

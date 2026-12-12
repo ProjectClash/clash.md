@@ -1,6 +1,6 @@
 ---
 title: Clash compatibility with mihomo, sing-box, Surge, Quantumult X, Shadowrocket, Stash and Loon
-description: Recommended migration paths for Profile URLs, YAML configurations, and nodes from mihomo, sing-box, Surge, Quantumult X, Shadowrocket, Stash, and Loon.
+description: Moving to Clash from mihomo, sing-box, Surge, Quantumult X, Shadowrocket, Stash, or Loon? How to bring over your Profile URLs, YAML configurations, and servers.
 head:
   - - link
     - rel: canonical

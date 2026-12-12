@@ -44,7 +44,7 @@ export default defineConfig({
   title: 'Clash',
   titleTemplate: ':title · Clash',
   description:
-    'A native, rule-based proxy app for iPhone, iPad, Mac, and Apple TV. Powered by Clash Core.',
+    'The official Clash app for iPhone, iPad, Mac, and Apple TV: a native, rule-based proxy, fully open source and completely free.',
   base: siteBase,
   cleanUrls: true,
   lastUpdated: true,
@@ -484,7 +484,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       link: '/zh/',
-      description: '由 Clash Core 驱动、为 Apple 平台原生打造的基于规则的网络代理工具。',
+      description: 'App Store 上的 Clash 官方正版：用 Apple 原生打造的规则分流工具，全开源、全免费。',
       themeConfig: {
         darkModeSwitchLabel: '外观',
         lightModeSwitchTitle: '切换到浅色模式',
