@@ -47,7 +47,7 @@ jsonLd:
       url: https://clash.md/
       downloadUrl: https://apps.apple.com/app/id6794257189
       softwareHelp: https://clash.md/guide/
-      image: https://clash.md/og-clash.png
+      image: https://clash.md/og-clash-en.png
       screenshot:
         - https://clash.md/screenshots/hero/apple-product-lockup-official-light.webp
         - https://clash.md/screenshots/hero/apple-product-lockup-official-dark.webp
