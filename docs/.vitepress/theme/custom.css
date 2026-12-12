@@ -650,6 +650,19 @@ button:focus-visible {
 
 .product-hero-title-sub {
   color: var(--vp-c-text-3);
+  font-size: 0.762em;
+}
+
+:lang(en) .product-hero-title-sub {
+  font-size: 0.698em;
+}
+
+.product-hero-title-sub-part {
+  white-space: nowrap;
+}
+
+:lang(en) .product-hero-title-main {
+  white-space: normal;
 }
 
 .product-lede {
@@ -1143,6 +1156,10 @@ button:focus-visible {
   :lang(zh) .product-hero h1 {
     gap: 0.14em;
     font-size: clamp(32px, 10vw, 44px);
+  }
+
+  :lang(en) .product-hero h1 {
+    font-size: clamp(34px, 10.5vw, 46px);
   }
 
   .product-lede {

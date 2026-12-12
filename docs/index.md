@@ -66,8 +66,8 @@ pageClass: clash-home
 <section class="product-hero">
   <div class="product-hero-copy">
     <p class="product-eyebrow">Rule-based proxy utility · powered by Clash Core</p>
-    <h1><span class="product-hero-title-main"><span class="product-hero-title-brand">Clash</span><span class="product-hero-title-rest"> is back.</span></span><span class="product-hero-title-sub">This time, it’s native.</span></h1>
-    <p class="product-lede"><span class="product-lede-hook">Same profiles. Same rules. Clash, the way you remember it.</span><span class="product-lede-proof">Built on mihomo, with both the native client and Clash Core open source.</span></p>
+    <h1><span class="product-hero-title-sub"><span class="product-hero-title-sub-part">The classic,</span> <span class="product-hero-title-sub-part">built native for Apple.</span></span><span class="product-hero-title-main"><span class="product-hero-title-brand">Clash</span><span class="product-hero-title-rest">, <span class="product-hero-title-sub-part">the official app.</span></span></span></h1>
+    <p class="product-lede"><span class="product-lede-hook">Same profiles. Same rules. Clash, the way you remember it.</span><span class="product-lede-proof">Open source. Free.</span></p>
     <div class="product-actions">
       <AppStoreBadge />
     </div>
@@ -81,7 +81,7 @@ pageClass: clash-home
 
 <section class="open-source-proof" aria-labelledby="open-source-proof-title">
   <div class="open-source-proof-copy">
-    <p class="section-kicker">A tribute to the classic · A commitment to open source</p>
+    <p class="section-kicker">A commitment to open source</p>
     <h2 id="open-source-proof-title"><span>A privacy tool</span><span>should never ask for blind trust.</span></h2>
     <p>A proxy client can access your profiles, DNS lookups, and every connection it handles. That should never be a black box. You do not have to take our word for what Clash does: the native client and Clash Core are both fully open source, so anyone can inspect the complete implementation.</p>
   </div>

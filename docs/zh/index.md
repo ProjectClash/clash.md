@@ -66,8 +66,8 @@ pageClass: clash-home
 <section class="product-hero">
   <div class="product-hero-copy">
     <p class="product-eyebrow">基于规则的网络代理工具 · 由 Clash Core 驱动</p>
-    <h1><span class="product-hero-title-main"><span class="product-hero-title-brand">Clash</span><span class="product-hero-title-rest">，经典回归</span></span><span class="product-hero-title-sub">这次是 Apple 原生</span></h1>
-    <p class="product-lede"><span class="product-lede-hook">还是原来的配置，还是熟悉的规则。</span><span class="product-lede-proof">基于 mihomo，原生客户端与 Clash Core 均已完整开源。</span></p>
+    <h1><span class="product-hero-title-sub"><span class="product-hero-title-sub-part">用 Apple 原生打造经典</span></span><span class="product-hero-title-main"><span class="product-hero-title-brand">Clash</span><span class="product-hero-title-rest">，官方正版</span></span></h1>
+    <p class="product-lede"><span class="product-lede-hook">还是原来的配置，还是熟悉的规则。</span><span class="product-lede-proof">全开源、全免费。</span></p>
     <div class="product-actions">
       <AppStoreBadge locale="zh" />
     </div>
@@ -81,7 +81,7 @@ pageClass: clash-home
 
 <section class="open-source-proof" aria-labelledby="open-source-proof-title">
   <div class="open-source-proof-copy">
-    <p class="section-kicker">向经典致敬 · 向开源致敬</p>
+    <p class="section-kicker">向开源致敬</p>
     <h2 id="open-source-proof-title"><span>保护隐私的工具，</span><span>不该要求你盲目信任。</span></h2>
     <p>代理客户端能接触你的配置、DNS 与每一次经过它的连接，它最不应该是一个黑盒。你不必只听我们保证“什么都没做”：Clash 原生客户端与 Clash Core 均已完整开源，任何人都能检查完整实现。</p>
   </div>
