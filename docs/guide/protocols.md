@@ -11,20 +11,20 @@ head:
       href: https://clash.md/zh/guide/protocols
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which proxy protocols does Clash support?","acceptedAnswer":{"@type":"Answer","text":"Clash supports 24 proxy and networking protocols, plus four built-in outbounds: DIRECT, DNS, REJECT, and REMATCH. EasyTier works on Mac only; iPhone, iPad, and Apple TV keep EasyTier nodes from a configuration but refuse connections through them."}},{"@type":"Question","name":"How do I use ss:// and other share links with Clash?","acceptedAnswer":{"@type":"Answer","text":"Convert standalone share links or Base64 node lists to mihomo YAML, or enter the server, port, credentials, and protocol parameters in the node editor on iPhone, iPad, and Mac."}},{"@type":"Question","name":"How do I move a configuration from another app?","acceptedAnswer":{"@type":"Answer","text":"Prefer a Profile URL that returns mihomo YAML. Nodes from sing-box, Surge, or Quantumult X can also be recreated in Clash from their protocol parameters."}},{"@type":"Question","name":"What do I need to start using Clash?","acceptedAnswer":{"@type":"Answer","text":"Bring a mihomo configuration or HTTPS Profile URL that you choose and trust, then add it to Clash."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which proxy protocols does Clash support?","acceptedAnswer":{"@type":"Answer","text":"Clash supports 24 proxy and networking protocols, plus four built-in outbounds: DIRECT, DNS, REJECT, and REMATCH. EasyTier works on Mac only; iPhone, iPad, and Apple TV keep EasyTier nodes in your configuration but won''t send traffic through them."}},{"@type":"Question","name":"How do I use ss:// and other share links with Clash?","acceptedAnswer":{"@type":"Answer","text":"Convert single-server share links or Base64 node lists to mihomo YAML, or type the server, port, credentials, and protocol settings into the node editor on iPhone, iPad, and Mac."}},{"@type":"Question","name":"How do I move a configuration from another app?","acceptedAnswer":{"@type":"Answer","text":"Your best bet is a Profile URL that serves mihomo YAML. Nodes from sing-box, Surge, or Quantumult X can also be re-entered in Clash by hand."}},{"@type":"Question","name":"What do I need to start using Clash?","acceptedAnswer":{"@type":"Answer","text":"Bring a mihomo configuration or HTTPS Profile URL that you choose and trust, then add it to Clash."}}]}'
 ---
 
 # Supported proxy protocols in Clash
 
 Clash supports **24 proxy and networking protocols**, plus four
 [built-in outbounds](/guide/config/outbound/built-in) — `DIRECT`, `DNS`,
-`REJECT`, and `REMATCH` — for 28 outbound types in all. Nodes live in a mihomo
-YAML configuration, which you can add directly or through an HTTPS Profile URL
-that returns it.
+`REJECT`, and `REMATCH` — for 28 outbound types in all. Your nodes (individual
+proxy servers) are listed in a mihomo YAML configuration. Add that file
+directly, or add an HTTPS Profile URL that serves it.
 
 [EasyTier](/guide/config/outbound/easytier) works on Mac only. On iPhone, iPad,
-and Apple TV, EasyTier nodes in a configuration are kept but refuse connections
-through them.
+and Apple TV, Clash keeps any EasyTier nodes in your configuration, but won't
+send traffic through them.
 
 ## Complete protocol list
 
@@ -34,64 +34,65 @@ through them.
 - [GOST Relay](/guide/config/outbound/gost-relay) · [WireGuard](/guide/config/outbound/wireguard) · [Tailscale](/guide/config/outbound/tailscale) · [ZeroTier](/guide/config/outbound/zerotier) · [SSH](/guide/config/outbound/ssh)
 - [EasyTier (macOS)](/guide/config/outbound/easytier) · [MASQUE](/guide/config/outbound/masque) · [TrustTunnel](/guide/config/outbound/trusttunnel) · [OpenVPN](/guide/config/outbound/openvpn)
 
-## Configuration paths
+## Ways to add a configuration {#configuration-paths}
 
-All three platforms accept an HTTPS Profile URL whose response is valid mihomo
-YAML. Other entry points are platform-specific:
+All three platforms accept an HTTPS Profile URL that serves valid mihomo YAML.
+Everything else depends on the device:
 
 - iPhone and iPad: YAML files, the share sheet, clipboard content, QR codes
   containing a Profile URL, and the node editor;
 - Mac: YAML files, clipboard content, and the node editor;
 - Apple TV: Profile URLs and the nodes contained in those Profiles.
 
-For standalone node links such as `ss://`, `ssr://`, and `vmess://`, or a
-Base64 node list, convert the source to mihomo YAML. On iPhone, iPad, and Mac,
-you can also recreate the node from its server, port, credentials, and protocol
-parameters in the node editor.
+Have a single-server share link like `ss://`, `ssr://`, or `vmess://`, or a
+Base64 list of nodes? Convert it to mihomo YAML first. On iPhone, iPad, and Mac,
+you can also type the server, port, credentials, and protocol settings into the
+node editor.
 
 ## Move nodes from another app
 
-Clash uses mihomo YAML as its configuration format. When moving from sing-box
-JSON, a Surge profile, or Quantumult X, prefer a profile URL that returns mihomo YAML or recreate
-the node in Clash from its protocol parameters.
+Clash's configuration format is mihomo YAML. Moving from sing-box (JSON),
+Surge, or Quantumult X? Your best bet is a Profile URL that serves mihomo YAML.
+Otherwise, re-enter each node in Clash by hand.
 
 For recommended migration paths by app, read the
 [compatibility guide](/guide/compatibility).
 
-## Configuration essentials
+## Before you connect {#configuration-essentials}
 
-- Use a server, credentials, and protocol parameters you choose and trust.
+- Use servers and credentials you picked yourself and trust.
 - Match TLS, transport, obfuscation, UDP, and authentication options to the
   server.
 - Choose a transport and UDP mode supported by the protocol.
-- Run latency and live connection tests after saving.
+- After saving, run a latency test, then try a real connection.
 
 ## Frequently asked questions
 
 ### Can I use EasyTier on iPhone or Apple TV?
 
 No. EasyTier works on Mac only. iPhone, iPad, and Apple TV keep EasyTier
-nodes from a configuration but refuse traffic through them. On Mac, follow the
+nodes in your configuration but won't send traffic through them. On Mac, follow
+the
 [EasyTier guide](/guide/config/outbound/easytier).
 
 ### Does Clash support ShadowsocksR?
 
-Yes. ShadowsocksR is available through mihomo YAML, a compatible profile URL
-that returns mihomo YAML, or by entering the parameters from an `ssr://` link
-in the node editor.
+Yes. ShadowsocksR is available through mihomo YAML, a Profile URL that serves
+mihomo YAML, or by typing the settings from an `ssr://` link into the node
+editor.
 
 ### Does Clash support WireGuard, OpenVPN and Tailscale?
 
-They are available as outbound types. Their credentials, addresses, routes,
-and other required fields must be configured correctly, and real connectivity
-still depends on the server, network, and Apple platform.
+Yes, all three are available. Fill in their credentials, addresses, routes, and
+other required fields correctly. Whether they actually connect still depends on
+the server, your network, and which Apple device you're on.
 
 ### Does Clash support Hysteria2, TUIC and AnyTLS?
 
-Yes. All three are supported through mihomo YAML, compatible profile URLs that
-return mihomo YAML, or manual node entry.
+Yes. All three are supported through mihomo YAML, a Profile URL that serves
+mihomo YAML, or by entering the node by hand.
 
-### Does Clash support Snell for Surge servers?
+### Can Clash connect to Snell servers set up for Surge? {#does-clash-support-snell-for-surge-servers}
 
-Yes, including Snell v6. Configure a compatible Snell server in Clash, then
-recreate its policy groups and rules in mihomo YAML.
+Yes, including Snell v6. Add the Snell server in Clash, then rebuild your
+Surge policy groups and rules in mihomo YAML.

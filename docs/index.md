@@ -66,8 +66,8 @@ pageClass: clash-home
 <section class="product-hero">
   <div class="product-hero-copy">
     <p class="product-eyebrow">Rule-based proxy utility · powered by Clash Core</p>
-    <h1><span class="product-hero-title-sub"><span class="product-hero-title-sub-part">The classic,</span> <span class="product-hero-title-sub-part">built native for Apple.</span></span><span class="product-hero-title-main"><span class="product-hero-title-brand">Clash</span><span class="product-hero-title-rest">, <span class="product-hero-title-sub-part">the official app.</span></span></span></h1>
-    <p class="product-lede"><span class="product-lede-hook">Same profiles. Same rules.</span><span class="product-lede-proof">Open source. Free.</span></p>
+    <h1><span class="product-hero-title-sub"><span class="product-hero-title-sub-part">A classic,</span> <span class="product-hero-title-sub-part">built natively for Apple.</span></span><span class="product-hero-title-main"><span class="product-hero-title-brand">Clash</span><span class="product-hero-title-rest">, <span class="product-hero-title-sub-part">the official app.</span></span></span></h1>
+    <p class="product-lede"><span class="product-lede-hook">Same profiles. Same rules.</span><span class="product-lede-proof">Fully open source. Completely free.</span></p>
     <div class="product-actions">
       <AppStoreBadge />
     </div>
@@ -96,14 +96,14 @@ pageClass: clash-home
   <div class="platform-stage-heading">
     <p class="section-kicker">Same profiles · Same rules</p>
     <h2 id="platform-stage-title">Switch screens, not habits.</h2>
-    <p>One Clash Core and the same configuration model across iPhone, iPad, Mac, and Apple TV. Only the interaction changes—native on every platform.</p>
+    <p>Same Clash Core, same profiles, on iPhone, iPad, Mac, and Apple TV. Only the controls change to fit each device, and every version is a native app.</p>
   </div>
   <div class="platform-stage-grid">
     <article class="platform-preview platform-preview--mobile">
       <div class="platform-preview-copy">
         <span>iPhone + iPad</span>
         <h3>Mobile devices</h3>
-        <p>A touch-first interface for iPhone and iPad. Lightweight, direct, and there when you need it.</p>
+        <p>Designed for touch on iPhone and iPad. Simple, quick, and always within reach.</p>
         <a class="platform-preview-link" href="/platforms/ios">Explore iPhone + iPad →</a>
       </div>
       <div class="platform-preview-media platform-preview-media--mobile">
@@ -115,7 +115,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Mac</span>
         <h3>Desktop</h3>
-        <p>A native desktop interface for Mac. Built around windows, keyboard, pointer, and menu bar to fit the way you work.</p>
+        <p>A real Mac app that works the way your Mac does, with windows, keyboard, mouse, and the menu bar.</p>
         <a class="platform-preview-link" href="/platforms/macos">Explore Mac →</a>
       </div>
       <div class="platform-preview-media">
@@ -125,8 +125,8 @@ pageClass: clash-home
     <article class="platform-preview platform-preview--tv">
       <div class="platform-preview-copy">
         <span>Apple TV</span>
-        <h3>Living-room TV</h3>
-        <p>A big-screen interface for Apple TV. Designed for focus navigation and Siri Remote, so it stays comfortable from the sofa.</p>
+        <h3>Living room</h3>
+        <p>Made for the big screen and the Siri Remote, so it's easy to use from the couch.</p>
         <a class="platform-preview-link" href="/platforms/tvos">Explore Apple TV →</a>
       </div>
       <div class="platform-preview-media">

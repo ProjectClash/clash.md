@@ -36,7 +36,7 @@ pageClass: clash-platform-page
 <section class="platform-detail-hero">
   <p class="product-eyebrow">Clash for iPhone + iPad</p>
   <h1><span class="platform-detail-title-main">Wi-Fi to cellular.</span><span class="platform-detail-title-sub">Without constant toggling.</span></h1>
-  <p class="platform-detail-lede">Start a connection from Control Center, Shortcuts, or Siri. Clash responds to Wi-Fi and cellular changes on your terms, while routes and connections stay clear in the app.</p>
+  <p class="platform-detail-lede">Start a connection from Control Center, Shortcuts, or Siri. When you switch between Wi-Fi and cellular, Clash follows the rules you set, and the app shows exactly where each connection goes.</p>
   <div class="product-actions">
     <AppStoreBadge destination="iphone" />
   </div>
@@ -49,7 +49,7 @@ pageClass: clash-platform-page
 <section class="platform-detail-section">
   <div class="platform-detail-heading">
     <p class="section-kicker">Made for mobile</p>
-    <h2>Less fiddling. More certainty.</h2>
+    <h2>Less fiddling. Fewer surprises.</h2>
   </div>
   <div class="platform-feature-grid">
     <article>
@@ -59,8 +59,8 @@ pageClass: clash-platform-page
     </article>
     <article>
       <span>02</span>
-      <h3>Relax when networks change</h3>
-      <p>Move from home Wi-Fi to cellular and let your own conditions decide when Clash connects.</p>
+      <h3>No hassle when networks change</h3>
+      <p>Go from home Wi-Fi to cellular, and Clash connects or disconnects automatically based on conditions you set.</p>
     </article>
     <article>
       <span>03</span>
@@ -80,7 +80,7 @@ pageClass: clash-platform-page
     <article>
       <span>06</span>
       <h3>Quick on iPhone. Clear on iPad.</h3>
-      <p>Move fast on the small screen and use the extra canvas on iPad without losing capability.</p>
+      <p>Get things done fast on iPhone, and see more at once on the bigger iPad screen. Every feature is on both.</p>
     </article>
   </div>
 </section>
@@ -127,6 +127,6 @@ pageClass: clash-platform-page
 <section class="platform-privacy-callout">
   <p class="section-kicker">Security and privacy</p>
   <h2>Your configuration is not our business.</h2>
-  <p>No account, analytics, advertising, tracking, or automatic diagnostics upload. Both the Clash client and Clash Core are open source, keeping the whole product open to inspection.</p>
+  <p>No account, analytics, advertising, tracking, or automatic diagnostics upload. Both the Clash client and Clash Core are open source, so anyone can check exactly how the whole app works.</p>
   <a href="/guide/privacy-model">Read the privacy model →</a>
 </section>

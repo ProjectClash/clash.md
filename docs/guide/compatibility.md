@@ -1,6 +1,6 @@
 ---
 title: Clash compatibility with mihomo, sing-box, Surge, Quantumult X, Shadowrocket, Stash and Loon
-description: Recommended migration paths for profile URLs, YAML configurations, and nodes from mihomo, sing-box, Surge, Quantumult X, Shadowrocket, Stash, and Loon.
+description: Recommended migration paths for Profile URLs, YAML configurations, and nodes from mihomo, sing-box, Surge, Quantumult X, Shadowrocket, Stash, and Loon.
 head:
   - - link
     - rel: canonical
@@ -11,69 +11,70 @@ head:
       href: https://clash.md/zh/guide/compatibility
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move sing-box nodes to Clash?","acceptedAnswer":{"@type":"Answer","text":"Prefer a provider profile URL that returns mihomo YAML, or recreate the node in Clash from its protocol parameters."}},{"@type":"Question","name":"How do I move Surge or Quantumult X nodes?","acceptedAnswer":{"@type":"Answer","text":"Use a profile URL that returns mihomo YAML, or add the node from its original server and protocol parameters."}},{"@type":"Question","name":"Can I reuse a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes when the provider returns mihomo YAML from its HTTPS profile URL. Shadowrocket modules can be imported into Clash Modules by pasting their links."}},{"@type":"Question","name":"How do I use ss:// links or Base64 node lists?","acceptedAnswer":{"@type":"Answer","text":"Convert them to mihomo YAML or enter their server, port, credentials and protocol parameters in the Clash node editor."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move sing-box nodes to Clash?","acceptedAnswer":{"@type":"Answer","text":"Your best bet is a provider Profile URL that serves mihomo YAML. Otherwise, re-enter the server''s details in Clash by hand."}},{"@type":"Question","name":"How do I move Surge or Quantumult X nodes?","acceptedAnswer":{"@type":"Answer","text":"Use a Profile URL that serves mihomo YAML, or re-enter the server''s details by hand: its address and protocol settings."}},{"@type":"Question","name":"Can I reuse a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as your provider''s HTTPS Profile URL can serve mihomo YAML. Shadowrocket modules import into Clash Modules directly: just paste their links."}},{"@type":"Question","name":"How do I use ss:// links or Base64 node lists?","acceptedAnswer":{"@type":"Answer","text":"Convert them to mihomo YAML, or type their server, port, credentials, and protocol settings into the Clash node editor."}}]}'
 ---
 
 # Clash compatibility with popular proxy apps
 
-**Short answer:** Clash directly reads mihomo-format YAML configurations and HTTPS profile URLs that return mihomo YAML, including standard Clash / mihomo YAML used by Stash. Servers and nodes from sing-box, Surge, Quantumult X, Shadowrocket, or Loon can be reused through a compatible profile URL or parameter-based node entry.
+**Short answer:** Clash reads mihomo-format YAML directly, whether it's a file or comes from an HTTPS Profile URL. That includes the standard Clash / mihomo YAML Stash uses. Coming from sing-box, Surge, Quantumult X, Shadowrocket, or Loon? Your servers (Clash calls them nodes) still work: use a Profile URL that serves mihomo YAML, or enter each server's details by hand.
 
 ## Choose the app you use now
 
-| Current app | Recommended configuration path | Node path | Details |
+| Current app | Best way to bring your configuration | Your nodes | Details |
 | --- | --- | --- | --- |
-| Clash / mihomo | Use standard mihomo YAML directly | Use directly | [mihomo compatibility](/guide/compatibility/mihomo) |
-| sing-box | Use a profile URL that returns mihomo YAML, or prepare YAML | Add supported protocol parameters | [sing-box compatibility](/guide/compatibility/sing-box) |
-| Surge | Use a profile URL that returns mihomo YAML, or recreate nodes | Shared protocols include Snell | [Surge compatibility](/guide/compatibility/surge) |
-| Quantumult X | Use a profile URL that returns mihomo YAML | Parameter-based entry also works | [Quantumult X compatibility](/guide/compatibility/quantumult-x) |
-| Shadowrocket | Use a profile URL that returns mihomo YAML | Parameter-based entry also works | [Shadowrocket compatibility](/guide/compatibility/shadowrocket) |
-| Stash | Use standard Clash / mihomo YAML directly | Use directly | [Stash compatibility](/guide/compatibility/stash) |
-| Loon | Use a profile URL that returns mihomo YAML | Parameter-based entry also works | [Loon compatibility](/guide/compatibility/loon) |
+| Clash / mihomo | Standard mihomo YAML works as is | Work as is | [mihomo compatibility](/guide/compatibility/mihomo) |
+| sing-box | Use a Profile URL that serves mihomo YAML, or convert it to mihomo YAML | Re-enter by hand if the protocol is supported | [sing-box compatibility](/guide/compatibility/sing-box) |
+| Surge | Use a Profile URL that serves mihomo YAML, or re-enter nodes by hand | Re-enter by hand; Snell is supported too | [Surge compatibility](/guide/compatibility/surge) |
+| Quantumult X | Use a Profile URL that serves mihomo YAML | Can also be re-entered by hand | [Quantumult X compatibility](/guide/compatibility/quantumult-x) |
+| Shadowrocket | Use a Profile URL that serves mihomo YAML | Can also be re-entered by hand | [Shadowrocket compatibility](/guide/compatibility/shadowrocket) |
+| Stash | Standard Clash / mihomo YAML works as is | Work as is | [Stash compatibility](/guide/compatibility/stash) |
+| Loon | Use a Profile URL that serves mihomo YAML | Can also be re-entered by hand | [Loon compatibility](/guide/compatibility/loon) |
 
-## Three kinds of compatibility
+## What “compatible” means {#three-kinds-of-compatibility}
 
-1. **Configuration-file compatibility** — direct reuse of complete configurations.
-2. **Remote-profile compatibility** — receiving mihomo YAML from an HTTPS profile URL.
-3. **Protocol interoperability** — connecting directly to the same server.
+1. **Your configuration file works as is**: you reuse the whole thing.
+2. **Your Profile URL works**: it serves mihomo YAML to Clash over HTTPS.
+3. **Your servers work**: Clash connects directly to the same server.
 
-Clash provides broad remote-profile and protocol interoperability.
+Clash is broadly compatible on the last two: Profile URLs and servers.
 Modules from popular proxy apps [import directly](#modules); other
-product-specific settings can be recreated with mihomo YAML and Clash rules.
+app-specific settings can be rebuilt with mihomo YAML and Clash rules.
 
 ## What can Clash import directly?
 
 | Source | Result |
 | --- | --- |
 | mihomo YAML configuration | Import directly |
-| HTTPS profile URL returning mihomo YAML | Add the URL directly; Download Identity is switchable |
-| Standalone node links such as `ss://` | Convert to mihomo YAML or recreate the node from its parameters |
+| HTTPS Profile URL serving mihomo YAML | Add the URL directly. If the service expects a different app, change Download Identity ([see below](#how-remote-requests-identify-clash)) |
+| Single-server share links such as `ss://` | Convert to mihomo YAML, or re-enter the server's details by hand |
 | Base64 node list | Convert to mihomo YAML before import |
-| QR code containing an HTTPS profile URL | Scan to add a remote configuration |
-| Module link from a popular proxy app | Paste into Add Module to import it directly |
+| QR code containing an HTTPS Profile URL | Scan to add a remote configuration |
+| Module link from a popular proxy app | Paste into **Add Module** to import it directly |
 
 See the [complete protocol list](/guide/protocols).
 
 ## Modules
 
-Modules from popular proxy apps can be imported into Clash
-[Modules](/guide/modules) as they are: paste the module link into **Add
-Module**. Clash recognizes the format from the content first and the link's
-extension second:
+Modules from other popular proxy apps work in Clash
+[Modules](/guide/modules) without changes: paste the module link into **Add
+Module**. Clash checks the file's contents first, then the link's file
+extension:
 
 | Format | How it is recognized | What takes effect |
 | --- | --- | --- |
-| Surge modules (`.sgmodule`), Shadowrocket modules (`.module`) | Any other INI-style module is read this way | Rules, URL / header / body rewrites, local mappings, `[MITM]` hostnames, scripts, `[Host]`, and panels; `[Proxy]` and `[Proxy Group]` are skipped |
-| Loon plugins (`.plugin`, `.lpx`) | The extension, or a `[Rewrite]` or `[Argument]` section | `[Argument]` becomes the module's **Settings**; rules, rewrites, scripts, and MITM hostnames; `[General]` accepts only some keys |
+| Surge modules (`.sgmodule`), Shadowrocket modules (`.module`) | Also the fallback for any other INI-style module | Rules, URL / header / body rewrites, local mappings, `[MITM]` hostnames, scripts, `[Host]`, and panels; `[Proxy]` and `[Proxy Group]` are skipped |
+| Loon plugins (`.plugin`, `.lpx`) | The extension, or a `[Rewrite]` or `[Argument]` section | `[Argument]` becomes the module's **Settings**; rules, rewrites, scripts, and MITM hostnames; only some `[General]` keys are supported |
 | Stash overrides (`.stoverride`) | The extension, or YAML content | Rules and rule providers, MITM / rewrites / scripts under `http`, scheduled scripts, and tiles as panels; `proxies` is skipped |
 | Quantumult X resources (`.conf`, `.snippet`) | The extension, or sections such as `rewrite_local`, `filter_local`, or `task_local` | Local sections only: `[rewrite_local]`, `[mitm]`, `[filter_local]`, and `[task_local]`; remote resources named by `rewrite_remote` or `filter_remote` are not fetched |
 
-DNS scripts, rule scripts, and certificate replacements do not take effect in
-any format; **Skipped** in module details explains each line.
+In every format, DNS scripts, rule scripts, and lines that swap in a different
+certificate are ignored. The **Skipped** section in module details lists each
+one and why.
 
-Modules are available on iPhone, iPad, and Mac (Clash for iOS and iPadOS
-1.0.13 and macOS 1.0.15 or later); Apple TV does not support modules.
+Modules work on iPhone and iPad (Clash 1.0.13 or later) and Mac (Clash 1.0.15
+or later). Apple TV doesn't support modules.
 
-## How remote requests identify Clash
+## How Clash identifies itself when downloading {#how-remote-requests-identify-clash}
 
 When Clash downloads a Profile URL, it sends a `User-Agent` like this by
 default:
@@ -102,16 +103,17 @@ Every download for a configuration uses one `User-Agent`, chosen in this order:
 
 The same value is used when the app downloads and when the core updates proxy
 providers, rule providers, and geo data in the background. The Profile URL
-itself only looks at the Download User-Agent you set for that configuration in
-the app, then falls back to Download Identity; a `global-ua` inside the
-downloaded file is not used to fetch the URL itself.
+itself is the exception: Clash fetches it with the Download User-Agent you set
+for that configuration in the app, or with Download Identity if you didn't set
+one. A `global-ua` written inside the downloaded file isn't used to fetch that
+same file.
 
 If a service only accepts certain client names, switch to FlClash or Clash
 Verge under **More › App Settings › Client Settings › Download Identity ›
-Profile URL Compatibility**; on Apple TV, use **More › User-Agent**. Only these
-three choices exist, and you cannot type your own. When a Profile URL answers
-with a redirect and the current identity is not FlClash, the app retries once as
-FlClash.
+Profile URL Compatibility**; on Apple TV, use **More › User-Agent**. There are
+three options: Clash (the default), FlClash, and Clash Verge. You can't enter
+your own. When a Profile URL answers with a redirect and the current identity
+is not FlClash, the app retries once as FlClash.
 
 The receiving service can see the app version, Darwin version, and hardware
 model. The `User-Agent` contains no account, device name, or advertising
@@ -121,30 +123,30 @@ identifier.
 
 ### Can I reuse my Shadowrocket remote profile?
 
-Yes when the provider returns mihomo-compatible YAML from the HTTPS profile
-URL. Shadowrocket modules can be imported directly by pasting their links;
-recreate rules and app settings with Clash rules and settings. See the dedicated
+Yes, as long as your provider's HTTPS Profile URL can serve mihomo-compatible
+YAML. Shadowrocket modules import directly: just paste their links. Your rules
+and app settings need to be rebuilt in Clash. See the dedicated
 [Shadowrocket compatibility guide](/guide/compatibility/shadowrocket).
 
-### Can I use the same provider profile URL?
+### Can I use the same provider Profile URL?
 
-Yes, if the provider can return mihomo-compatible YAML. Clash can switch its Download Identity to FlClash or Clash Verge for panels that select an output format by client name.
+Yes, if your provider can serve mihomo-compatible YAML. If the provider picks the format based on the app's name, switch Clash's Download Identity to FlClash or Clash Verge.
 
 ### Can I keep using the same server?
 
-When the protocol and all required parameters are supported, the same server
-works directly.
+Yes, as long as Clash supports its protocol and every setting it needs.
 
 ### Does compatibility mean affiliation?
 
-Brand names identify configuration and protocol compatibility. The Clash app
+No. We name other apps only to show which configurations and protocols work
+with Clash. The Clash app
 ([`ProjectClash/Clash-Client`](https://github.com/ProjectClash/Clash-Client)) and Clash Core, the core that powers it
-([`ProjectClash/Clash`](https://github.com/ProjectClash/Clash)), are both developed and maintained independently by
-ProjectClash.
+([`ProjectClash/Clash`](https://github.com/ProjectClash/Clash)), are developed and maintained by ProjectClash, an
+independent team.
 
-Get the official Clash on the [App Store](https://apps.apple.com/app/id6794257189): official releases ship only on the
-App Store, native on iPhone, iPad, Mac, and Apple TV, open source, and free, with a
-core built on open-source projects including mihomo and sing-tun.
+Get the official Clash on the [App Store](https://apps.apple.com/app/id6794257189), the only place official releases
+ship. It runs natively on iPhone, iPad, Mac, and Apple TV, is fully open source, and is completely free. Its
+core is built on open-source projects including mihomo and sing-tun.
 
 We are not Dreamacro's Clash (`Dreamacro/clash`), and certainly not Fndroid's Clash
 for Windows (`Fndroid/clash_for_windows_pkg`); both were deleted from GitHub in

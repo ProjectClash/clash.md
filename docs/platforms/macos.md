@@ -35,7 +35,7 @@ pageClass: clash-platform-page
 <section class="platform-detail-hero">
   <p class="product-eyebrow">Clash for Mac</p>
   <h1><span class="platform-detail-title-main">Keep working.</span><span class="platform-detail-title-sub">Stop fighting the network.</span></h1>
-  <p class="platform-detail-lede">Clash handles connections by your rules in the background. Connection, mode, and speed stay close in the menu bar, with active connections, rules, and logs ready when you want a closer look.</p>
+  <p class="platform-detail-lede">Clash routes your traffic by your rules in the background. Connect, switch modes, and check speed right from the menu bar, and open the app when you want to see connections, rules, and logs.</p>
   <div class="product-actions">
     <AppStoreBadge platform="mac-app-store" destination="mac" />
   </div>
@@ -50,9 +50,9 @@ pageClass: clash-platform-page
     <h2>A proxy should solve problems, not become one.</h2>
   </div>
   <div class="platform-feature-grid">
-    <article><span>01</span><h3>At hand in the menu bar</h3><p>Connect, disconnect, switch modes, choose nodes, and see live speed without interrupting your work.</p></article>
+    <article><span>01</span><h3>Right in the menu bar</h3><p>Connect, disconnect, switch modes, choose nodes, and see live speed without interrupting your work.</p></article>
     <article><span>02</span><h3>Different tools, different routes</h3><p>Route browsers, download tools, and development environments by process name, executable path, or UID.</p></article>
-    <article><span>03</span><h3>Every connection, in view</h3><p>Active connections, recent history, matched rules, and logs stay together—with less guesswork.</p></article>
+    <article><span>03</span><h3>Every connection, in view</h3><p>Active connections, recent history, matched rules, and logs, all in one place. No more guessing.</p></article>
     <article><span>04</span><h3>Make routine actions effortless</h3><p>Use Shortcuts to start, stop, change modes, check status, or import a profile, and keep status or a favorite policy group on the desktop with a widget.</p></article>
     <article><span>05</span><h3>Your network, in one view</h3><p>Check node latency, DNS queries, network quality, and NAT status inside Clash.</p></article>
     <article><span>06</span><h3>Feels like a Mac app</h3><p>A native window, keyboard, pointer, and menu bar—not a mobile interface stretched onto the desktop.</p></article>
@@ -72,6 +72,6 @@ pageClass: clash-platform-page
 
 <section class="platform-privacy-callout">
   <p class="section-kicker">Security and privacy</p><h2>Your profile. Your nodes. Your traffic.</h2>
-  <p>No account, analytics, or automatic log and diagnostics upload. Both the Clash client and Clash Core are open source, keeping the whole product open to inspection.</p>
+  <p>No account, analytics, or automatic log and diagnostics upload. Both the Clash client and Clash Core are open source, so anyone can check exactly how the whole app works.</p>
   <a href="/guide/privacy-model">Read the privacy model →</a>
 </section>

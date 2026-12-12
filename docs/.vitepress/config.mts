@@ -44,7 +44,7 @@ export default defineConfig({
   title: 'Clash',
   titleTemplate: ':title · Clash',
   description:
-    'A native rule-based proxy utility for Apple platforms, powered by Clash Core.',
+    'A native, rule-based proxy app for iPhone, iPad, Mac, and Apple TV. Powered by Clash Core.',
   base: siteBase,
   cleanUrls: true,
   lastUpdated: true,
@@ -331,11 +331,11 @@ export default defineConfig({
             text: 'Community',
             items: [
               {
-                text: 'Official channel',
+                text: 'Telegram · Official channel',
                 link: 'https://t.me/clashbyclash'
               },
               {
-                text: 'Official community group',
+                text: 'Telegram · Official group',
                 link: 'https://t.me/+t__WNRvjUbk3M2Nl'
               },
               {
@@ -343,11 +343,11 @@ export default defineConfig({
                 link: 'https://x.com/ClashbyClash'
               },
               {
-                text: 'Clash client',
+                text: 'GitHub · Clash app',
                 link: 'https://github.com/ProjectClash/Clash-Client'
               },
               {
-                text: 'Clash Core',
+                text: 'GitHub · Clash Core',
                 link: 'https://github.com/ProjectClash/Clash'
               }
             ]
@@ -370,7 +370,7 @@ export default defineConfig({
                   ]
                 },
                 { text: 'Modules and HTTPS decryption', link: '/guide/modules' },
-                { text: 'clash-cli command line', link: '/guide/clash-cli' },
+                { text: 'clash-cli (command line)', link: '/guide/clash-cli' },
                 {
                   text: 'Configuration best practices',
                   link: '/guide/config/best-practice'
@@ -428,7 +428,7 @@ export default defineConfig({
                   text: 'Configuration notes',
                   collapsed: true,
                   items: [
-                    { text: 'Apple platforms', link: '/guide/config/apple-platforms' },
+                    { text: 'Differences by device', link: '/guide/config/apple-platforms' },
                     { text: 'Security', link: '/guide/config/security' }
                   ]
                 },

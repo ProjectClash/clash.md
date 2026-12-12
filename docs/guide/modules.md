@@ -30,9 +30,10 @@ jsonLd:
 
 # Modules and HTTPS decryption
 
-A module bundles rules, rewrites, scripts, panels, and settings so you can turn
-them on, off, or update them together. Clash imports modules from popular proxy
-apps as they are, and every configuration shares the same set of modules.
+A module bundles rules, rewrites, scripts, panels, and settings into one package
+you can switch on, switch off, or update in one go. Clash imports modules from
+other popular proxy apps without changes, and all your configurations share one
+set of modules.
 
 | Platform | Modules and HTTPS decryption |
 | --- | --- |
@@ -41,8 +42,8 @@ apps as they are, and every configuration shares the same set of modules.
 | Apple TV | Unsupported; modules turned on elsewhere do not apply on Apple TV |
 
 <nav class="everyday-task-grid" aria-label="Module topics">
-  <a href="#add-a-module"><strong>Add a module</strong><span>Link, manual, and install links</span></a>
-  <a href="#what-takes-effect"><strong>What takes effect</strong><span>Rules, rewrites, and Skipped</span></a>
+  <a href="#add-a-module"><strong>Add a module</strong><span>From a link, by hand, or from a web page</span></a>
+  <a href="#what-takes-effect"><strong>What takes effect</strong><span>What runs and what's skipped</span></a>
   <a href="#manage-modules"><strong>Manage modules</strong><span>Switches, order, and updates</span></a>
   <a href="#module-details"><strong>Module details</strong><span>Panels, settings, and sections</span></a>
   <a href="#scripts"><strong>Scripts</strong><span>Triggers and notifications</span></a>
@@ -68,42 +69,44 @@ or off.
 - **⊕ Add Module** at the top right: choose **Link** to paste a module link, or
   **Manual** to write the module yourself. **Name** is optional; tap **Add**.
 - **The Add Module card** at the bottom: tap the paste button to the right of
-  **Module Link** to add the module link or module text on the clipboard at
-  once, or type a link into **Module Link** and press **done** on the keyboard
-  (Return on Mac). **New Module** opens the manual page with a template that
-  starts with `#!name=`.
+  **Module Link** to add whatever module link or module text is on your
+  clipboard right away, or type a link into **Module Link** and press **done**
+  on the keyboard (Return on Mac). **New Module** opens the manual page with a
+  template that starts with `#!name=`.
 - **Install links on the web**: `clash://install-module?url=<encoded module
   link>`. Opening one only fills in **Add Module**; nothing is installed until
   you tap **Add**.
 
-A new module is on and takes effect right away. Clash recognizes the format from
-the content first and the link's extension second. Content without any
-`[section]` is refused with "This isn't a module, so it wasn't added." See
+New modules are switched on and take effect right away. Clash works out the
+format from the file's contents first, then the link's file extension. Content
+without any `[section]` is refused with "This isn't a module, so it wasn't
+added." See
 [compatibility](/guide/compatibility#modules) for how each format is recognized.
 
 ## What takes effect
 
 | Content | How Clash handles it |
 | --- | --- |
-| Rules | Take effect ahead of the configuration's own rules. A rule naming a policy group the current configuration lacks uses the configuration's final match target or its first select group instead |
+| Rules | Checked before your configuration's own rules. If a rule names a policy group your current configuration doesn't have, Clash falls back to the configuration's final catch-all target or its first `select` group |
 | URL, header, and body rewrites; local mappings | Take effect. HTTPS requests need HTTPS decryption to be ready |
 | Scripts | Run by trigger; see [Scripts](#scripts) |
-| Hostnames to decrypt | Merge into the HTTPS decryption scope; see [Which sites are decrypted](#which-sites-are-decrypted) |
+| Hostnames to decrypt | Added to the list of sites HTTPS decryption covers; see [Which sites are decrypted](#which-sites-are-decrypted) |
 | Panels | Appear under **Panels** in module details |
 | Module parameters | Appear under **Settings** in module details, where you can change them |
 | General settings | Partly: for example addresses that skip the proxy, DNS servers, and IPv6. Where they conflict with Clash's own settings, Clash wins |
 
 Anything that does not take effect is listed under **Skipped** in module
-details, each line with its reason. Common ones:
+details, each line with its reason. Common reasons:
 
-- a module cannot add proxy nodes or replace the certificate;
-- Clash does not run DNS scripts or rule scripts;
-- content that points to files on the module author's own device;
-- syntax Clash does not support.
+- modules can't add proxy nodes or swap the certificate;
+- Clash doesn't run DNS scripts or rule scripts;
+- the line points to a file on the module author's own device;
+- Clash doesn't support that syntax.
 
-Some lines under **Skipped** still work: a line written for another app that
-"still works here", or one where only some options have no effect, keeps its
-main effect.
+Not everything under **Skipped** is broken. A line marked "This line is in
+another app's format, and it works here as written." works as is. A line marked
+"Some options in this line have no effect, so they were skipped." still does its
+main job; only those options are ignored.
 
 ## Manage modules
 
@@ -117,20 +120,21 @@ main effect.
   modules added from a link), **Move Up**, **Move Down**, or **Delete**; use ＋
   in the toolbar to add a module and ⟳ to update all.
 
-Modules apply to every configuration, and switching configurations does not
-change their switches. Rules that name a policy group are matched against the
-current configuration's own groups. When the current configuration cannot use
-modules, Clash says so and runs the configuration as usual.
+Modules apply to every configuration; switching configurations leaves each
+module on or off as it was. A module rule that names a policy group uses the
+group with that name in whichever configuration is running. If the current
+configuration can't use modules, Clash tells you and runs the configuration as
+usual.
 
-The configuration page notes any setting a module or override script changed,
-for example: "Module “X” sets “Y”, which runs over this."
+If a module or override script changes a setting, the configuration page says
+so under that setting, for example: "Module “X” sets “Y”, which runs over this."
 
 ## Module details
 
 Tap a module's ⓘ. From top to bottom:
 
-- **Name and switch**: rename it and tap **Save**; the **Enable** switch;
-  author, source, and when it was updated.
+- **Name and switch**: rename the module (then tap **Save**), turn it on or off
+  with **Enable**, and see its author, source, and last update.
 - **Information**: version date and homepage.
 - **Panels**: shown when the module has panels, with results from its scripts;
   tap ↻ to refresh.
@@ -144,8 +148,8 @@ Tap a module's ⓘ. From top to bottom:
 
 ## Scripts
 
-Scripts in modules run as they are. Clash does not cap their size or number; iPhone and iPad decide by available memory. Scripts and resources
-given as http(s) links work too.
+Module scripts run unchanged. Clash doesn't limit how large they are or how many you have; on iPhone and iPad, available memory decides whether a script can run. Scripts and resources
+linked by an http(s) URL work too.
 
 Each script shows its trigger:
 
@@ -159,10 +163,10 @@ Each script shows its trigger:
 
 Scheduled scripts are listed under **Scripts** in module details (**Other
 Scripts** when the module also has request or response scripts); there is no
-separate scheduled-task screen. While Clash is connected, swipe left on or
-touch and hold the row on iPhone and iPad, or click **Run Now** under it on Mac,
-to run it once right away. Tap a script row (**Show Script…** on Mac) to read
-the script.
+separate scheduled-task screen. To run one right away while Clash is connected:
+on iPhone and iPad, swipe left on its row or touch and hold it; on Mac, click
+**Run Now** under it. Tap a script row (**Show Script…** on Mac) to read the
+script.
 
 Script notifications are system notifications. Tapping one copies its text and,
 when it carries a link, opens the link. Clash asks for notification permission
@@ -171,22 +175,22 @@ only when you first add or turn on a module that sends notifications.
 ## HTTPS decryption
 
 Modules that rewrite or inspect HTTPS content need HTTPS decryption. A site is
-decrypted only when all three hold:
+decrypted only when all three of these are true:
 
 1. a module that names the site is on;
 2. the **HTTPS Decryption** switch at the top of Modules is on;
 3. **Certificate** shows **Ready**.
 
-**HTTPS Decryption** is off by default. Once you have started installing the
-certificate or turned the switch on, Clash turns it on by itself when the
-certificate becomes trusted; if you turn it off, it stays off. The certificate
-moves through **Not Created**, **Not Installed**, **Not Trusted**, and
-**Ready**.
+**HTTPS Decryption** starts out off. Once you've started installing the
+certificate (or turned the switch on), Clash turns it on automatically as soon
+as the certificate is trusted. If you turn it off yourself, Clash leaves it
+off. The certificate's status goes from **Not Created** to **Not Installed**,
+**Not Trusted**, and finally **Ready**.
 
 ### Install the certificate on iPhone and iPad
 
-When a module that is on needs decryption and the certificate is not ready,
-Modules shows **Install Certificate**:
+If a module you've turned on needs decryption and the certificate isn't ready,
+the Modules page shows **Install Certificate**:
 
 1. Tap **Install Certificate** and allow the download, then install **Clash
    Module Certificate** in Settings > General > VPN & Device Management.
@@ -203,13 +207,14 @@ failure; click again to retry.
 
 ### Which sites are decrypted
 
-The scope is built from the hostnames in every module that is on, merged in
-module order, and shown read-only under **Sites** in module details. You cannot
-add or exclude a hostname in the app directly. To change the scope:
+The list of sites to decrypt comes from the hostnames in all the modules you've
+turned on, combined in module order. You can view it (but not edit it) under
+**Sites** in module details. You can't add or exclude a single hostname in the
+app; to change the list:
 
 - turn the module off;
 - turn **HTTPS Decryption** off;
-- create a module that appends hostnames to the existing scope:
+- create a module that adds hostnames to the existing list:
 
 ```ini
 #!name=Extra decryption scope
@@ -219,19 +224,18 @@ hostname = %APPEND% example.com
 
 ### Before the certificate is ready
 
-The parts of a module that need decryption wait, and their section is marked
-**Needs HTTPS Decryption** or **Certificate Needed**, with a count such as "N
-entries · in use once HTTPS Decryption is ready". The rest of the module works
-as usual, including ordinary rules, general settings, and scheduled,
+Anything in a module that needs decryption is put on hold, and its section is
+marked **Needs HTTPS Decryption** or **Certificate Needed**, with a count such
+as "N entries · in use once HTTPS Decryption is ready". The rest of the module
+works as usual, including ordinary rules, general settings, and scheduled,
 network-change, and panel scripts.
 
 ## Write a module
 
 A module is a plain-text file: `#!` lines at the top give its name, description,
-and settings, and `[sections]` below hold rules, rewrites, and scripts. Put it
-at any address that opens over http(s) and paste the link into **Add Module**;
-for your own devices only, you can also choose **Manual** and paste the whole
-text.
+and settings, and `[sections]` below hold rules, rewrites, and scripts. Host it
+at any http(s) address and paste the link into **Add Module**. If it's just for
+your own devices, you can also choose **Manual** and paste in the whole text.
 
 ### The smallest module
 
@@ -270,12 +274,12 @@ written).
 
 | Section | Each line | Needs HTTPS decryption |
 | --- | --- | --- |
-| `[Rule]` | A rule, written as in a configuration's `rules`. The policy is `DIRECT`, `REJECT`, or a policy group name in the current configuration | No; `URL-REGEX` and `USER-AGENT` rules do for HTTPS sites |
+| `[Rule]` | A rule, written as in a configuration's `rules`. The policy is `DIRECT`, `REJECT`, or a policy group name in the current configuration | No, except `URL-REGEX` and `USER-AGENT` rules on HTTPS sites |
 | `[URL Rewrite]` | `regex new-address 302` (or `307`) redirects the request; `regex - reject` rejects it | For HTTPS sites |
 | `[Header Rewrite]` | `http-request regex header-add name value` adds a request header; there are also `header-del`, `header-replace`, and `header-replace-regex`. Start with `http-response` to change response headers | For HTTPS sites |
 | `[Body Rewrite]` | `http-response regex find-regex replacement`, with more pairs on the same line if you like; start with `http-request` for request bodies. `http-response-jq regex 'jq expression'` changes JSON with jq | For HTTPS sites |
 | `[Map Local]` | `regex data-type=text data="content"` answers with this content without sending the request; you can add `status-code=200` and `header="Content-Type:application/json"` | For HTTPS sites |
-| `[Script]` | Scripts; see below | Request and response scripts do for HTTPS sites |
+| `[Script]` | Scripts; see below | Only request and response scripts, on HTTPS sites |
 | `[MITM]` | `hostname = %APPEND% site, site`: the sites to decrypt. `*` is a wildcard, and a leading `-` excludes a site | — |
 | `[Panel]` | `name = title=Title, content=Text, script-name=Script, update-interval=seconds` | No |
 | `[Host]` | `domain = IP address`: resolves the domain to that address | No |
@@ -369,7 +373,8 @@ paste the module link into **Add Module**. When you are done, delete them.
 #### Example 1: a rule with a setting
 
 No HTTPS decryption needed. The module's **Settings** has a **Domain**,
-`example.com` by default; that domain and its subdomains go direct.
+`example.com` by default; that domain and its subdomains connect directly,
+skipping the proxy.
 
 [Add to Clash](clash://install-module?url=https%3A%2F%2Fclash.md%2Fmodules%2Fexamples%2Frule-en.txt) · Module link: `https://clash.md/modules/examples/rule-en.txt`
 
@@ -404,7 +409,8 @@ The script, `rewrite-en.js`:
 3. With log recording on, **Logs** has a line
    `Rewrote https://clash.md/modules/examples/try`.
 
-This module adds clash.md to the decryption scope; delete it when you are done.
+This module adds clash.md to the sites that get decrypted; delete it when you
+are done.
 
 #### Example 3: a scheduled script, a notification, and a panel
 
@@ -431,8 +437,8 @@ The panel script, `reminder-panel-en.js`:
 2. In **Settings** in module details, change **Schedule** to `* * * * *`
    (every minute).
 3. Keep Clash open and connected; a **Reminder** notification arrives every
-   minute. To skip the wait, swipe left on or touch and hold **Reminder** under
-   **Scripts** (click **Run Now** under it on Mac) to run it once now.
+   minute. Can't wait? Under **Scripts**, swipe left on **Reminder** or touch
+   and hold it (on Mac, click **Run Now** under it) to run it once now.
 4. Under **Panels** in module details, tap ↻; the panel shows how many times it
    ran and when it last ran.
 5. When you are done, change **Schedule** back to `0 9 * * *`, or delete the
@@ -442,8 +448,9 @@ The panel script, `reminder-panel-en.js`:
 
 - Add modules only from sources you trust. A module can rewrite web content and
   run scripts, and those scripts can make network requests of their own.
-- The certificate is generated on your device, and decryption happens only
-  inside the tunnel on your device. See the [privacy model](/guide/privacy-model).
+- The certificate is generated on your device, and decryption happens only on
+  your device, inside Clash's VPN tunnel. See the
+  [privacy model](/guide/privacy-model).
 - When you no longer need HTTPS decryption, turn the switch off; on iPhone and
   iPad you can also turn off trust for the certificate in Certificate Trust
   Settings.

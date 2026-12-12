@@ -1,6 +1,6 @@
 ---
 title: Privacy model
-description: "Clash uses a local-first privacy model across Apple platforms: profiles, logs and diagnostics stay on the device, and network requests serve features you configure or start."
+description: "Clash uses a local-first privacy model across Apple platforms: profiles, logs, and diagnostics stay on your device, and Clash only connects out for features you set up or start."
 keywords:
   - Clash privacy
   - Apple platform proxy privacy
@@ -22,45 +22,45 @@ jsonLd:
 
 # Privacy model
 
-Clash is an on-device client. You configure the profile URLs, servers, and
-network services you choose, while its account-free architecture keeps the
-experience local-first.
+Clash runs on your device. You choose the Profile URLs, servers, and network
+services it uses. There's no account to sign up for, and your setup lives on
+your device.
 
 ## On your device
 
-Profiles, settings, connection history, logs, and diagnostics are handled
-locally. Sensitive local proxy-sharing credentials are stored in the device
-Keychain. Profiles are stored in the app container with the corresponding
-Apple platform's data protection.
+Your profiles, settings, connection history, logs, and diagnostics are
+processed on your device. The login details for sharing your proxy on your
+local network are kept in the device's Keychain. Profiles are saved in the
+app's private storage, protected by Apple's built-in data protection.
 
 The certificate for HTTPS decryption is generated on the device. Its private
-key stays in the app container on iPhone and iPad, and in the Keychain on Mac.
-Decryption happens only inside the tunnel on your device.
+key stays in the app's private storage on iPhone and iPad, and in the Keychain
+on Mac. Decryption happens only on your device, inside Clash's VPN tunnel.
 
-## At your direction
+## Only when you ask {#at-your-direction}
 
-Clash makes external requests only to provide features you configure or start,
-including:
+Clash only connects to outside services for features you set up or start, such
+as:
 
 - remote-profile, provider, proxy, and DNS servers named by your configuration;
 - resource-update sources shown in the app;
 - network-quality, STUN, and latency-test endpoints you select on platforms
   that provide those features;
 - module links you add, and the scripts and resource files those modules name;
-- requests that scripts in modules you turn on make while they run, as written
-  by the module's author;
+- requests made by scripts in modules you've turned on (what they request is
+  up to the module's author);
 - your iCloud account when you explicitly use iCloud backup or turn on **Sync
   Profiles to Apple TV**.
 
-Those services receive the network information needed to perform the operation,
-such as your IP address. Data travels directly to the services you choose, with
-the developer outside that path.
+Those services see the network details they need to do their job, such as
+your IP address. Your data goes straight to the services you chose; it never
+passes through us.
 
 ## Verifiable by design
 
 The [Clash client](https://github.com/ProjectClash/Clash-Client) and
-[Clash Core](https://github.com/ProjectClash/Clash) are both fully open source.
-The privacy model can be checked against the code the client and core actually
-execute instead of treated only as a promise.
+[Clash Core](https://github.com/ProjectClash/Clash) are both fully open source,
+so you don't have to take this page on faith: you can check it against the code
+the client and core actually run.
 
-The [Privacy Policy](/privacy) is the authoritative legal description.
+For the legally binding version, read the [Privacy Policy](/privacy).

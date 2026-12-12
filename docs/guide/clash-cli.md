@@ -1,6 +1,6 @@
 ---
 title: clash-cli command-line tool
-description: clash-cli comes built into Clash for Mac. Check status, switch nodes, inspect connections, and see which rule a site will use from Terminal — control Clash on your iPhone, iPad, and Apple TV from your Mac, or hand it to an AI assistant.
+description: clash-cli comes built into Clash for Mac. Check status, switch nodes, inspect connections, and see which rule a site will use from Terminal — control Clash on your iPhone, iPad, and Apple TV from your Mac, or let an AI assistant do it for you.
 keywords:
   - clash-cli
   - Clash command line
@@ -30,10 +30,10 @@ jsonLd:
 
 # clash-cli command-line tool
 
-Stay in Terminal and still have Clash at hand: check status, switch nodes,
-inspect connections, and see which rule a site will use. From your Mac, you can
-also control Clash on the iPhone, iPad, and Apple TV around your home, or hand
-these tasks to a script or an AI assistant.
+Stay in Terminal and still have Clash at hand: check status, switch nodes
+(proxy servers), inspect connections, and see which rule a site will use. From
+your Mac, you can also control Clash on the iPhone, iPad, and Apple TV around
+your home, or hand these tasks to a script or an AI assistant.
 
 clash-cli comes built into Clash for Mac and updates with the app. There is
 nothing else to download.
@@ -46,9 +46,10 @@ nothing else to download.
    **Copy** next to Install Command and run it once in Terminal. `clash-cli`
    then works from any folder, and app updates never require reinstalling it.
 3. **Start using it**: choose **Copy** next to Terminal Command and run it in
-   Terminal. The line already includes the address and secret, and shows the
-   current mode, the node selected in each policy group, and live traffic. From
-   then on, just type `clash-cli` commands in the same Terminal window.
+   Terminal. The command already includes the address and secret. Running it
+   shows the current mode, the node selected in each policy group, and live
+   traffic. After that, just type `clash-cli` commands in the same Terminal
+   window.
 
 The address, certificate fingerprint, and secret each have their own copy
 button when you need them separately. The External Controller works while
@@ -74,11 +75,11 @@ Controller**.
   ```
 
   The first time you connect, Terminal shows the TV's certificate fingerprint.
-  Once it matches the one on screen, type `y`; clash-cli remembers it from then
-  on.
+  Check that it matches the fingerprint shown on the TV. If it does, type `y`;
+  clash-cli remembers it from then on.
 
 Both devices need to be on the same local network. An iPhone or iPad may pause
-Wi-Fi when locked, so keep its screen on or keep it on power while you control
+Wi-Fi when locked, so keep its screen on or keep it plugged in while you control
 it remotely.
 
 ## Command reference {#commands}
@@ -116,7 +117,7 @@ Quote names that contain spaces, for example
 | --- | --- |
 | `clash-cli test <node> [test URL] [timeout ms]` | Test one node's latency |
 | `clash-cli grouptest <group> [test URL] [timeout ms]` | Test each member of a policy group in turn |
-| `clash-cli group test <group> [test URL] [timeout ms]` | Test the way the policy group itself does |
+| `clash-cli group test <group> [test URL] [timeout ms]` | Test the group the way it tests itself (see the note below) |
 | `clash-cli provider test <proxy provider>` | Run one health check on a proxy provider |
 
 The test URL defaults to `https://www.gstatic.com/generate_204` and the timeout
@@ -148,9 +149,9 @@ clash-cli rule match 1.1.1.1 port=53 network=udp
 clash-cli rule match example.com --resolve
 ```
 
-clash-cli shows the rule it matches and the policy group and node it will use,
-without opening a connection or changing any setting. When a site is not going
-through the proxy as you expect, start here.
+clash-cli tells you which rule the address matches and which policy group and
+node it would use, without opening a connection or changing any setting. When
+a site is not going through the proxy as you expect, start here.
 
 Add these conditions to get closer to the real connection:
 
@@ -170,7 +171,7 @@ change with latency tests or manual switching.
 
 | Command | What it does |
 | --- | --- |
-| `clash-cli dns query <domain> [record type]` | Look up a domain through Clash's DNS and list each answer's name, type, TTL, and data. A by default, or AAAA, CNAME, and so on |
+| `clash-cli dns query <domain> [record type]` | Look up a domain through Clash's DNS and list each answer's name, type, TTL, and data. The record type defaults to A; AAAA, CNAME, and others also work |
 | `clash-cli dns explain <domain> [record type]` | Explain which group of DNS servers this lookup would use, the candidate servers, and whether the cache answers it |
 | `clash-cli flush dns` | Clear the DNS cache |
 | `clash-cli flush fakeip` | Clear Fake IP records; some apps may need to reconnect afterward |
@@ -184,8 +185,8 @@ change with latency tests or manual switching.
 | `clash-cli provider update rule <name>` | Download this rule provider again |
 
 `provider update` reports the result: updated (with the entry count before and
-after), unchanged, or applied once Clash is opened. It exits with a non-zero
-status, and the reason, only when the update fails.
+after), unchanged, or will apply once you open Clash. It only exits with a
+non-zero status when the update fails, and then it prints the reason.
 
 ### Traffic and logs {#traffic-logs}
 
@@ -197,8 +198,8 @@ status, and the reason, only when the update fails.
 Each `logs` line starts with the time it arrived.
 
 `traffic`, `logs`, and `connections -f` keep streaming. Give a number of
-seconds to watch for that long; otherwise they keep going until you press
-Ctrl-C. `-f` also keeps them going.
+seconds to watch for that long; otherwise they run until you press Ctrl-C.
+Adding `-f` also makes them run until Ctrl-C.
 
 ### Remembered devices {#devices}
 
@@ -206,10 +207,10 @@ Ctrl-C. `-f` also keeps them going.
 | --- | --- |
 | `clash-cli forget <address:port>` | Forget a device's certificate fingerprint; the device's `https://` address works too. The next connection asks you to confirm again. This command does not connect to any device |
 
-### Done in the app instead {#not-provided}
+### Not in clash-cli {#not-provided}
 
-Switch, update, and check configurations in the Clash app.
-`clash-cli reload` and `clash-cli check` point you there.
+Switching, updating, and checking configurations happen in the Clash app.
+`clash-cli reload` and `clash-cli check` just tell you to go there.
 
 ### Common options {#options}
 
@@ -221,16 +222,16 @@ don't have to repeat it.
 | `-u`, `--url <address>` | `CLASH_API` | The device to connect to; `http://127.0.0.1:9090` (this Mac) by default. For another device, use the address on its External Controller page |
 | `--secret <secret>` | `CLASH_SECRET` | The secret from the External Controller page |
 | `--secret-stdin` | — | Read the secret from standard input so it stays out of your shell history |
-| `--fingerprint <fingerprint>` | `CLASH_FINGERPRINT` | Another device's certificate fingerprint; once a connection with it succeeds, it is remembered and you can leave it out. Without it, the first connection asks you to confirm and remembers it |
+| `--fingerprint <fingerprint>` | `CLASH_FINGERPRINT` | The other device's certificate fingerprint. After one successful connection it's remembered, so you can leave this out. If you leave it out the first time, clash-cli asks you to confirm the fingerprint, then remembers it |
 | `--json` | — | Output results as JSON for scripts |
 | `--timeout <duration>` | `CLASH_TIMEOUT` | Timeout for each request, 8 seconds by default; write `8`, `8s`, or `500ms` |
 | `-h`, `--help` | — | Show help |
 
 ## AI assistants and scripts {#ai}
 
-Run `clash-cli skill` to get a ready-made skill file. Once your AI assistant
-installs it, you can ask in plain language to check status, switch nodes, or
-look into a rule:
+Run `clash-cli skill` to get a ready-made skill file: instructions that teach
+an AI assistant how to use clash-cli. Once your AI assistant installs it, you
+can ask in plain language to check status, switch nodes, or look into a rule:
 
 ```sh
 clash-cli skill > SKILL.md
@@ -250,7 +251,7 @@ commands print one such line per update. Scripts can also check the exit code:
 | 2 | The command or its arguments are written incorrectly |
 | 3 | Could not reach the device |
 | 4 | Wrong secret, or the secret has been changed |
-| 5 | Not talking to Clash, or the command is not offered in clash-cli |
+| 5 | Something other than Clash answered at that address, or clash-cli doesn't offer that command |
 | 6 | The certificate fingerprint does not match or has not been confirmed |
 
 In a script, streaming commands such as `traffic` and `logs` stop after 3
@@ -262,14 +263,14 @@ hand in Terminal first.
 ## Security {#security}
 
 - **Anyone with the secret can fully control Clash**, including LAN sharing and
-  the outbound mode. Keep it the way you would a password.
+  the outbound mode. Guard it like a password.
 - If you think the secret has leaked, choose **Make New Secret** on the
   External Controller page. The old secret stops working at once, and any
   streaming command using it stops and tells you the secret changed. A new
   secret does not change the certificate fingerprint.
-- If you think the certificate has leaked, choose **Make New Certificate** on
-  the Certificate Fingerprint row of the Local Network tier. clash-cli on each
-  Mac then reports that the fingerprint changed and sends no secret.
+- If you think the certificate has leaked, choose **Make New Certificate** in
+  the Certificate Fingerprint row under **Local Network**. After that, clash-cli
+  on any Mac will warn that the fingerprint changed and won't send the secret.
 - With Local Network, the connection is encrypted and accepts only devices on
   the same local network.
 - Before connecting to another device, clash-cli checks its certificate

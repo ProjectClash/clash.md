@@ -35,7 +35,7 @@ pageClass: clash-platform-page
 <section class="platform-detail-hero">
   <p class="product-eyebrow">Clash for Apple TV</p>
   <h1><span class="platform-detail-title-main">What you want to watch</span><span class="platform-detail-title-sub">should just play.</span></h1>
-  <p class="platform-detail-lede">Put your own profile on Apple TV, choose a route, and start watching. Leave the router alone and do not make every device in the house follow along—manage the screen in front of you.</p>
+  <p class="platform-detail-lede">Add your profile to Apple TV, pick a route, and start watching. No router changes, and nothing else in the house is affected. Just the TV in front of you.</p>
   <div class="product-actions">
     <AppStoreBadge platform="apple-tv" destination="tv" />
   </div>
@@ -45,19 +45,19 @@ pageClass: clash-platform-page
 </section>
 
 <section class="platform-detail-section">
-  <div class="platform-detail-heading"><p class="section-kicker">Made for the living room</p><h2>Pick up the remote. That is all you need.</h2></div>
+  <div class="platform-detail-heading"><p class="section-kicker">Made for the living room</p><h2>Pick up the remote. That's all you need.</h2></div>
   <div class="platform-feature-grid">
-    <article><span>01</span><h3>Apple TV connects for itself</h3><p>No router changes and no effect on other devices. With Connect automatically on, Apple TV connects as soon as it is on and online, without opening the app.</p></article>
+    <article><span>01</span><h3>Apple TV connects on its own</h3><p>No router changes and no effect on other devices. With Connect automatically on, Apple TV connects as soon as it is on and online, without opening the app.</p></article>
     <article><span>02</span><h3>Your profile. Your rules.</h3><p>Connections handled by Clash follow the routes defined by your profile.</p></article>
     <article><span>03</span><h3>Change routes from the sofa</h3><p>Browse policy groups and nodes, view latency history, and choose with the Siri Remote.</p></article>
     <article><span>04</span><h3>Typing, made easier</h3><p>Enter or paste a profile address from a nearby iPhone or iPad, or restore the profiles on your iPhone, iPad, or Mac from iCloud.</p></article>
-    <article><span>05</span><h3>Clear from across the room</h3><p>Status, profiles, and important actions are laid out for TV distance—not enlarged from mobile.</p></article>
-    <article><span>06</span><h3>Switch profiles anytime</h3><p>Keep multiple profiles together and change services or situations without rebuilding your network.</p></article>
+    <article><span>05</span><h3>Clear from across the room</h3><p>Status, profiles, and important actions are laid out to read from the couch, not a phone screen blown up.</p></article>
+    <article><span>06</span><h3>Switch profiles anytime</h3><p>Keep several profiles and switch between them in seconds, without touching your network setup.</p></article>
   </div>
 </section>
 
 <section class="platform-gallery-section">
-  <div class="platform-detail-heading"><p class="section-kicker">A closer look</p><h2>Not a phone app enlarged. Redesigned for the living room.</h2></div>
+  <div class="platform-detail-heading"><p class="section-kicker">A closer look</p><h2>Not a blown-up phone app. Redesigned for the living room.</h2></div>
   <div class="platform-screenshot-rail platform-screenshot-rail--wide" aria-label="Clash for Apple TV screenshots">
     <img src="/screenshots/platforms/tvos/gallery/01.webp" alt="Connected in Rule mode" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/02.webp" alt="Profiles on Apple TV with Restore from iCloud" loading="lazy">
@@ -70,6 +70,6 @@ pageClass: clash-platform-page
 
 <section class="platform-privacy-callout">
   <p class="section-kicker">Security and privacy</p><h2>Your viewing habits are not ours to see.</h2>
-  <p>Clash has no account, analytics, advertising, tracking, or automatic diagnostics upload. Both the Clash client and Clash Core are open source, keeping the whole product open to inspection.</p>
+  <p>Clash has no account, analytics, advertising, tracking, or automatic diagnostics upload. Both the Clash client and Clash Core are open source, so anyone can check exactly how the whole app works.</p>
   <a href="/guide/privacy-model">Read the privacy model →</a>
 </section>

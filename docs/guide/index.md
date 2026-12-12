@@ -19,7 +19,7 @@ jsonLd:
   step:
     - "@type": HowToStep
       position: 1
-      name: Add a Profile
+      name: Add a profile
       text: Add a Profile URL or import YAML on iPhone, iPad, or Mac. Enter a Profile URL on Apple TV.
       url: https://clash.md/guide/#_1-add-a-profile
     - "@type": HowToStep
@@ -36,8 +36,8 @@ jsonLd:
 
 # Getting started
 
-Clash does not include servers or routes. Bring a Clash / mihomo configuration
-you choose and trust, then add it, choose a route, and connect.
+Clash doesn't come with any servers or routes. Bring your own Clash or mihomo
+configuration, one you chose and trust, then add it, pick a route, and connect.
 
 ::: tip Profiles may contain credentials
 Treat configuration files, Profile URLs, and backups as sensitive. When asking
@@ -47,28 +47,29 @@ unredacted logs.
 
 ## Connect in three steps
 
-### 1. Add a Profile
+### 1. Add a profile
 
-On iPhone, tap the Profile name at the top left of Home to open **Profile
-Center**; on iPad and Mac, open **Profiles** from the sidebar. Then choose
-**Add Profile**. iPhone, iPad, and Mac can start
-from a Profile URL, configuration file, or pasted content;
-iPhone and iPad can also scan a QR code. Apple TV uses an HTTP or HTTPS Profile
-URL.
+On iPhone, tap the profile name at the top left of Home to open
+**Profile Center**; on iPad and Mac, open **Profiles** from the sidebar. Then
+choose **Add Profile**. On iPhone, iPad, and Mac you can paste a Profile URL,
+import a configuration file, paste the configuration text, or scan a QR code.
+On Apple TV, enter an HTTP or HTTPS Profile URL.
 
 <figure class="guide-steps">
-  <img src="/screenshots/guide/connect-1a-en.webp" alt="iPhone Home before connecting, with the Profile name at the top left" width="681" height="940" loading="lazy">
+  <img src="/screenshots/guide/connect-1a-en.webp" alt="iPhone Home before connecting, with the profile name at the top left" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
   <img src="/screenshots/guide/connect-1b-en.webp" alt="The Add Profile card in Profile Center" width="681" height="940" loading="lazy">
-  <span>Tap the Profile name on Home</span>
+  <span>Tap the profile name on Home</span>
   <span>Paste a link, scan, or import under Add Profile</span>
 </figure>
 
 ### 2. Choose a route
 
-Open **Proxies** (**Nodes** on Apple TV), find the policy group responsible for the traffic
-you want to change, check latency, and select a route. Automatic groups follow
-the health-check behavior defined by the Profile.
+Open **Proxies** (**Nodes** on Apple TV). Your profile sorts traffic into
+policy groups: find the group that handles the traffic you care about, check
+latency (lower means a quicker response), and pick a node (a proxy server).
+Automatic groups test their nodes and pick one for you, following the health
+checks set in your profile.
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-2a-en.webp" alt="The Proxies card on iPhone Home before connecting" width="681" height="940" loading="lazy">
@@ -80,10 +81,10 @@ the health-check behavior defined by the Profile.
 
 ### 3. Connect
 
-Return to Home and connect. The first time, approve the system request to add a
-VPN configuration. **Rule** is the recommended everyday mode: the active
-Profile decides whether each connection goes direct, uses a proxy, or is
-rejected.
+Go back to Home and connect. The first time, your device asks to add a VPN
+configuration; allow it. For everyday use, we recommend **Rule** mode: your
+profile decides, connection by connection, whether traffic goes direct, goes
+through a proxy, or is rejected.
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-3a-en.webp" alt="Home before connecting, with the START button at the top right" width="681" height="940" loading="lazy">
@@ -94,14 +95,14 @@ rejected.
 </figure>
 
 ::: tip Do I need a separate TUN mode?
-Clash uses Apple NE Packet Tunnel; there is no extra desktop-style TUN mode to enable after connecting.
-In the current NE mode, `tun.enable: false` does not switch to a proxy-port-only mode.
+No. Clash already captures traffic through Apple's NetworkExtension (NE) Packet Tunnel, so there's no separate desktop-style TUN mode to turn on after you connect.
+In the current NE mode, setting `tun.enable: false` won't switch Clash to a proxy-port-only mode.
 See [NE, TUN fields, and version scope](/guide/config/inbound#tun-mode).
 :::
 
-::: info Need a configuration starting point?
+::: info Need a config to start from?
 Start with the [configuration best practices and minimal template](/guide/config/best-practice).
-When you need a specific field or platform difference, continue to the
+For a specific setting or how platforms differ, see the
 [complete configuration reference](/guide/config/).
 :::
 
@@ -115,7 +116,7 @@ When you need a specific field or platform difference, continue to the
     </div>
     <ClashMascot pose="guide" />
   </div>
-  <p>Manage Profiles, choose nodes, change outbound modes, inspect active connections, and confirm when a new setting is actually in use.</p>
+  <p>Manage profiles, choose nodes, switch outbound modes, see live connections, and check that a new setting has actually kicked in.</p>
   <a href="/guide/everyday-use">Explore everyday use →</a>
 </section>
 
@@ -134,6 +135,6 @@ When you need a specific field or platform difference, continue to the
   <a href="/guide/config/best-practice"><strong>Configuration best practices</strong><span>Start with a trusted, minimal configuration</span></a>
   <a href="/guide/config/"><strong>Configuration reference</strong><span>Fields, platform differences, and security boundaries</span></a>
   <a href="/guide/compatibility"><strong>Compatibility</strong><span>Bring existing configurations and nodes</span></a>
-  <a href="/guide/protocols"><strong>Supported protocols</strong><span>See the complete outbound protocol range</span></a>
+  <a href="/guide/protocols"><strong>Supported protocols</strong><span>Every proxy protocol Clash supports</span></a>
   <a href="/guide/privacy-model"><strong>Privacy model</strong><span>Learn what stays on your device</span></a>
 </nav>
