@@ -67,7 +67,7 @@ pageClass: clash-home
   <div class="product-hero-copy">
     <p class="product-eyebrow">Rule-based proxy utility · powered by Clash Core</p>
     <h1><span class="product-hero-title-sub"><span class="product-hero-title-sub-part">The classic,</span> <span class="product-hero-title-sub-part">built native for Apple.</span></span><span class="product-hero-title-main"><span class="product-hero-title-brand">Clash</span><span class="product-hero-title-rest">, <span class="product-hero-title-sub-part">the official app.</span></span></span></h1>
-    <p class="product-lede"><span class="product-lede-hook">Same profiles. Same rules. Clash, the way you remember it.</span><span class="product-lede-proof">Open source. Free.</span></p>
+    <p class="product-lede"><span class="product-lede-hook">Same profiles. Same rules.</span><span class="product-lede-proof">Open source. Free.</span></p>
     <div class="product-actions">
       <AppStoreBadge />
     </div>
