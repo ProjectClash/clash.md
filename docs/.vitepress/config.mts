@@ -371,6 +371,7 @@ export default defineConfig({
                 },
                 { text: 'Modules and HTTPS decryption', link: '/guide/modules' },
                 { text: 'clash-cli (command line)', link: '/guide/clash-cli' },
+                { text: 'One-tap import for providers', link: '/guide/install-links' },
                 {
                   text: 'Configuration best practices',
                   link: '/guide/config/best-practice'
@@ -544,6 +545,7 @@ export default defineConfig({
                 },
                 { text: '模块与 HTTPS 解密', link: '/zh/guide/modules' },
                 { text: 'clash-cli 命令行', link: '/zh/guide/clash-cli' },
+                { text: '机场面板一键导入', link: '/zh/guide/install-links' },
                 {
                   text: '配置最佳实践',
                   link: '/zh/guide/config/best-practice'
