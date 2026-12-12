@@ -137,8 +137,10 @@ works directly.
 
 ### Does compatibility mean affiliation?
 
-Brand names identify configuration and protocol compatibility. Clash and Clash Core
-are developed and maintained independently.
+Brand names identify configuration and protocol compatibility. Clash
+([`ProjectClash/Clash-Client`](https://github.com/ProjectClash/Clash-Client)) and Clash Core
+([`ProjectClash/Clash`](https://github.com/ProjectClash/Clash)) are developed and maintained independently by
+ProjectClash.
 
 Get the official Clash on the [App Store](https://apps.apple.com/app/id6794257189): official releases ship only on the
 App Store, native on iPhone, iPad, Mac, and Apple TV, open source, and free, with a

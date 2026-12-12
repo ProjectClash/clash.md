@@ -122,8 +122,8 @@ FlClash 的身份再请求一次。
 
 ### 提到这些品牌是否代表存在合作关系？
 
-这些品牌名称仅用于说明配置与协议兼容性。Clash 与 Clash Core 由独立团队开发和
-维护。
+这些品牌名称仅用于说明配置与协议兼容性。Clash（[`ProjectClash/Clash-Client`](https://github.com/ProjectClash/Clash-Client)）与
+Clash Core（[`ProjectClash/Clash`](https://github.com/ProjectClash/Clash)）由独立团队 ProjectClash 开发和维护。
 
 认准 [App Store](https://apps.apple.com/app/id6794257189) 上的官方正版 Clash：正式版只在 App Store 上架，iPhone / iPad / Mac /
 Apple TV 全原生、全开源、全免费，内核基于 mihomo、sing-tun 等开源项目。
