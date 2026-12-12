@@ -124,3 +124,7 @@ FlClash 的身份再请求一次。
 
 这些品牌名称仅用于说明配置与协议兼容性。Clash 与 Clash Core 由独立团队开发和
 维护。
+
+Clash（Apple 版）是 ProjectClash 开发的原生 App，内核基于 mihomo、sing-tun 等开源项目。
+它不是 Dreamacro 的那个 Clash，那个项目已于 2023 年 11 月从 GitHub 删除；本项目与其作者
+没有隶属关系，也未获其背书。

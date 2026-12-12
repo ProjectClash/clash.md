@@ -139,3 +139,8 @@ works directly.
 
 Brand names identify configuration and protocol compatibility. Clash and Clash Core
 are developed and maintained independently.
+
+Clash for Apple platforms is a native app developed by ProjectClash, with a core
+built on open-source projects including mihomo and sing-tun. It is not
+Dreamacro's Clash, which was deleted from GitHub in November 2023, and it is not
+affiliated with or endorsed by its author.
