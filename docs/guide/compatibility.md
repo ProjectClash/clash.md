@@ -140,7 +140,13 @@ works directly.
 Brand names identify configuration and protocol compatibility. Clash and Clash Core
 are developed and maintained independently.
 
-Clash for Apple platforms is a native app developed by ProjectClash, with a core
-built on open-source projects including mihomo and sing-tun. It is not
-Dreamacro's Clash, which was deleted from GitHub in November 2023, and it is not
-affiliated with or endorsed by its author.
+Get the official Clash on the [App Store](https://apps.apple.com/app/id6794257189): official releases ship only on the
+App Store, native on iPhone, iPad, Mac, and Apple TV, open source, and free, with a
+core built on open-source projects including mihomo and sing-tun.
+
+We are not Dreamacro's Clash (`Dreamacro/clash`), and certainly not Fndroid's Clash
+for Windows (`Fndroid/clash_for_windows_pkg`); both were deleted from GitHub in
+November 2023. We arrived on the App Store in August 2026 and are not affiliated
+with either author.
+
+Classic Clash profiles still work the way they always have, and so do your rules.

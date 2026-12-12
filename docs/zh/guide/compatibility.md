@@ -125,6 +125,11 @@ FlClash 的身份再请求一次。
 这些品牌名称仅用于说明配置与协议兼容性。Clash 与 Clash Core 由独立团队开发和
 维护。
 
-Clash（Apple 版）是 ProjectClash 开发的原生 App，内核基于 mihomo、sing-tun 等开源项目。
-它不是 Dreamacro 的那个 Clash，那个项目已于 2023 年 11 月从 GitHub 删除；本项目与其作者
-没有隶属关系，也未获其背书。
+认准 [App Store](https://apps.apple.com/app/id6794257189) 上的官方正版 Clash：正式版只在 App Store 上架，iPhone / iPad / Mac /
+Apple TV 全原生、全开源、全免费，内核基于 mihomo、sing-tun 等开源项目。
+
+我们不是 Dreamacro 的 Clash（`Dreamacro/clash`），更不是 Fndroid 的 Clash for Windows（`Fndroid/clash_for_windows_pkg`），
+这俩 2023 年 11 月都删库了。我们 2026 年 8 月才在 App Store 上架，和这两位作者都没有隶属关系，
+未曾爱过。
+
+Clash 经典的配置还是那套，规则还是那些。
