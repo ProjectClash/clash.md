@@ -11,12 +11,12 @@ head:
       href: https://clash.md/guide/compatibility
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式就能用：把小火箭里的订阅链接加到 Clash 就行。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。"}},{"@type":"Question","name":"服务商提供的配置地址可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式就能用。有的机场按 App 名字决定给什么格式，订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"可以继续使用同一台服务器吗？","acceptedAnswer":{"@type":"Answer","text":"能，只要它用的协议 Clash 支持，需要的参数也都对得上。"}},{"@type":"Question","name":"单条 ss:// 链接或 Base64 节点列表怎么用？","acceptedAnswer":{"@type":"Answer","text":"单条分享链接：粘贴到配置的自建节点里，一次一条。Base64 节点列表：先转成 mihomo 配置文件再导入。也可以照着服务器、端口、密码这些参数，在节点编辑器里手动加。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash 就行，mihomo 格式和 Base64 节点列表都认。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。"}},{"@type":"Question","name":"服务商提供的配置地址可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"机场给的是 mihomo 格式或 Base64 节点列表，都能直接用。有的机场按 App 名字决定给什么格式，订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"可以继续使用同一台服务器吗？","acceptedAnswer":{"@type":"Answer","text":"能，只要它用的协议 Clash 支持，需要的参数也都对得上。"}},{"@type":"Question","name":"单条 ss:// 链接或 Base64 节点列表怎么用？","acceptedAnswer":{"@type":"Answer","text":"粘贴到添加配置 › 文件 › 粘贴配置内容，一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的自建节点里。"}}]}'
 ---
 
 # Clash 与常见代理软件的兼容性
 
-**先说结论：** 订阅链接能给出 mihomo 格式，加到 Clash 就能用；mihomo 和 Stash 的标准配置文件直接导入。从 sing-box、Surge、Quantumult X、小火箭或 Loon 搬过来，Clash 支持的协议照样连，别家 App 的模块粘贴链接就能装。
+**先说结论：** 订阅链接给的是 mihomo 格式或 Base64 节点列表，加到 Clash 就能用；mihomo 和 Stash 的标准配置文件直接导入。从 sing-box、Surge、Quantumult X、小火箭或 Loon 搬过来，Clash 支持的协议照样连，别家 App 的模块粘贴链接就能装。
 
 ## 按你现在使用的软件查看
 
@@ -27,13 +27,13 @@ head:
 | sing-box | 用 mihomo 格式的订阅链接，或者把节点手动加进来 | [sing-box 兼容说明](/zh/guide/compatibility/sing-box) |
 | Surge | 用 mihomo 格式的订阅链接，Snell 节点也能用；模块直接装 | [Surge 兼容说明](/zh/guide/compatibility/surge) |
 | Quantumult X | 用 mihomo 格式的订阅链接；重写、过滤和定时任务当模块装 | [Quantumult X 兼容说明](/zh/guide/compatibility/quantumult-x) |
-| Shadowrocket（小火箭） | 用 mihomo 格式的订阅链接；模块直接装 | [Shadowrocket 兼容说明](/zh/guide/compatibility/shadowrocket) |
+| Shadowrocket（小火箭） | 订阅链接直接加，导出的 `.conf` 能导入节点；模块直接装 | [Shadowrocket 兼容说明](/zh/guide/compatibility/shadowrocket) |
 | Loon | 用 mihomo 格式的订阅链接；插件当模块装 | [Loon 兼容说明](/zh/guide/compatibility/loon) |
 
 ## 能带走什么 {#兼容-分为三层}
 
 - **整份配置**：mihomo 格式的配置文件，直接导入。
-- **订阅链接**：能给出 mihomo 格式就行。
+- **订阅链接**：mihomo 格式直接用；只给节点列表（Base64）的也能直接加，默认套用默认规则。
 - **服务器**：用的协议 Clash 支持，就能照样连。
 - **模块**：别家 App 的模块粘贴链接就能装，用不上的部分会列在**已跳过**里。
 
@@ -44,10 +44,10 @@ head:
 | 你手上有 | 在 Clash 里这样做 |
 | --- | --- |
 | mihomo 配置文件 | 直接导入 |
-| 能给出 mihomo 格式的订阅链接 | 点**添加配置**粘贴进去；加不上时换一下[下载身份](#远程请求如何标识-clash) |
+| 订阅链接（mihomo 格式或 Base64 节点列表） | 点**添加配置**粘贴进去；加不上时换一下[下载身份](#远程请求如何标识-clash) |
 | 订阅链接的二维码 | 扫码添加 |
-| 单条 `ss://`、`vmess://` 这类分享链接 | 粘贴到配置的**自建节点**里，一次一条 |
-| Base64 节点列表 | 先转成 mihomo 配置文件再导入 |
+| `ss://`、`vmess://` 这类节点链接，或 Base64 节点列表 | 粘贴到**添加配置 › 文件 › 粘贴配置内容**，自动生成一份配置；想加进已有配置，就粘贴到它的**自建节点**里，一次一条 |
+| 小火箭导出的 `.conf` 文件 | 在**添加配置 › 文件**里导入，只导入节点 |
 | 别家 App 的模块链接 | 粘贴到**添加模块** |
 
 支持哪些协议，见[支持的协议](/zh/guide/protocols)。
@@ -86,11 +86,11 @@ User-Agent: clash.meta/1.19.33 Clash/v1.0.13.152 Darwin/25.0.0 iPhone18,2
 
 ### Shadowrocket 小火箭的远程配置可以继续使用吗？
 
-机场能给出 mihomo 格式就能用：把小火箭里的订阅链接加到 Clash 就行。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。详见[Shadowrocket 兼容说明](/zh/guide/compatibility/shadowrocket)。
+把小火箭里的订阅链接直接加到 Clash 就行，mihomo 格式和 Base64 节点列表都认。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。详见[Shadowrocket 兼容说明](/zh/guide/compatibility/shadowrocket)。
 
 ### 服务商提供的配置地址可以继续使用吗？
 
-机场能给出 mihomo 格式就能用。有的机场按 App 名字决定给什么格式，订阅加不上时，把[下载身份](#远程请求如何标识-clash)换成 FlClash 或 Clash Verge 再试。
+机场给的是 mihomo 格式或 Base64 节点列表，都能直接用。有的机场按 App 名字决定给什么格式，订阅加不上时，把[下载身份](#远程请求如何标识-clash)换成 FlClash 或 Clash Verge 再试。
 
 ### 可以继续使用同一台服务器吗？
 
@@ -98,7 +98,7 @@ User-Agent: clash.meta/1.19.33 Clash/v1.0.13.152 Darwin/25.0.0 iPhone18,2
 
 ### 单条 `ss://` 链接或 Base64 节点列表怎么用？
 
-单条分享链接：粘贴到配置的**自建节点**里，一次一条。Base64 节点列表：先转成 mihomo 配置文件再导入。也可以照着服务器、端口、密码这些参数，在节点编辑器里手动加。
+粘贴到**添加配置 › 文件 › 粘贴配置内容**，一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的**自建节点**里。
 
 ### 提到这些品牌是否代表存在合作关系？
 

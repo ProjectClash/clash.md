@@ -45,8 +45,9 @@ encryption, authentication, and UDP options so everything works.
    try again ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
 3. If your provider gives you a Loon-only format, switch to its mihomo (Clash)
    subscription instead.
-4. Paste single share links into a profile's **Custom Nodes**, one at a time, or
-   add the node by hand in the node editor.
+4. Paste node links into **Add Profile › File › Paste YAML text** to create a profile. To add
+   one to an existing profile, paste it into that profile's **Custom Nodes**, one
+   at a time, or add the node by hand in the node editor.
 
 ## What to set up again in Clash {#what-to-recreate-in-clash}
 

@@ -25,9 +25,9 @@ rebuild your routing with Clash rules.
 
 ## What can be reused?
 
-- subscription URLs that can serve the mihomo format;
-- nodes from share links such as `ss://`, `ssr://`, and `vmess://`: paste them
-  into a profile's **Custom Nodes**, or add them in the node editor;
+- subscription URLs that serve the mihomo format or a Base64 node list;
+- node links such as `ss://`, `ssr://`, and `vmess://`: paste them into
+  **Add Profile › File › Paste YAML text**, or into a profile's **Custom Nodes**;
 - any other server you can add again from its settings in the node editor.
 
 ## How to migrate
@@ -35,9 +35,9 @@ rebuild your routing with Clash rules.
 1. Ask your provider for a subscription URL in the mihomo (Clash) format.
 2. Add it in Clash with **Add Profile**. If it won't add, switch your
    **Download Identity** ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
-3. Paste single share links into a profile's **Custom Nodes**, one at a time.
-   Convert a Base64 node list to a mihomo configuration file first, then import
-   it.
+3. Paste node links and Base64 node lists into **Add Profile › File › Paste YAML text** to
+   create a profile. To add one to an existing profile, paste it into that
+   profile's **Custom Nodes**, one at a time.
 4. Rebuild your routing with Clash rules.
 
 ## How do I import rewrites and tasks?

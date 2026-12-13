@@ -42,8 +42,9 @@ See the [complete protocol list](/guide/protocols).
 1. Ask your provider for a subscription URL in the mihomo (Clash) format, then
    add it in Clash with **Add Profile**.
 2. Only have single share links such as `ss://`, `vless://`, or `trojan://`?
-   Paste them into a profile's **Custom Nodes**, one at a time, or add the node
-   by hand in the node editor.
+   Paste them into **Add Profile › File › Paste YAML text** to create a profile. To add one to
+   an existing profile, paste it into that profile's **Custom Nodes**, one at a
+   time, or add the node by hand in the node editor.
 3. Set up again in Clash any routing and DNS rules that only lived in your
    sing-box configuration.
 

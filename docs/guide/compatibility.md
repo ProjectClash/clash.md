@@ -11,12 +11,12 @@ head:
       href: https://clash.md/zh/guide/compatibility
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I reuse my Shadowrocket remote profile?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as your provider can serve the mihomo format. Add the same subscription URL to Clash. Shadowrocket modules install from a pasted link. Rules and settings you made yourself need to be set up again in Clash."}},{"@type":"Question","name":"Can I use the same provider Profile URL?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider can serve the mihomo format. Some providers decide what to send based on the app''s name. If the URL won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"Can I keep using the same server?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports its protocol and every setting it needs."}},{"@type":"Question","name":"How do I use ss:// links or Base64 node lists?","acceptedAnswer":{"@type":"Answer","text":"Paste a single share link into a profile''s Custom Nodes, one link at a time. Convert a Base64 node list to a mihomo configuration file first, then import it. You can also add a node by hand in the node editor, using its server, port, password, and other settings."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I reuse my Shadowrocket remote profile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the same subscription URL to Clash. The mihomo format and Base64 node lists both work. Shadowrocket modules install from a pasted link. Rules and settings you made yourself need to be set up again in Clash."}},{"@type":"Question","name":"Can I use the same provider Profile URL?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider serves the mihomo format or a Base64 node list. Some providers decide what to send based on the app''s name. If the URL won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"Can I keep using the same server?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports its protocol and every setting it needs."}},{"@type":"Question","name":"How do I use ss:// links or Base64 node lists?","acceptedAnswer":{"@type":"Answer","text":"Paste them into Add Profile › File › Paste YAML text, as many as you like, and Clash creates a profile from them with Default Rules. Nodes it can''t use are skipped, and Clash tells you how many. To add one node to an existing profile, paste it into that profile''s Custom Nodes."}}]}'
 ---
 
 # Clash compatibility with popular proxy apps
 
-**Short answer:** If your subscription URL can serve the mihomo format, add it to Clash and you're set. mihomo and Stash configuration files import as is. Coming from sing-box, Surge, Quantumult X, Shadowrocket, or Loon? Your servers (Clash calls them nodes) keep working as long as Clash supports their protocol, and modules from those apps install from a pasted link.
+**Short answer:** If your subscription URL serves the mihomo format or a Base64 node list, add it to Clash and you're set. mihomo and Stash configuration files import as is. Coming from sing-box, Surge, Quantumult X, Shadowrocket, or Loon? Your servers (Clash calls them nodes) keep working as long as Clash supports their protocol, and modules from those apps install from a pasted link.
 
 ## Choose the app you use now
 
@@ -27,13 +27,14 @@ head:
 | sing-box | Use a subscription URL that serves the mihomo format, or add your nodes by hand | [sing-box compatibility](/guide/compatibility/sing-box) |
 | Surge | Use a subscription URL that serves the mihomo format (Snell nodes work too); modules install directly | [Surge compatibility](/guide/compatibility/surge) |
 | Quantumult X | Use a subscription URL that serves the mihomo format; rewrites, filters, and tasks install as modules | [Quantumult X compatibility](/guide/compatibility/quantumult-x) |
-| Shadowrocket | Use a subscription URL that serves the mihomo format; modules install directly | [Shadowrocket compatibility](/guide/compatibility/shadowrocket) |
+| Shadowrocket | Add your subscription URL as is, and import nodes from an exported `.conf`; modules install directly | [Shadowrocket compatibility](/guide/compatibility/shadowrocket) |
 | Loon | Use a subscription URL that serves the mihomo format; plugins install as modules | [Loon compatibility](/guide/compatibility/loon) |
 
 ## What you can bring with you {#three-kinds-of-compatibility}
 
 - **Your whole configuration**, if it's a mihomo-format file. Import it as is.
-- **Your subscription URL**, if it can serve the mihomo format.
+- **Your subscription URL**. The mihomo format works as is. One that only serves a
+  node list (Base64) works too, with Default Rules.
 - **Your servers**, if Clash supports their protocol.
 - **Your modules** from other apps. Paste the link; anything Clash can't use is
   listed under **Skipped**.
@@ -46,10 +47,10 @@ again with Clash's own rules and settings.
 | What you have | What to do in Clash |
 | --- | --- |
 | A mihomo configuration file | Import it directly |
-| A subscription URL that serves the mihomo format | Paste it into **Add Profile**. If it won't add, change your [Download Identity](#how-remote-requests-identify-clash) |
+| A subscription URL (mihomo format or a Base64 node list) | Paste it into **Add Profile**. If it won't add, change your [Download Identity](#how-remote-requests-identify-clash) |
 | A QR code for a subscription URL | Scan it |
-| A single share link such as `ss://` or `vmess://` | Paste it into a profile's **Custom Nodes**, one link at a time |
-| A Base64 node list | Convert it to a mihomo configuration file first, then import it |
+| Node links such as `ss://` or `vmess://`, or a Base64 node list | Paste them into **Add Profile › File › Paste YAML text** to create a profile. To add one to an existing profile, paste it into that profile's **Custom Nodes**, one at a time |
+| A `.conf` exported from Shadowrocket | Import it under **Add Profile › File**. Only the nodes come in |
 | A module link from another app | Paste it into **Add Module** |
 
 See the [complete protocol list](/guide/protocols).
@@ -103,15 +104,15 @@ To send something else:
 
 ### Can I reuse my Shadowrocket remote profile?
 
-Yes, as long as your provider can serve the mihomo format. Add the same
-subscription URL to Clash. Shadowrocket modules install from a pasted link.
+Yes. Add the same subscription URL to Clash. The mihomo format and Base64 node
+lists both work. Shadowrocket modules install from a pasted link.
 Rules and settings you made yourself need to be set up again in Clash. See the
 [Shadowrocket compatibility guide](/guide/compatibility/shadowrocket).
 
 ### Can I use the same provider Profile URL?
 
-Yes, if your provider can serve the mihomo format. Some providers decide what to
-send based on the app's name. If the URL won't add, switch your
+Yes, if your provider serves the mihomo format or a Base64 node list. Some
+providers decide what to send based on the app's name. If the URL won't add, switch your
 [Download Identity](#how-remote-requests-identify-clash) to FlClash or Clash
 Verge and try again.
 
@@ -121,10 +122,10 @@ Yes, as long as Clash supports its protocol and every setting it needs.
 
 ### How do I use `ss://` links or Base64 node lists?
 
-Paste a single share link into a profile's **Custom Nodes**, one link at a time.
-Convert a Base64 node list to a mihomo configuration file first, then import it.
-You can also add a node by hand in the node editor, using its server, port,
-password, and other settings.
+Paste them into **Add Profile › File › Paste YAML text**, as many as you like, and Clash
+creates a profile from them with Default Rules. Nodes it can't use are skipped,
+and Clash tells you how many. To add one node to an existing profile, paste it
+into that profile's **Custom Nodes**.
 
 ### Does compatibility mean affiliation?
 

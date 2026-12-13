@@ -11,14 +11,14 @@ head:
       href: https://clash.md/guide/compatibility/shadowrocket
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式就行：把小火箭里的订阅链接加到 Clash；加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"如何在 Clash 中使用小火箭的 ss:// 等节点参数？","acceptedAnswer":{"@type":"Answer","text":"单条分享链接粘贴到配置的自建节点里就能加，一次一条；Base64 节点列表先转成 mihomo 配置文件再导入。订阅链接的二维码直接扫码添加。"}},{"@type":"Question","name":"如何迁移 Shadowrocket 的规则和模块？","acceptedAnswer":{"@type":"Answer","text":"模块粘贴链接就能导入 Clash 的模块；规则要用 Clash 规则重新设。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash，mihomo 格式和 Base64 节点列表都认；加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"如何在 Clash 中使用小火箭的 ss:// 等节点参数？","acceptedAnswer":{"@type":"Answer","text":"节点链接和 Base64 节点列表粘贴到添加配置 › 文件 › 粘贴配置内容，自动生成一份配置；想加进已有配置，就粘贴到它的自建节点里。订阅链接的二维码直接扫码添加。"}},{"@type":"Question","name":"如何迁移 Shadowrocket 的规则和模块？","acceptedAnswer":{"@type":"Answer","text":"模块粘贴链接就能导入 Clash 的模块；规则要用 Clash 规则重新设。"}}]}'
 ---
 
 # Clash 与 Shadowrocket（小火箭）兼容吗？
 
 **订阅、常见节点和模块都能接着用。**
 
-小火箭里正在用的订阅链接，只要机场能给出 mihomo 格式，一般直接加到 Clash 就行。节点的协议和参数对得上，同一台服务器照样连。
+小火箭里正在用的订阅链接，直接加到 Clash 就行，mihomo 格式和 Base64 节点列表都认。节点的协议和参数对得上，同一台服务器照样连。
 
 ## 小火箭远程配置怎么导入 Clash？
 
@@ -30,9 +30,16 @@ head:
 
 ## 如何使用分享链接和二维码？
 
-- **订阅链接的二维码**：在 Clash 里扫码就能添加。
-- **单条分享链接**（`ss://`、`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、`tuic://`、`anytls://` 这类）：粘贴到配置的**自建节点**里，一次一条。
-- **Base64 节点列表**：先转成 mihomo 配置文件再导入。
+- **订阅链接的二维码、`sub://` 订阅码、`shadowrocket://add/` 订阅链接**：在 Clash 里扫码，或粘贴到**添加配置**，就能添加。
+- **节点链接**（`ss://`、`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、`tuic://`、`anytls://` 这类）**和 Base64 节点列表**：粘贴到**添加配置 › 文件 › 粘贴配置内容**，自动生成一份配置，不支持的节点会跳过。想加进已有配置，就粘贴到它的**自建节点**里，一次一条。
+
+## 小火箭导出的配置文件能导入吗？
+
+能，在**添加配置 › 文件**里导入小火箭导出的 `.conf`，会导入里面的节点，默认套用默认规则。
+
+- 小火箭的分组和规则不会带过来，要在 Clash 里重新设。
+- vless、hysteria2、tuic、wireguard 节点导不进来，可以改用这些节点的分享链接。
+- 只有规则、没有节点的 `.conf` 导入不了。
 
 ## 小火箭的模块怎么导入？
 
