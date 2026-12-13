@@ -11,18 +11,20 @@ head:
       href: https://clash.md/zh/guide/compatibility/surge
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a Surge profile to Clash?","acceptedAnswer":{"@type":"Answer","text":"Organize nodes and routing policies as mihomo YAML, or add a provider profile URL that returns Clash / mihomo YAML. Surge modules can be imported directly into Clash Modules."}},{"@type":"Question","name":"Does Clash support Surge Snell nodes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a Snell node through mihomo YAML, a compatible profile URL, or the node editor."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a Surge profile to Clash?","acceptedAnswer":{"@type":"Answer","text":"The easiest route is a subscription URL from your provider that serves the mihomo format. Otherwise, add your nodes to Clash again using the settings in your Surge profile, and set up your policy groups and rules in Clash. Surge modules install into Clash Modules from a pasted link."}},{"@type":"Question","name":"Does Clash support Surge Snell nodes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Snell nodes can come in with a mihomo-format subscription URL or configuration file, or you can add them by hand in the node editor."}}]}'
 ---
 
 # Is Clash compatible with Surge?
 
-**Shared node protocols continue to work, while routing policies can be organized as mihomo YAML.**
+**Nodes both apps support keep working, and Surge modules install directly. Policy groups and rules need to be set up again in Clash.**
 
-[Surge uses its own profile format](https://manual.nssurge.com/getting-started/quick-start.html), with sections such as `[General]`, `[Proxy]`, `[Proxy Group]` and `[Rule]`. For migration, organize nodes and policy groups as mihomo YAML; Surge modules can be imported directly into Clash Modules.
+[Surge uses its own profile format](https://manual.nssurge.com/getting-started/quick-start.html).
+When you move over, your nodes still connect and your modules install from a
+pasted link.
 
 ## Which Surge nodes can be reused?
 
-Clash supports Snell and multiple protocols shared by both products, including:
+Clash supports Snell, plus these protocols both apps share:
 
 - HTTP and SOCKS;
 - Shadowsocks;
@@ -30,33 +32,40 @@ Clash supports Snell and multiple protocols shared by both products, including:
 - WireGuard;
 - Snell.
 
-Snell is normally added through mihomo YAML, a compatible profile URL that
-returns mihomo YAML, or the node editor. Other nodes can be recreated from their
-server and protocol parameters.
+These nodes can come in with a mihomo-format subscription URL or configuration
+file, or you can add them by hand in the node editor using their server and
+protocol settings.
 
 ## How to migrate
 
-1. Prefer a provider profile URL that returns mihomo / Clash YAML.
-2. If only a Surge profile is available, recreate the required nodes from their parameters.
-3. Rewrite Surge policy groups and rules as mihomo YAML.
-4. Paste Surge module links into **Add Module** in Clash to import them directly.
+1. Ask your provider for a subscription URL in the mihomo (Clash) format, then
+   add it in Clash with **Add Profile**.
+2. Only have a Surge profile? Add the nodes again in Clash using the settings in
+   that profile.
+3. Paste your Surge module links into **Add Module** in Clash.
 
 ## How do Surge modules work in Clash?
 
-Surge modules (`.sgmodule`) import directly into Clash [Modules](/guide/modules):
-paste the module link on the **Modules** page. Rules, URL /
-header / body rewrites, local mappings, `[MITM]` hostnames, scripts, `[Host]`,
-and panels take effect; `[Proxy]` and `[Proxy Group]` are skipped. DNS scripts, rule scripts, and certificate replacements are skipped, and **Skipped** in module details explains why. Parts that need HTTPS decryption take effect once the certificate is installed and trusted.
+Surge modules (`.sgmodule`) install directly into Clash
+[Modules](/guide/modules): on the **Modules** page, choose **Add Module** and paste
+the module link.
 
-Modules are available on iPhone, iPad, and Mac (Clash for iOS and iPadOS
-1.0.13 and macOS 1.0.15 or later); Apple TV does not support modules.
+- **What works**: rules, rewrites, local mappings, scripts, hostnames for HTTPS
+  decryption (`[MITM]`), `[Host]`, and panels.
+- **What's skipped**: `[Proxy]` and `[Proxy Group]`, plus DNS scripts, rule
+  scripts, and certificate replacements. **Skipped** in module details shows
+  what was left out and why.
+- Anything that needs HTTPS decryption starts working once the certificate is
+  installed and trusted.
 
-## What to configure during migration
+Modules work on iPhone and iPad from 1.0.13 and on Mac from 1.0.15. Apple TV
+doesn't support them.
 
-- organize Surge nodes and policies as mihomo YAML;
-- express the original routing logic with Clash rules;
-- set app preferences to match your workflow.
+## What to set up again in Clash {#what-to-configure-during-migration}
 
-The same server can be used directly once its protocol and parameters match.
+- policy groups and routing rules, rebuilt with Clash's own groups and rules;
+- app preferences, to match how you work.
+
+Once the protocol and settings match, the same server connects directly.
 
 Return to the [compatibility overview](/guide/compatibility).

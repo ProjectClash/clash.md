@@ -11,18 +11,18 @@ head:
       href: https://clash.md/guide/compatibility/surge
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 Surge Profile 迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"把节点与分流策略整理为 mihomo YAML，或添加服务商提供且返回 Clash / mihomo YAML 的配置地址；Surge 模块可以直接导入 Clash 的模块。"}},{"@type":"Question","name":"Clash 支持 Surge 的 Snell 节点吗？","acceptedAnswer":{"@type":"Answer","text":"支持。可以通过 mihomo YAML、兼容配置地址或节点编辑器添加 Snell 节点。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 Surge Profile 迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"最省事的是用机场给的 mihomo 格式订阅链接；没有的话，照着 Surge 配置里的参数把节点重新加到 Clash，策略组和规则在 Clash 里重新设。Surge 模块粘贴链接就能导入 Clash 的模块。"}},{"@type":"Question","name":"Clash 支持 Surge 的 Snell 节点吗？","acceptedAnswer":{"@type":"Answer","text":"支持。Snell 节点可以跟着 mihomo 格式的订阅链接或配置文件一起进来，也可以在节点编辑器里手动加。"}}]}'
 ---
 
 # Clash 与 Surge 兼容吗？
 
-**共同的节点协议可以继续使用，分流策略可以整理为 mihomo YAML。**
+**两边都支持的节点能接着用，Surge 模块直接导入，策略组和规则要在 Clash 里重新设。**
 
-[Surge 使用自己的 Profile 格式](https://manual.nssurge.com/getting-started/quick-start.html)，包含 `[General]`、`[Proxy]`、`[Proxy Group]`、`[Rule]` 等段落。迁移时可把节点与策略组整理为 mihomo YAML；Surge 模块可以直接导入 Clash 的模块。
+[Surge 用自己的配置格式](https://manual.nssurge.com/getting-started/quick-start.html)。搬过来时，节点照样连，模块粘贴链接就能装。
 
 ## 哪些 Surge 节点可以继续使用？
 
-Clash 支持 Snell，也支持双方共有的多种出站协议，例如：
+Clash 支持 Snell，也支持两边都有的这些协议：
 
 - HTTP 与 SOCKS；
 - Shadowsocks；
@@ -30,30 +30,29 @@ Clash 支持 Snell，也支持双方共有的多种出站协议，例如：
 - WireGuard；
 - Snell。
 
-Snell 通常通过 mihomo YAML、返回 mihomo YAML 的兼容配置地址或节点编辑器添加。
-其他节点也可以根据服务器与协议参数在节点编辑器中重新添加。
+这些节点可以跟着 mihomo 格式的订阅链接或配置文件一起进来，也可以在节点编辑器里照着服务器和协议参数手动加。
 
 ## 怎么迁移？
 
-1. 优先获取服务商提供且返回 mihomo / Clash YAML 的配置地址。
-2. 如果只有 Surge Profile，提取需要的节点参数，在 Clash 中重新添加。
-3. 将 Surge 的策略组和规则改写为 mihomo YAML。
-4. 把 Surge 模块链接粘贴到 Clash 的“添加模块”，直接导入。
+1. 找机场要 mihomo（Clash）格式的订阅链接，在 Clash 里点**添加配置**加上。
+2. 只有 Surge 配置的话，照着里面的节点参数，在 Clash 里重新加节点。
+3. 把 Surge 模块的链接粘贴到 Clash 的**添加模块**。
 
 ## Surge 模块怎么用？
 
-Surge 模块（`.sgmodule`）可以直接导入 Clash 的[模块](/zh/guide/modules)：在
-“模块”页粘贴模块链接即可。规则、URL 与请求头 / 正文重写、本地映射、`[MITM]` 主机名、
-脚本、`[Host]` 与面板都会生效；`[Proxy]`、`[Proxy Group]`、DNS 脚本、规则脚本和更换证书的写法会跳过，模块详情的“已跳过”会写明原因。需要 HTTPS 解密的部分，在安装并信任证书后生效。
+Surge 模块（`.sgmodule`）可以直接导入 Clash 的[模块](/zh/guide/modules)：到**模块**页点**添加模块**，粘贴模块链接就行。
 
-模块在 iPhone、iPad 与 Mac 上可用（iOS 与 iPadOS 1.0.13、macOS 1.0.15 起）；Apple TV 不支持模块。
+- **能用**：规则、重写、本地映射、脚本、HTTPS 解密的主机名（`[MITM]`）、`[Host]` 和面板。
+- **会跳过**：`[Proxy]`、`[Proxy Group]`，以及 DNS 脚本、规则脚本和换证书的写法。跳过了哪些、为什么，看模块详情里的**已跳过**。
+- 要 HTTPS 解密的部分，装好并信任证书后才生效。
 
-## 迁移时需要重新配置的内容
+iPhone、iPad 1.0.13 和 Mac 1.0.15 及以后能用模块；Apple TV 不支持。
 
-- 将 Surge Profile 的节点与策略整理为 mihomo YAML；
-- 使用 Clash 规则表达原有分流逻辑；
-- 按自己的使用习惯设置 App 偏好。
+## 要在 Clash 里重新设的 {#迁移时需要重新配置的内容}
 
-协议和参数对应后，同一台服务器可以直接使用。
+- 策略组和分流规则：用 Clash 的策略组和规则重新设；
+- App 偏好：按你的习惯重新设。
+
+协议和参数对得上，同一台服务器就能直接连。
 
 返回[兼容性总览](/zh/guide/compatibility)。

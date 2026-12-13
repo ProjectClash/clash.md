@@ -11,18 +11,20 @@ head:
       href: https://clash.md/zh/guide/compatibility/sing-box
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a sing-box JSON configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"Clash uses mihomo YAML. Prefer a provider profile URL that returns mihomo YAML, or recreate the required nodes and routing intent from the sing-box configuration."}},{"@type":"Question","name":"Can sing-box nodes work in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes when the protocol, transport, TLS, authentication and parameters are supported by Clash. Common VLESS, Trojan, Hysteria2, TUIC and AnyTLS nodes are supported."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a sing-box JSON configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"Clash uses mihomo-format configurations. The easiest route is a subscription URL from your provider that serves the mihomo format. Otherwise, add your nodes to Clash again and set up your routing and DNS rules in Clash."}},{"@type":"Question","name":"Can sing-box nodes work in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports the protocol and its settings. Common VLESS, Trojan, Hysteria2, TUIC, and AnyTLS nodes all work."}}]}'
 ---
 
 # Is Clash compatible with sing-box?
 
-**Reuse the node protocols and express the configuration as mihomo YAML.**
+**Your nodes keep working. Your configuration moves to the mihomo format.**
 
-[sing-box uses JSON configurations](https://sing-box.sagernet.org/configuration/), while Clash uses mihomo YAML. Move the nodes, routing intent, and DNS behavior you need into a mihomo YAML configuration.
+sing-box uses [JSON configurations](https://sing-box.sagernet.org/configuration/),
+while Clash uses mihomo-format configurations. When you move over, your nodes
+still connect, and you set up your routing and DNS rules again in Clash.
 
 ## Which sing-box nodes can be reused?
 
-When their parameters match, common sing-box protocols available in Clash include:
+As long as their settings match, these common protocols carry over to Clash:
 
 - VLESS;
 - Trojan;
@@ -37,20 +39,22 @@ See the [complete protocol list](/guide/protocols).
 
 ## Fastest migration path
 
-1. Prefer a provider profile URL that returns mihomo / Clash YAML.
-2. If only an `ss://`, `vless://`, or similar share link is available, convert it
-   to mihomo YAML first or recreate the node from its parameters in Clash.
-3. Use a standalone node link as a parameter source for YAML or manual entry.
-4. Rebuild routing and DNS rules that only exist in the sing-box JSON.
+1. Ask your provider for a subscription URL in the mihomo (Clash) format, then
+   add it in Clash with **Add Profile**.
+2. Only have single share links such as `ss://`, `vless://`, or `trojan://`?
+   Paste them into a profile's **Custom Nodes**, one at a time, or add the node
+   by hand in the node editor.
+3. Set up again in Clash any routing and DNS rules that only lived in your
+   sing-box configuration.
 
-## What to configure during migration
+## What to set up again in Clash {#what-to-configure-during-migration}
 
-- express the sing-box JSON structure as mihomo YAML;
-- map the required `route`, `dns`, `inbounds`, and `outbounds` behavior;
-- choose corresponding stable Clash capabilities for experimental options;
-- set interface and Apple system preferences in Clash.
+- routing and DNS rules from the `route` and `dns` parts of your sing-box
+  configuration;
+- experimental options: use the matching stable feature in Clash instead;
+- interface and system preferences.
 
-The same server works directly when its protocol, transport, TLS,
-authentication, and parameter combination is supported by Clash.
+When the protocol, transport, TLS, authentication, and other settings all
+match, the same server connects directly.
 
 Return to the [compatibility overview](/guide/compatibility).

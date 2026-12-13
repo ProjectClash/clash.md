@@ -85,7 +85,7 @@ pageClass: clash-home
   <div class="open-source-proof-copy">
     <p class="section-kicker">A commitment to open source</p>
     <h2 id="open-source-proof-title"><span>A privacy tool</span><span>should never ask for blind trust.</span></h2>
-    <p>A proxy client can access your profiles, DNS lookups, and every connection it handles. That should never be a black box. You do not have to take our word for what Clash does: the native client and Clash Core are both fully open source, so anyone can inspect the complete implementation.</p>
+    <p>Your profiles, your DNS lookups, and every connection pass through it, so it should never be a black box. The client and the core are both fully open source. Don't take our word for what they do or don't do. Read the code.</p>
   </div>
   <div class="open-source-proof-links">
     <a href="https://github.com/ProjectClash/Clash-Client" target="_blank" rel="noopener noreferrer"><span>Native client</span><strong>ProjectClash/Clash-Client ↗</strong></a>
@@ -98,14 +98,14 @@ pageClass: clash-home
   <div class="platform-stage-heading">
     <p class="section-kicker">Same profiles · Same rules</p>
     <h2 id="platform-stage-title">Switch screens, not habits.</h2>
-    <p>Same Clash Core, same profiles, on iPhone, iPad, Mac, and Apple TV. Only the controls change to fit each device, and every version is a native app.</p>
+    <p>iPhone, iPad, Mac, and Apple TV all run the same core and read the same profiles. Only the controls change, and every one is a native app.</p>
   </div>
   <div class="platform-stage-grid">
     <article class="platform-preview platform-preview--mobile">
       <div class="platform-preview-copy">
         <span>iPhone + iPad</span>
         <h3>Mobile devices</h3>
-        <p>Designed for touch on iPhone and iPad. Simple, quick, and always within reach.</p>
+        <p>Connect from Control Center, Shortcuts, or Siri, and let Clash connect or disconnect on its own as you move between Wi-Fi and cellular.</p>
         <a class="platform-preview-link" href="/platforms/ios">Explore iPhone + iPad →</a>
       </div>
       <div class="platform-preview-media platform-preview-media--mobile">
@@ -117,7 +117,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Mac</span>
         <h3>Desktop</h3>
-        <p>A real Mac app that works the way your Mac does, with windows, keyboard, mouse, and the menu bar.</p>
+        <p>Connect, switch modes, and pick nodes from the menu bar without leaving what you're doing. Browsers and download tools can each take their own route.</p>
         <a class="platform-preview-link" href="/platforms/macos">Explore Mac →</a>
       </div>
       <div class="platform-preview-media">
@@ -128,7 +128,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Apple TV</span>
         <h3>Living room</h3>
-        <p>Made for the big screen and the Siri Remote, so it's easy to use from the couch.</p>
+        <p>Runs right on Apple TV, no router changes needed. Change routes with the Siri Remote without getting off the couch.</p>
         <a class="platform-preview-link" href="/platforms/tvos">Explore Apple TV →</a>
       </div>
       <div class="platform-preview-media">

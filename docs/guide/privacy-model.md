@@ -22,45 +22,46 @@ jsonLd:
 
 # Privacy model
 
-Clash runs on your device. You choose the Profile URLs, servers, and network
-services it uses. There's no account to sign up for, and your setup lives on
-your device.
+Clash runs on your device, with no account to sign up for. You decide which
+Profile URLs, servers, and network services it talks to.
 
 ## On your device
 
 Your profiles, settings, connection history, logs, and diagnostics are
-processed on your device. The login details for sharing your proxy on your
-local network are kept in the device's Keychain. Profiles are saved in the
-app's private storage, protected by Apple's built-in data protection.
+handled on your device. The login details for sharing your proxy on your local
+network live in the device's Keychain. Profiles are saved in the app's private
+storage, protected by Apple's built-in data protection.
 
-The certificate for HTTPS decryption is generated on the device. Its private
-key stays in the app's private storage on iPhone and iPad, and in the Keychain
-on Mac. Decryption happens only on your device, inside Clash's VPN tunnel.
+The certificate for HTTPS decryption is created on your device, and its
+private key stays there: in the app's private storage on iPhone and iPad, and
+in the Keychain on Mac. Decryption happens only on your device, inside Clash's
+VPN tunnel.
 
 ## Only when you ask {#at-your-direction}
 
-Clash only connects to outside services for features you set up or start, such
-as:
+Clash only reaches out to other services for features you set up or start,
+such as:
 
-- remote-profile, provider, proxy, and DNS servers named by your configuration;
-- resource-update sources shown in the app;
-- network-quality, STUN, and latency-test endpoints you select on platforms
-  that provide those features;
-- module links you add, and the scripts and resource files those modules name;
-- requests made by scripts in modules you've turned on (what they request is
-  up to the module's author);
-- your iCloud account when you explicitly use iCloud backup or turn on **Sync
-  Profiles to Apple TV**.
+- the remote-profile, provider, proxy, and DNS servers your configuration
+  names;
+- the update sources shown on the app's **Resources** page;
+- network-quality, STUN, and latency-test endpoints you pick, on platforms
+  that have those features;
+- module links you add, plus the scripts and resource files those modules
+  name;
+- requests that scripts in your turned-on modules make on their own (what they
+  request is up to the module's author);
+- your own iCloud account, when you choose to use iCloud backup or turn on
+  **Sync Profiles to Apple TV**.
 
 Those services see the network details they need to do their job, such as
-your IP address. Your data goes straight to the services you chose; it never
+your IP address. Your data goes straight to the services you chose and never
 passes through us.
 
-## Verifiable by design
+## Don't take our word for it {#verifiable-by-design}
 
-The [Clash client](https://github.com/ProjectClash/Clash-Client) and
-[Clash Core](https://github.com/ProjectClash/Clash) are both fully open source,
-so you don't have to take this page on faith: you can check it against the code
-the client and core actually run.
+The Clash [client](https://github.com/ProjectClash/Clash-Client) and
+[core](https://github.com/ProjectClash/Clash) are both fully open source, so
+you can check this page against the code they actually run.
 
-For the legally binding version, read the [Privacy Policy](/privacy).
+The [Privacy Policy](/privacy) is the full, legally binding version.

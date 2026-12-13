@@ -12,186 +12,190 @@ jsonLd:
   "@context": https://schema.org
   "@type": HowTo
   name: How to use Clash on iPhone and iPad
-  description: Add a profile, choose a mode and route, connect, check active connections, and make sure a setting is in use.
+  description: Add a profile, pick a mode and route, connect, and make sure a new setting has kicked in.
   inLanguage: en-US
   step:
     - "@type": HowToStep
       position: 1
       name: Add a profile
-      text: Add a configuration from a Profile URL, QR code, or file, or build one from nodes and rules with Create Profile.
+      text: Under Add Profile, paste a Profile URL, scan a QR code, or import a file. Or use Create Profile to build one from nodes and rules you already have.
     - "@type": HowToStep
       position: 2
       name: Choose a mode and route
-      text: Choose an outbound mode on Home, then select a route inside its policy group.
+      text: Pick a mode on the Outbound Mode card on Home, then tap a node in a policy group under Proxies.
     - "@type": HowToStep
       position: 3
       name: Connect
-      text: Connect from Home and allow the system to add a VPN configuration.
+      text: Go back to Home and tap START. The first time, allow your device to add a VPN configuration.
     - "@type": HowToStep
       position: 4
       name: Inspect Connections
-      text: Check the matched rule, outbound, and proxy chain used by a new connection.
+      text: Have the app open a new connection, then check its rule and route under Activity › Connections.
 ---
 
 # iPhone and iPad guide
 
-Everything for iPhone and iPad: adding your first profile, switching routes,
-checking connections, and making sure a setting has kicked in.
+Everything for iPhone and iPad: adding profiles, switching routes, checking
+connections, and making sure a new setting has actually kicked in.
 
 <nav class="everyday-task-grid" aria-label="iPhone and iPad guide topics">
-  <a href="#manage-profiles"><strong>Manage profiles</strong><span>Add, switch, update, and remove</span></a>
+  <a href="#manage-profiles"><strong>Manage profiles</strong><span>Add, switch, update, and delete</span></a>
   <a href="#choose-an-outbound-mode"><strong>Choose an outbound mode</strong><span>Rule, Global, and Direct</span></a>
-  <a href="#choose-a-route"><strong>Choose a route</strong><span>Policy groups, nodes, and latency</span></a>
+  <a href="#choose-a-route"><strong>Choose a route</strong><span>Pick a node, test latency</span></a>
   <a href="#connect-and-use-quick-controls"><strong>Connect and use quick controls</strong><span>Home, Control Center, and Shortcuts</span></a>
-  <a href="#inspect-active-connections"><strong>Inspect active connections</strong><span>Rules, proxy chains, and live traffic</span></a>
-  <a href="#confirm-a-setting"><strong>Confirm a setting</strong><span>Test it with a fresh connection</span></a>
+  <a href="#inspect-active-connections"><strong>Inspect active connections</strong><span>Where each connection went</span></a>
+  <a href="#confirm-a-setting"><strong>Confirm a setting</strong><span>Make it apply right away</span></a>
 </nav>
 
 ## Manage profiles
 
 ### Open the profile list
 
-- iPhone: tap the current profile name at the top left of Home to open
-  **Profile Center**; your profiles are listed at the top.
-- iPad: open **Profiles** from the sidebar. In a narrow Split View window, use
-  the iPhone steps instead.
+- iPhone: tap the profile name at the top left of Home to open
+  **Profile Center**. Your profiles are listed at the top.
+- iPad: open **Profiles** in the sidebar. In a narrow Split View window, it works
+  like iPhone.
 
-Below the list come **Modules**, **Nodes**, **Rules**, and **Overrides**; each
-item in the last three shows which profile uses it. The **Add Profile** card
-further down offers three ways to add one: paste a Profile URL into its link
-field, **Scan QR Code** (or choose a QR code from Photos), or **Import File**. To
-combine nodes and rules you already have into a new configuration, tap ⊕ at the
-top right, choose **Create Profile**, then pick nodes and rules.
+Below the list are **Modules**, **Nodes**, **Rules**, and **Overrides**. Every
+item in the last three shows which profile is using it.
 
-Tap a row to switch. The active profile shows a checkmark, and Home shows the
-new name once the switch is done. Touch and hold a row to update it, copy its
-link, or delete it.
+Further down, the **Add Profile** card gives you three ways in:
+
+- paste a Profile URL into the link field;
+- tap **Scan QR Code** (you can also pick a QR code from Photos);
+- tap **Import File**.
+
+To build a new profile from nodes and rules you already have, tap ⊕ at the top
+right, choose **Create Profile**, and pick your nodes and rules.
+
+Tap a row to switch. The active profile gets a checkmark, and the name on Home
+changes to match. Touch and hold a row to update it, copy its link, or delete it.
 
 Tap a row's ⓘ to open its configuration page:
 
-- **Name**, at the top of the **Configuration** section, can be edited in place;
-  it saves when you leave the field.
-- **Configuration Override**: **Rule Scheme** lists schemes by where they came
-  from: built-in, your own, from Profile URLs, and from files. Tap one to switch.
-  **Custom Rules** opens this profile's rules page, where **Edit** lets you
-  delete rules or drag them into a new order. Under **Override Script**, tap a
-  script to turn it on, and tap it again to turn it off.
-- Sections such as General Configuration, DNS, Inbounds, Proxy Groups, and
-  Route Rules list every setting in the configuration.
-- Further down are **Edit Source**, **Check Configuration**, **Save as Rule
-  Scheme**, **Duplicate Profile**, and **Export**. When a configuration is too
-  large to edit, **Edit Source** becomes **View Source**: you can jump through
-  its outline, search, and copy lines, but not change them.
+- **Name**, at the top of the **Configuration** section, can be edited right
+  there. It saves as soon as you tap away.
+- **Configuration Override**:
+  - **Rule Scheme** lists schemes by where they came from: built-in, your own,
+    from Profile URLs, and from files. Tap one to switch.
+  - **Custom Rules** opens this profile's rules. Tap **Edit** to delete rules or
+    drag them into a new order.
+  - Under **Override Script**, tap a script to turn it on, and tap it again to
+    turn it off.
+- Sections such as General Configuration, DNS, Inbounds, Proxy Groups, and Route
+  Rules hold every setting in the profile.
+- At the bottom are **Edit Source**, **Check Configuration**, **Save as Rule
+  Scheme**, **Duplicate Profile**, and **Export**. If a configuration is too
+  large to edit, **Edit Source** becomes **View Source**: you can jump around
+  its outline, search, and copy, but not change anything.
 
-::: tip Profiles may contain credentials
-Profile URLs, configuration files, and backups can contain server credentials.
-When asking for help publicly, do not post real URLs, usernames, passwords,
-keys, or unredacted logs.
+::: tip Keep your profiles to yourself
+Anyone who gets your Profile URL, configuration file, or backup may be able to
+use your servers. When asking for help online, never post real URLs, usernames,
+passwords, or keys, and scrub your logs first.
 :::
 
 ## Choose an outbound mode
 
-Choose from the **Outbound Mode** card on Home:
+Pick one on the **Outbound Mode** card on Home:
 
-| Mode | What it does |
+| Mode | What you get |
 |---|---|
-| **Rule** | Your active profile decides whether each connection goes direct, uses a proxy, or is rejected |
-| **Global** | Sends traffic through the global proxy group and the route selected in it |
-| **Direct** | Connects without a proxy |
+| **Rule** | Your configuration decides, connection by connection: proxy, direct, or reject |
+| **Global** | Traffic goes through the route selected in the `GLOBAL` policy group |
+| **Direct** | No proxy |
 
-Most people use Rule day to day. Different connections can go through different
-policy groups, so Rule mode has no single “current node” for all your traffic.
-In Direct mode nothing uses a proxy, so an empty node screen is normal.
+Rule is the everyday pick. In Rule mode, different apps and sites can take
+different routes, so there's no single “current node” for all your traffic. In
+Direct mode the node screen is empty, and that's normal.
 
-If you switch to Global while connected and the `GLOBAL` group ends up at DIRECT
-or REJECT, Clash first asks **Switch to Global Mode?** Choose **Choose Node** to
-pick a node for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL`
-can't be used, Clash shows **Global Mode Unavailable** and explains why.
+If you switch to Global while connected and the `GLOBAL` group is set to DIRECT
+or REJECT, you'd either skip the proxy entirely or not connect to anything. So
+Clash asks first: **Switch to Global Mode?** Tap **Choose Node** to pick a node
+for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't be
+used at all, you'll see **Global Mode Unavailable** and the reason why.
 
 ## Choose a route
 
-Open **Proxies**, find the policy group that handles the traffic, and choose a
-node (a proxy server) inside it. The node in use has a checkmark. On the right,
-each node shows its latency, or that the test failed or timed out.
+Open **Proxies**, find the policy group that handles the traffic you care about,
+and tap a node (a proxy server). The node in use has a checkmark. Each node
+shows its latency on the right, or that the test failed or timed out.
 
-If **Node Sources** appears at the top, tap it to choose which node sources this
+If **Node Sources** appears at the top, tap it to choose which sources this
 profile uses and which nodes to take from each. Tap ⓘ beside a policy group to
-view and edit it, and use **New Policy Group** at the bottom to add one.
+view and edit it, or scroll to the bottom and tap **New Policy Group** to add
+one.
 
-When connected, use **Test All** to compare response times on your current
-network; if you've searched, it tests only the matches. **Jump to Current Node**
-on a group header scrolls to the node in use. Lower latency helps, but it
-doesn't guarantee faster speeds on every network.
+Once connected, tap **Test All** to see which nodes respond fastest right now.
+If you've searched, it tests only the matches. **Jump to Current Node** on a
+group header takes you straight to the node in use. Lower latency doesn't always
+mean faster speeds; your route and network still have the final say.
 
-If a node's test fails, it shows a red dot. Tap its ⓘ to open **Node Details**;
-under **Latency Test** you'll see the reason Clash Core reported, such as an MTU
-out of range, not just “timed out.”
+A node that fails its test gets a red dot. Tap its ⓘ to open **Node Details**,
+and under **Latency Test** you'll see exactly why it failed, like an MTU out of
+range, not just “timed out.”
 
 iPad works the same way.
 
 ## Connect and use quick controls
 
-Go back to Home and connect. The first time, your device asks to add a VPN
-configuration; allow it. Home then shows whether you're connected, for how long,
-and your live traffic.
+Go back to Home and tap **START**. The first time, your device asks to add a VPN
+configuration; allow it. Once you're connected, Home shows your status, how long
+you've been connected, and live traffic.
 
-You can also run common actions from Control Center and Shortcuts. Whether Clash
-connects on its own depends on the on-demand rules you set.
+Common actions are also in Control Center and Shortcuts. Set up on-demand rules,
+and Clash connects by itself when your conditions are met.
 
 ## Inspect active connections
 
 - iPhone: **Utilities** → **This Connection** → **Activity**.
-- iPad: open **Activity** from the sidebar. In a narrow Split View window, use
+- iPad: open **Activity** in the sidebar. In a narrow Split View window, use
   the iPhone path.
 
-Use the tabs at the top of Activity to switch between **Connections**,
-**Requests**, and **Logs**. Connections shows where each connection is headed,
-which rule it matched, where Clash sent it, its proxy chain, and how much data it
-has moved. You can search, sort, open details, close one connection, or use
-**Close All** to close every active connection. The app that made a connection
-may simply reconnect on its own.
+The tabs at the top of Activity switch between **Connections**, **Requests**,
+and **Logs**. In Connections, you can see at a glance where each connection is
+headed, which rule it matched, which route it took, and how much data it has
+moved. You can search, sort, open details, close one connection, or tap
+**Close All** to close them all. The app may simply reconnect on its own.
 
 ## Confirm a setting
 
 Check these in order:
 
 1. The checkmark is on the profile you want, and Home shows its name.
-2. Outbound Mode is set to the mode you want.
+2. Outbound Mode is set to the one you want.
 3. The node you want is selected in the right policy group.
-4. Get the app you're testing to open a **new connection**, then check its
-   matched rule and proxy chain under Activity › Connections.
+4. Have the app open a **new connection**, then check its rule and route under
+   Activity › Connections.
 
-Just refreshing a page can reuse an existing HTTP/2, HTTP/3, or QUIC connection
-that's still on the old route. To be sure, close the old connection in
-Connections first, then have the app connect again.
+Just refreshing a page may keep you on an old connection and the old route. To
+be sure, close the old connection in Connections first, then have the app
+connect again.
 
-The optional **External IP** card on Home is another clue, but it only shows
-where that one lookup went out. In Rule mode, other traffic may go out a
-different way.
+The **External IP** card on Home is a useful hint, but it only shows where that
+one lookup went out. In Rule mode, other traffic may go out a different way.
 
 Starting with version 1.0.19, you can tap the card while connected in Rule mode.
 The External IP page lists each exit address, the routes that use it, and the
-node each route ends up on, plus the region and ISP. When you open it again, it
+node each route ends up on, plus the region and ISP. Next time you open it, it
 only looks up nodes it hasn't checked yet; to recheck them all, tap Refresh or
 pull down.
 
 ## What happens to existing connections?
 
-- **Switch profiles:** a successful switch usually closes open connections. Apps
-  that still need the network use the new profile when they open new
-  connections. The tunnel can stay connected.
+- **Switch profiles:** open connections usually close, and each app picks up the
+  new profile when it reconnects. The VPN can stay connected the whole time.
 - **Switch between Rule, Global, and Direct:** with **Close connections on node
-  or mode switch** on (the default), open connections are closed once, and apps
-  that still need the network reconnect in the new mode. With it off, existing
-  connections stay on their old route and new connections use the new mode
-  right away.
-- **Change a node manually:** with that setting on, only connections using the
-  group you changed are closed; connections in other groups aren't touched. With
-  it off, old connections stay put.
-  The setting is under **More › App Settings › Client Settings**.
-- **Stop and reconnect the tunnel:** all connections are interrupted; new ones
-  use current settings.
+  or mode switch** on (the default), open connections close once, and apps pick
+  up the new mode when they reconnect. With it off, existing connections stay on
+  the old route, and new connections use the new mode right away.
+- **Change a node manually:** with that setting on, only connections through the
+  group you changed are closed; other groups aren't touched. With it off, old
+  connections are left alone. The setting is under
+  **More › App Settings › Client Settings**.
+- **Stop and start again:** every connection closes, and everything that
+  reconnects uses your current settings.
 
-Try not to switch profiles or nodes, or restart the tunnel, in the middle of an
-important download, call, or game. To move traffic over right away, use
-**Close All** in Connections, then have the app open a new connection.
+Mid-download, mid-call, or mid-game? Hold off on switching profiles or nodes, or
+restarting. To make traffic use a new setting right away, tap **Close All** in
+Connections, then have the app connect again.

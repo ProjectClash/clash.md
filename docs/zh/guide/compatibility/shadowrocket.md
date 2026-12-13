@@ -11,56 +11,51 @@ head:
       href: https://clash.md/guide/compatibility/shadowrocket
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"服务商通过 HTTPS 配置地址返回 mihomo YAML 时，可以直接添加到 Clash；必要时可切换下载身份。"}},{"@type":"Question","name":"如何在 Clash 中使用小火箭的 ss:// 等节点参数？","acceptedAnswer":{"@type":"Answer","text":"把单节点分享链接或 Base64 列表中的参数整理为 mihomo YAML，或在节点编辑器中添加；二维码可用于添加 HTTPS 配置地址。"}},{"@type":"Question","name":"如何迁移 Shadowrocket 的规则和模块？","acceptedAnswer":{"@type":"Answer","text":"模块可以直接粘贴链接导入 Clash 的模块；规则可以用 mihomo 配置与 Clash 规则重新建立。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式就行：把小火箭里的订阅链接加到 Clash；加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"如何在 Clash 中使用小火箭的 ss:// 等节点参数？","acceptedAnswer":{"@type":"Answer","text":"单条分享链接粘贴到配置的自建节点里就能加，一次一条；Base64 节点列表先转成 mihomo 配置文件再导入。订阅链接的二维码直接扫码添加。"}},{"@type":"Question","name":"如何迁移 Shadowrocket 的规则和模块？","acceptedAnswer":{"@type":"Answer","text":"模块粘贴链接就能导入 Clash 的模块；规则要用 Clash 规则重新设。"}}]}'
 ---
 
 # Clash 与 Shadowrocket（小火箭）兼容吗？
 
-**远程配置、常见节点和模块都可以继续使用。**
+**订阅、常见节点和模块都能接着用。**
 
-如果你已经在 Shadowrocket 中使用某个服务商配置地址，并且服务商能够通过
-该 HTTPS 地址返回 mihomo YAML，通常可以把同一个地址添加到 Clash。
-节点协议与参数对应后，同一台服务器可以直接使用。
+小火箭里正在用的订阅链接，只要机场能给出 mihomo 格式，一般直接加到 Clash 就行。节点的协议和参数对得上，同一台服务器照样连。
 
 ## 小火箭远程配置怎么导入 Clash？
 
-1. 复制 Shadowrocket 中正在使用的配置地址。
-2. 在 Clash 中添加远程配置。
-3. 更新配置并检查节点与策略组。
-4. 服务商提供多种格式时，可以在“下载身份”中切换为 FlClash 或 Clash Verge，获取 Clash / mihomo 输出。
-5. 测试延迟，选择节点并连接。
+1. 在小火箭里复制正在用的订阅链接。
+2. 在 Clash 里点**添加配置**，粘贴进去。
+3. 更新配置，看看节点和策略组都在。
+4. 加不上时，把**下载身份**换成 FlClash 或 Clash Verge 再试（[在哪改](/zh/guide/compatibility#远程请求如何标识-clash)）。
+5. 测一下延迟，选好节点，连接。
 
 ## 如何使用分享链接和二维码？
 
-二维码可以快速添加返回 mihomo YAML 的 HTTPS 配置地址。对于 `ss://`、
-`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、
-`tuic://`、`anytls://` 等单节点链接，以及 Base64 节点列表，可以把其中
-的服务器、端口、凭据、TLS 和传输参数整理为 mihomo YAML，或在节点编辑器
-中添加。
+- **订阅链接的二维码**：在 Clash 里扫码就能添加。
+- **单条分享链接**（`ss://`、`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、`tuic://`、`anytls://` 这类）：粘贴到配置的**自建节点**里，一次一条。
+- **Base64 节点列表**：先转成 mihomo 配置文件再导入。
 
 ## 小火箭的模块怎么导入？
 
-小火箭模块（`.module` 或 `.sgmodule`）可以直接导入 Clash 的[模块](/zh/guide/modules)：
-在“模块”页粘贴模块链接即可。规则、URL 与请求头 / 正文重写、本地映射、
-`[MITM]` 主机名、脚本与面板都会生效；添加节点或策略组、DNS 脚本、规则脚本和更换证书的写法会跳过，模块详情的“已跳过”会写明原因。需要 HTTPS 解密的部分，在安装并信任证书后生效。
+小火箭模块（`.module` 或 `.sgmodule`）可以直接导入 Clash 的[模块](/zh/guide/modules)：到**模块**页点**添加模块**，粘贴模块链接就行。
 
-模块在 iPhone、iPad 与 Mac 上可用（iOS 与 iPadOS 1.0.13、macOS 1.0.15 起）；Apple TV 不支持模块。
+- **能用**：规则、重写、本地映射、脚本、HTTPS 解密的主机名（`[MITM]`）和面板。
+- **会跳过**：加节点、加策略组的写法，以及 DNS 脚本、规则脚本和换证书的写法。原因见模块详情里的**已跳过**。
+- 要 HTTPS 解密的部分，装好并信任证书后才生效。
 
-## 在 Clash 中重新建立的内容
+iPhone、iPad 1.0.13 和 Mac 1.0.15 及以后能用模块；Apple TV 不支持。
 
-- 使用 Clash 规则表达原有分流逻辑；
-- 按自己的使用习惯设置节点分组与场景；
-- 使用 Clash 的配置文件管理与备份方式保存设置。
+## 要在 Clash 里重新设的 {#在-clash-中重新建立的内容}
 
-这样既能继续使用原有节点，也能让配置结构与 Clash 的功能保持清晰一致。
+- 分流规则：用 Clash 规则重新设；
+- 节点分组和场景：按你的习惯重新分；
+- 备份：用 Clash 自己的配置管理和备份。
 
-## 使用单节点参数
+## 手动加节点 {#使用单节点参数}
 
-可以在 Shadowrocket 中查看或导出节点参数，再根据服务器地址、端口、认证、
-TLS 和传输参数在 Clash 的节点编辑器中重新添加，也可以先整理为 mihomo YAML。
+分享链接用不了时，在小火箭里看一下节点的服务器、端口、认证、TLS 和传输参数，到 Clash 的节点编辑器里照着填。
 
 ## 可以继续使用同一台服务器吗？
 
-只要节点使用 Clash 支持的协议，而且协议版本、传输、TLS、认证与其他参数一致，同一台服务器可以直接使用。
+能。节点用的协议 Clash 支持，协议版本、传输、TLS、认证这些参数也都一样，就能直接连。
 
 返回[兼容性总览](/zh/guide/compatibility)，或查看[全部支持的协议](/zh/guide/protocols)。

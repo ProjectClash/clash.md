@@ -11,18 +11,18 @@ head:
       href: https://clash.md/guide/compatibility/sing-box
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 sing-box JSON 配置迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"Clash 使用 mihomo YAML。优先获取返回 mihomo YAML 的配置地址，或根据 sing-box 节点与路由参数重新建立 YAML。"}},{"@type":"Question","name":"sing-box 节点可以在 Clash 中使用吗？","acceptedAnswer":{"@type":"Answer","text":"可以，只要节点使用 Clash 支持的协议、传输方式、TLS、认证方式与参数。常见的 VLESS、Trojan、Hysteria2、TUIC 与 AnyTLS 均受支持。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 sing-box JSON 配置迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"Clash 用 mihomo 格式的配置。最省事的是找机场要 mihomo 格式的订阅链接；没有的话，把节点重新加到 Clash，原来的分流和 DNS 规则在 Clash 里重新设。"}},{"@type":"Question","name":"sing-box 节点可以在 Clash 中使用吗？","acceptedAnswer":{"@type":"Answer","text":"可以，只要协议和参数 Clash 都支持。常见的 VLESS、Trojan、Hysteria2、TUIC 和 AnyTLS 都能用。"}}]}'
 ---
 
 # Clash 与 sing-box 兼容吗？
 
-**节点协议可以复用，配置统一使用 mihomo YAML。**
+**节点能接着用，配置要换成 mihomo 格式。**
 
-[sing-box 使用 JSON 配置](https://sing-box.sagernet.org/configuration/)，Clash 使用 mihomo YAML。迁移时可以提取需要的节点、路由与 DNS 意图，并在 mihomo YAML 中重新建立。
+sing-box 用 [JSON 配置](https://sing-box.sagernet.org/configuration/)，Clash 用 mihomo 格式的配置。搬过来时，节点照样连，原来的分流和 DNS 规则在 Clash 里重新设。
 
 ## 哪些 sing-box 节点可以继续使用？
 
-只要参数匹配，sing-box 用户常用的这些协议可以在 Clash 中继续使用：
+参数对得上的话，这些常用协议都能在 Clash 里接着用：
 
 - VLESS；
 - Trojan；
@@ -33,24 +33,20 @@ head:
 - WireGuard；
 - SSH。
 
-完整范围请参阅[支持的协议](/zh/guide/protocols)。
+全部协议见[支持的协议](/zh/guide/protocols)。
 
 ## 怎么迁移最省事？
 
-1. 优先向服务商获取返回 mihomo / Clash YAML 的配置地址。
-2. 如果只有 `ss://`、`vless://`、`trojan://` 等分享链接，请先转换成
-   mihomo YAML，或在 Clash 的节点编辑器中按链接参数重新添加。
-3. 单节点分享链接可以作为参数来源，整理成 YAML 或手动填写。
-4. 重新建立原来只存在于 sing-box JSON 中的路由与 DNS 规则。
+1. 找机场要 mihomo（Clash）格式的订阅链接，在 Clash 里点**添加配置**加上。
+2. 只有 `ss://`、`vless://`、`trojan://` 这类单条分享链接的话，粘贴到配置的**自建节点**里，一次一条；也可以在节点编辑器里照着参数手动加。
+3. 原来只写在 sing-box 配置里的分流和 DNS 规则，在 Clash 里重新设一遍。
 
-## 迁移时需要重新配置
+## 要在 Clash 里重新设的 {#迁移时需要重新配置}
 
-- 将 sing-box JSON 结构整理为 mihomo YAML；
-- 将 `route`、`dns`、`inbounds`、`outbounds` 中需要的能力映射到 Clash；
-- 为实验性选项选择 Clash 中对应的稳定能力；
-- 在 Clash 中设置界面与 Apple 系统选项。
+- sing-box 配置里 `route`、`dns` 部分的分流和 DNS 规则；
+- 实验性选项：改用 Clash 里对应的稳定功能；
+- 界面和系统相关的偏好。
 
-协议、传输、TLS、认证和其他参数与 Clash 支持范围一致时，同一台服务器
-即可直接使用。
+协议、传输、TLS、认证这些参数都对得上，同一台服务器就能直接连。
 
 返回[兼容性总览](/zh/guide/compatibility)。

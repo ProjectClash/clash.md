@@ -11,49 +11,50 @@ jsonLd:
   "@context": https://schema.org
   "@type": HowTo
   name: How to get started with Clash on Apple platforms
-  description: Add your own Clash or mihomo configuration, pick a server, and make your first connection.
+  description: Add your own Clash or mihomo configuration, pick a route, and tap START to connect.
   inLanguage: en-US
   supply:
     - "@type": HowToSupply
-      name: A working Clash or mihomo configuration, or a Profile URL
+      name: Your own Clash or mihomo configuration, or a Profile URL
   step:
     - "@type": HowToStep
       position: 1
       name: Add a profile
-      text: Add a Profile URL or import YAML on iPhone, iPad, or Mac. Enter a Profile URL on Apple TV.
+      text: On iPhone, iPad, or Mac, paste a Profile URL or configuration text, scan a QR code, or import a file. On Apple TV, enter a Profile URL.
       url: https://clash.md/guide/#_1-add-a-profile
     - "@type": HowToStep
       position: 2
       name: Choose a route
-      text: Open a policy group, check latency, and select the route you want.
+      text: Open Proxies (Nodes on Apple TV) and tap a route in a policy group.
       url: https://clash.md/guide/#_2-choose-a-route
     - "@type": HowToStep
       position: 3
       name: Connect
-      text: Connect from Home; iPhone and iPad also support Control Center and Shortcuts, while Mac supports the menu bar.
+      text: Go back to Home and tap START. The first time, your device asks to add a VPN configuration; allow it. On Mac, the button may say Set Up or Activate the first time. Click it and follow the system prompts.
       url: https://clash.md/guide/#_3-connect
 ---
 
 # Getting started
 
-Clash doesn't come with any servers or routes. Bring your own Clash or mihomo
-configuration, one you chose and trust, then add it, pick a route, and connect.
+Clash doesn't come with servers. Bring your own Clash or mihomo configuration,
+and you're three steps from connected.
 
-::: tip Profiles may contain credentials
-Treat configuration files, Profile URLs, and backups as sensitive. When asking
-for help publicly, never post real URLs, usernames, passwords, keys, or
-unredacted logs.
+::: tip Keep your profiles to yourself
+Anyone who gets your Profile URL, configuration file, or backup may be able to
+use your servers. When asking for help online, never post real URLs, usernames,
+passwords, or keys, and scrub your logs first.
 :::
 
 ## Connect in three steps
 
 ### 1. Add a profile
 
-On iPhone, tap the profile name at the top left of Home to open
-**Profile Center**; on iPad and Mac, open **Profiles** from the sidebar. Then
-choose **Add Profile**. On iPhone, iPad, and Mac you can paste a Profile URL,
-import a configuration file, paste the configuration text, or scan a QR code.
-On Apple TV, enter an HTTP or HTTPS Profile URL.
+- iPhone: tap the profile name at the top left of Home to open **Profile Center**.
+- iPad and Mac: open **Profiles** in the sidebar.
+
+Then, under **Add Profile**, paste a Profile URL or configuration text, scan a
+QR code, or import a file. Whatever's easiest. On Apple TV, just enter a Profile
+URL that starts with http or https.
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-1a-en.webp" alt="iPhone Home before connecting, with the profile name at the top left" width="681" height="940" loading="lazy">
@@ -65,11 +66,9 @@ On Apple TV, enter an HTTP or HTTPS Profile URL.
 
 ### 2. Choose a route
 
-Open **Proxies** (**Nodes** on Apple TV). Your profile sorts traffic into
-policy groups: find the group that handles the traffic you care about, check
-latency (lower means a quicker response), and pick a node (a proxy server).
-Automatic groups test their nodes and pick one for you, following the health
-checks set in your profile.
+Open **Proxies** (**Nodes** on Apple TV) and tap a route in a policy group.
+Lower latency means a quicker response. Automatic groups pick for you, so you can
+leave those alone.
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-2a-en.webp" alt="The Proxies card on iPhone Home before connecting" width="681" height="940" loading="lazy">
@@ -81,10 +80,12 @@ checks set in your profile.
 
 ### 3. Connect
 
-Go back to Home and connect. The first time, your device asks to add a VPN
-configuration; allow it. For everyday use, we recommend **Rule** mode: your
-profile decides, connection by connection, whether traffic goes direct, goes
-through a proxy, or is rejected.
+Go back to Home and tap **START**. The first time, your device asks to add a VPN
+configuration; allow it. On Mac, the button may say **Set Up** or **Activate**
+the first time. Click it and follow the system prompts.
+
+For everyday use, stick with **Rule** mode: what goes through a proxy and what
+goes direct is all up to your configuration.
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-3a-en.webp" alt="Home before connecting, with the START button at the top right" width="681" height="940" loading="lazy">
@@ -94,16 +95,15 @@ through a proxy, or is rejected.
   <span>Once connected, it shows STOP and the time connected</span>
 </figure>
 
-::: tip Do I need a separate TUN mode?
-No. Clash already captures traffic through Apple's NetworkExtension (NE) Packet Tunnel, so there's no separate desktop-style TUN mode to turn on after you connect.
-In the current NE mode, setting `tun.enable: false` won't switch Clash to a proxy-port-only mode.
-See [NE, TUN fields, and version scope](/guide/config/inbound#tun-mode).
+::: tip Do I need to turn on TUN mode too?
+No. Connecting is all it takes. Even with `tun.enable: false` in your
+configuration, you stay connected; to stop, disconnect in Clash.
+[Learn more](/guide/config/inbound#tun-mode)
 :::
 
-::: info Need a config to start from?
-Start with the [configuration best practices and minimal template](/guide/config/best-practice).
-For a specific setting or how platforms differ, see the
-[complete configuration reference](/guide/config/).
+::: info Want to write your own configuration?
+Start from the [configuration best practices and minimal template](/guide/config/best-practice).
+To look up a specific setting, see the [complete configuration reference](/guide/config/).
 :::
 
 ## Connected. What next?
@@ -116,7 +116,7 @@ For a specific setting or how platforms differ, see the
     </div>
     <ClashMascot pose="guide" />
   </div>
-  <p>Manage profiles, choose nodes, switch outbound modes, see live connections, and check that a new setting has actually kicked in.</p>
+  <p>Switch profiles, nodes, and modes, see where each connection really goes, and make a new setting kick in right away.</p>
   <a href="/guide/everyday-use">Explore everyday use →</a>
 </section>
 
@@ -131,10 +131,10 @@ For a specific setting or how platforms differ, see the
 ## Keep exploring
 
 <nav class="config-topic-grid" aria-label="More Clash guides">
-  <a href="/guide/everyday-use"><strong>Everyday use</strong><span>Profiles, nodes, modes, and active connections</span></a>
-  <a href="/guide/config/best-practice"><strong>Configuration best practices</strong><span>Start with a trusted, minimal configuration</span></a>
-  <a href="/guide/config/"><strong>Configuration reference</strong><span>Fields, platform differences, and security boundaries</span></a>
-  <a href="/guide/compatibility"><strong>Compatibility</strong><span>Bring existing configurations and nodes</span></a>
-  <a href="/guide/protocols"><strong>Supported protocols</strong><span>Every proxy protocol Clash supports</span></a>
-  <a href="/guide/privacy-model"><strong>Privacy model</strong><span>Learn what stays on your device</span></a>
+  <a href="/guide/everyday-use"><strong>Everyday use</strong><span>Switch profiles and nodes, check connections</span></a>
+  <a href="/guide/config/best-practice"><strong>Configuration best practices</strong><span>Start from a minimal template</span></a>
+  <a href="/guide/config/"><strong>Configuration reference</strong><span>How to write every setting</span></a>
+  <a href="/guide/compatibility"><strong>Compatibility</strong><span>Bring your existing configurations and nodes</span></a>
+  <a href="/guide/protocols"><strong>Supported protocols</strong><span>Is your node's protocol supported?</span></a>
+  <a href="/guide/privacy-model"><strong>Privacy model</strong><span>What stays on your device</span></a>
 </nav>

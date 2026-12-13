@@ -11,49 +11,50 @@ head:
       href: https://clash.md/guide/compatibility/stash
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Stash 配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"标准 Clash 或 mihomo YAML 可以直接导入；Stash 的覆写文件可以作为模块直接导入，包括 MITM、重写和脚本。"}},{"@type":"Question","name":"Stash 的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"可以，只要配置地址返回标准 Clash 或 mihomo YAML。可以把同一个地址添加到 Clash，必要时切换下载身份。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Stash 配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"标准 Clash 或 mihomo 配置文件可以直接导入。Stash 的覆写粘贴链接就能当模块导入，HTTPS 解密、重写和脚本都能用。"}},{"@type":"Question","name":"Stash 的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"可以，只要订阅链接给的是标准 Clash 或 mihomo 配置。把同一个链接加到 Clash；加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}}]}'
 ---
 
 # Clash 与 Stash 兼容吗？
 
-**标准 Clash / mihomo YAML 与远程配置可以直接使用。**
+**标准 Clash / mihomo 配置和订阅链接，在 Clash 里直接能用。**
 
-Stash 官方文档说明它可以导入 [Stash / Clash 格式配置](https://stash.wiki/en/get-started)，并且[所有配置文件使用 YAML](https://stash.wiki/configuration/example-config)。因此，只要你在 Stash 中使用的是标准 Clash 或 mihomo YAML，就可以直接导入 Clash。
+你在 Stash 里用的如果是标准 Clash 或 mihomo 配置，直接导入 Clash 就行，节点、策略组和规则都在。覆写也能当模块装。
 
 ## 什么可以直接迁移？
 
-- 标准 Clash / mihomo YAML 配置；
-- 返回 Clash / mihomo YAML 的远程配置；
-- 节点、Proxy Provider 与 Rule Provider；
-- 策略组、健康检查和路由规则；
-- 双方均支持的 DNS 与其他配置字段。
+- 标准 Clash / mihomo 配置文件；
+- 给出 Clash / mihomo 配置的订阅链接；
+- 节点、节点集和规则集；
+- 策略组、测速设置和分流规则；
+- 两边都支持的 DNS 和其他设置。
 
 ## 最省事的迁移方式
 
-1. 复制 Stash 当前配置使用的远程配置地址。
-2. 在 Clash 中添加该远程配置。
-3. 如果 Stash 使用本地 YAML，也可以通过文件或系统“共享”导入 Clash。
-4. 更新配置并检查节点、策略组与规则。
-5. 服务商提供多种格式时，可以把“下载身份”切换为 FlClash 或 Clash Verge，获取 Clash / mihomo 输出。
+1. 复制 Stash 当前配置用的订阅链接。
+2. 在 Clash 里点**添加配置**，粘贴进去。
+3. Stash 用的是本地配置文件的话，也可以用文件导入，或者从系统“共享”发给 Clash。
+4. 更新配置，看看节点、策略组和规则都在。
+5. 订阅加不上时，把**下载身份**换成 FlClash 或 Clash Verge 再试（[在哪改](/zh/guide/compatibility#远程请求如何标识-clash)）。
 
-## 在 Clash 中重新建立的 Stash 功能
+## 要在 Clash 里重新设的 {#在-clash-中重新建立的-stash-功能}
 
-- 覆写文件可以作为模块直接导入，见下文；
-- 按自己的使用习惯设置按需连接、同步、远程控制与 App 偏好。
+- 覆写：当模块导入，见下文；
+- 按需连接、同步、远程控制和 App 偏好：按你的习惯在 Clash 里重新设。
 
 ## Stash 覆写怎么导入？
 
-覆写文件（`.stoverride`）可以直接导入 Clash 的[模块](/zh/guide/modules)：在“模块”页
-粘贴覆写链接即可。规则与规则集、`http` 下的 MITM、重写与脚本、定时脚本、DNS 与
-hosts 都会生效，tiles 会变成模块详情里的面板。覆写里添加的节点（`proxies`）会跳过，
-需要写进配置本身；`dns.enhanced-mode` 等与 Clash 设置冲突的项，以 Clash 为准。
+覆写文件（`.stoverride`）可以直接导入 Clash 的[模块](/zh/guide/modules)：到**模块**页点**添加模块**，粘贴覆写链接就行。
 
-Stash 用多个覆写文件动态生成配置时，可以把每个覆写分别添加为模块。
+- **能用**：规则和规则集，`http` 下的 HTTPS 解密、重写和脚本，定时脚本，DNS 和 hosts；tiles 会变成模块详情里的面板。
+- **会跳过**：覆写里加的节点（`proxies`），这些要写进配置本身。
+- `dns.enhanced-mode` 这类和 Clash 设置冲突的项，以 Clash 为准。
 
-模块在 iPhone、iPad 与 Mac 上可用（iOS 与 iPadOS 1.0.13、macOS 1.0.15 起）；Apple TV 不支持模块。
+Stash 用好几个覆写拼配置的话，每个覆写分别加成一个模块。
+
+iPhone、iPad 1.0.13 和 Mac 1.0.15 及以后能用模块；Apple TV 不支持。
 
 ## 可以继续使用同一台服务器吗？
 
-两款 App 使用相同的标准节点配置时，同一台服务器可以直接使用。
+能。两边用的是同样的标准节点配置，同一台服务器直接连。
 
 返回[兼容性总览](/zh/guide/compatibility)。

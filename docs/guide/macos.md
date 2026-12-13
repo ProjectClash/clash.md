@@ -12,202 +12,201 @@ jsonLd:
   "@context": https://schema.org
   "@type": HowTo
   name: How to use Clash on Mac
-  description: Add a profile, choose a mode and route, connect, check active connections, and make sure a setting is in use.
+  description: Add a profile, pick a mode and route, connect, and make sure a new setting has kicked in.
   inLanguage: en-US
   step:
     - "@type": HowToStep
       position: 1
       name: Add a profile
-      text: Add one from a Profile URL, a configuration file, pasted text, or a QR image.
+      text: In the Add Profile card, paste a Profile URL or configuration text, scan a QR code, or import a file. Or click ＋ in the toolbar and follow the steps.
     - "@type": HowToStep
       position: 2
       name: Choose a mode and route
-      text: Choose an outbound mode on Home, then select a route inside its policy group.
+      text: Pick a mode on the Outbound Mode card on Home, then choose a node in a policy group under Proxies.
     - "@type": HowToStep
       position: 3
       name: Connect
-      text: Connect from the main window or menu bar.
+      text: Connect from Home or the menu bar.
     - "@type": HowToStep
       position: 4
       name: Inspect Connections
-      text: Check the matched rule, outbound, and proxy chain used by a new connection.
+      text: Have the app open a new connection, then check its rule and route under Activity › Connections.
 ---
 
 # Mac guide
 
-Everything for Mac: the main window, the menu bar, managing profiles, and
+Everything for Mac: adding profiles, switching routes, using the menu bar, and
 checking connections.
 
 <nav class="everyday-task-grid" aria-label="Mac guide topics">
   <a href="#manage-profiles"><strong>Manage profiles</strong><span>Add, switch, edit, and export</span></a>
   <a href="#choose-an-outbound-mode"><strong>Choose an outbound mode</strong><span>Rule, Global, and Direct</span></a>
-  <a href="#choose-a-route"><strong>Choose a route</strong><span>Policy groups, nodes, and latency</span></a>
-  <a href="#connect-and-use-the-menu-bar"><strong>Connect and use the menu bar</strong><span>Main window and quick controls</span></a>
-  <a href="#inspect-active-connections"><strong>Inspect active connections</strong><span>Rules, proxy chains, and details</span></a>
-  <a href="#confirm-a-setting"><strong>Confirm a setting</strong><span>Test it with a fresh connection</span></a>
+  <a href="#choose-a-route"><strong>Choose a route</strong><span>Pick a node, test latency</span></a>
+  <a href="#connect-and-use-the-menu-bar"><strong>Connect and use the menu bar</strong><span>Control it without the main window</span></a>
+  <a href="#inspect-active-connections"><strong>Inspect active connections</strong><span>Where each connection went</span></a>
+  <a href="#confirm-a-setting"><strong>Confirm a setting</strong><span>Make it apply right away</span></a>
 </nav>
 
 ## Manage profiles
 
-Open **Profiles** from the sidebar to go straight to your configurations.
-Below the list are **Modules**, then **Nodes**, **Rules**, and **Overrides**;
-click one to open that library, and press ⌘[ to go back. In the **Add Profile**
-card, you can paste a Profile URL or configuration text, scan a QR code (even one
-in an image), or import a file. The ＋ button in the toolbar opens
-**Add Profile**, which walks you through choosing node sources and a rule
-scheme, or using the original configuration as is.
+Open **Profiles** in the sidebar to see your profiles. Below the list are
+**Modules**, then **Nodes**, **Rules**, and **Overrides**. Click one to open it,
+and press ⌘[ to go back.
 
-Click the circle at the start of a row to switch, or click the row itself to
-open its page; the list always shows the active profile and any switch in
-progress. Click a row's **⋯** button, or right-click it, to update, copy the
-link, edit the source, duplicate, export, move, or delete it. You can also drag
-rows to reorder them. The ⟳ button in the toolbar refreshes everything at once:
-profiles from their URLs, the links in Nodes, and rule sets.
+Two ways to add a profile:
 
-Open a profile to change any of its settings; changes apply immediately:
+- In the **Add Profile** card, paste a Profile URL or configuration text, scan a
+  QR code (even one in an image), or import a file.
+- Click ＋ in the toolbar to open **Add Profile**, which walks you through
+  picking node sources and a rule scheme. Or just use the original
+  configuration as is.
 
-- **Name** at the top can be edited in place.
-- Below it are the rule scheme, custom rules, override script, and every
-  configuration section, such as General Configuration, DNS, Inbounds, Proxy
+Click the circle at the start of a row to switch, or click the row to open its
+page. The list always shows which profile is active and how a switch is going.
+Click a row's **⋯** button, or right-click it, to update, copy the link, edit
+the source, duplicate, export, move, or delete it. You can also drag rows to
+reorder them. The ⟳ button in the toolbar updates everything in one go: profiles
+from their URLs, the links in Nodes, and rule sets.
+
+Open a profile to change any of its settings. Changes apply right away:
+
+- **Name** at the top can be edited right there.
+- Below it are the rule scheme, custom rules, override script, and every section
+  of the configuration, such as General Configuration, DNS, Inbounds, Proxy
   Groups, and Route Rules.
 - At the bottom are **Edit Source…**, **Check Configuration**, **Save as Rule
-  Scheme…**, **Duplicate**, and **Export…**. When a configuration is too large
-  to edit, that button becomes **View Source…**, which lets you read the source
-  but not change it.
+  Scheme…**, **Duplicate**, and **Export…**. If a configuration is too large to
+  edit, **Edit Source…** becomes **View Source…**: you can read it, but not
+  change it.
 
-Rules can also live right in the configuration file; even a configuration with
-two million rules imports and runs. To manage modules, click the **Modules** row
-on the Profiles page; see [Modules and HTTPS decryption](/guide/modules).
-Modules are available on Mac starting with version 1.0.15.
+Rules can live right in the configuration file, too. A configuration with two
+million rules still imports and runs just fine. To manage modules, click the
+**Modules** row on the Profiles page; see
+[Modules and HTTPS decryption](/guide/modules). Modules are available on Mac
+starting with version 1.0.15.
 
 Deleted a node source, rule scheme, node you created, override script, policy
-group, or rule? You can undo it within 10 seconds, or press ⌘Z.
-**iCloud Backup & Restore** in the Data group at the bottom of the Profiles page
-backs up and restores your configurations. Turn on
-**Sync Profiles to Apple TV** there so Apple TV can restore this Mac's
-configurations from iCloud.
+group, or rule by mistake? Undo it within 10 seconds, or press ⌘Z. To back up
+your profiles, use **iCloud Backup & Restore** in the Data group at the bottom
+of the Profiles page. Turn on **Sync Profiles to Apple TV** there, and Apple TV
+can restore this Mac's profiles from iCloud.
 
-::: tip Profiles may contain credentials
-Profile URLs, configuration files, and backups can contain server credentials.
-When asking for help publicly, do not post real URLs, usernames, passwords,
-keys, or unredacted logs.
+::: tip Keep your profiles to yourself
+Anyone who gets your Profile URL, configuration file, or backup may be able to
+use your servers. When asking for help online, never post real URLs, usernames,
+passwords, or keys, and scrub your logs first.
 :::
 
 ## Choose an outbound mode
 
-Choose from the **Outbound Mode** card on Home:
+Pick one on the **Outbound Mode** card on Home:
 
-| Mode | What it does |
+| Mode | What you get |
 |---|---|
-| **Rule** | Your active profile decides whether each connection goes direct, uses a proxy, or is rejected |
-| **Global** | Sends traffic through the global proxy group and the route selected in it |
-| **Direct** | Connects without a proxy |
+| **Rule** | Your configuration decides, connection by connection: proxy, direct, or reject |
+| **Global** | Traffic goes through the route selected in the `GLOBAL` policy group |
+| **Direct** | No proxy |
 
-Most people use Rule day to day. Different connections can go through different
-policy groups, so Rule mode has no single “current node” for all your traffic.
-In Direct mode nothing uses a proxy, so an empty node screen is normal.
+Rule is the everyday pick. In Rule mode, different apps and sites can take
+different routes, so there's no single “current node” for all your traffic. In
+Direct mode the node screen is empty, and that's normal.
 
-If you switch to Global while connected and the `GLOBAL` group ends up at DIRECT
-or REJECT, Clash first asks **Switch to Global Mode?** Choose **Choose Node** to
-pick a node for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL`
-can't be used, Clash shows **Global Mode Unavailable** and explains why.
+If you switch to Global while connected and the `GLOBAL` group is set to DIRECT
+or REJECT, you'd either skip the proxy entirely or not connect to anything. So
+Clash asks first: **Switch to Global Mode?** Choose **Choose Node** to pick a
+node for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't
+be used at all, you'll see **Global Mode Unavailable** and the reason why.
 
 ## Choose a route
 
 Open **Proxies**, expand a policy group, and choose a node (a proxy server). The
-selected node is highlighted, with a colored bar on its left. Each card also
-shows its latency, or that the test failed or timed out.
+selected node is highlighted, with a colored bar on its left. Each card shows
+its latency, or that the test failed or timed out.
 
-If a **Node Sources** row appears at the top, click it to tick which node sources
-this configuration uses. Click ⓘ on a group header to open
-**Policy Group Details**; changes apply at once. Right-click a node to test it,
-edit it, copy its YAML, or remove it from this configuration.
+If a **Node Sources** row appears at the top, click it to tick which sources
+this profile uses. Click ⓘ on a group header to open **Policy Group Details**;
+changes apply right away. Right-click a node to test it, edit it, copy its YAML,
+or remove it from this profile.
 
-The window toolbar has search and a button to collapse groups, and its ＋ adds a
-node source or a new node. When connected, use **Test All** to compare response
-times on your current network. Lower latency doesn't guarantee faster speeds on
-every network.
+Search and a button to collapse groups sit in the window toolbar, and its ＋
+adds a node source or a new node. Once connected, click **Test All** to see
+which nodes respond fastest right now. Lower latency doesn't always mean faster
+speeds.
 
-When a test fails, the node row shows the reason Clash Core reported, such as an
-MTU out of range, not just “timed out.”
+When a test fails, the node row tells you exactly why, like an MTU out of range,
+not just “timed out.”
 
 ## Connect and use the menu bar
 
 Connect from Home. The first time, macOS asks to add a VPN configuration; allow
-it. Home then shows whether you're connected, for how long, and your live
-traffic.
+it. Once you're connected, Home shows your status, how long you've been
+connected, and live traffic.
 
-From the menu bar you can connect, disconnect, switch modes, and choose nodes
-without opening the main window; even groups with many nodes show all of them.
-If a node or mode switch fails, or the connection can't start, you'll get a
-notice even with the main window closed. To check profiles, rules, DNS, logs, or
-connection details, click **Open Clash** at the top of the menu to go back to
-the main window.
+You don't need the main window: from the menu bar you can connect, disconnect,
+switch modes, and pick nodes, and even groups with lots of nodes show all of
+them. If a node or mode switch fails, or Clash can't connect, you'll get a
+notice even with the main window closed. To dig into profiles, rules, DNS, logs,
+or connection details, click **Open Clash** at the top of the menu.
 
-To have Clash open when you log in, choose **Settings…** (⌘,), which opens
-**More**. Then go to **App Settings › Client Settings** and, under **General**,
-turn on **Launch Clash at login**. If macOS asks for approval, allow it in
-System Settings › General › Login Items.
+To have Clash open when you log in, choose **Settings…** (⌘,) in the menu,
+which opens **More**. Go to **App Settings › Client Settings** and, under
+**General**, turn on **Launch Clash at login**. If macOS asks for approval,
+allow it in System Settings › General › Login Items.
 
 ## Inspect active connections
 
 In the sidebar, open **Connection** → **Activity**. The tabs at the top switch
-between **Connections**, **Requests**, and **Logs**. Every row in Connections
-and Requests shows its time, rule, and route. Pause Requests to stop new rows
-from coming in while you read. The connection list shows where each connection
-is headed, which rule it matched, where Clash sent it, its proxy chain, and how
-much data it has moved. The detail pane adds endpoints, traffic, and other
-connection details.
+between **Connections**, **Requests**, and **Logs**, and every row shows its
+time, rule, and route. Pause Requests to stop new rows from piling in while you
+read. In Connections, you can see at a glance where each connection is headed,
+which rule it matched, which route it took, and how much data it has moved. The
+detail pane on the right adds endpoints, traffic, and more.
 
-You can search, sort, close one connection, or use **Close All** to close every
-active connection. The app that made a connection may simply reconnect on its
-own.
+You can search, sort, close one connection, or use **Close All** to close them
+all. The app may simply reconnect on its own.
 
 ## Confirm a setting
 
 Check these in order:
 
 1. The profile you want is the active one in Profiles.
-2. Outbound Mode is set to the mode you want.
+2. Outbound Mode is set to the one you want.
 3. The node you want is selected in the right policy group.
-4. Get the app you're testing to open a **new connection**, then check its
-   matched rule, outbound, and proxy chain under Activity › Connections.
+4. Have the app open a **new connection**, then check its rule and route under
+   Activity › Connections.
 
-Just refreshing a page can reuse an existing HTTP/2, HTTP/3, or QUIC connection
-that's still on the old route. To be sure, close the old connection in
-Connections first, then have the app connect again.
+Just refreshing a page may keep you on an old connection and the old route. To
+be sure, close the old connection in Connections first, then have the app
+connect again.
 
-The optional **External IP** card on Home is another clue, but it only shows
-where that one lookup went out. In Rule mode, other traffic may go out a
-different way.
+The **External IP** card on Home is a useful hint, but it only shows where that
+one lookup went out. In Rule mode, other traffic may go out a different way.
 
 Starting with version 1.0.19, you can click the card while connected in Rule
 mode. The External IP page lists each exit address, the routes that use it, and
-the node each route ends up on, plus the region and ISP. When you open it again,
+the node each route ends up on, plus the region and ISP. Next time you open it,
 it only looks up nodes it hasn't checked yet; to recheck them all, click Refresh
 or press ⌘R.
 
 ## What happens to existing connections?
 
-- **Switch profiles:** a successful switch usually closes open connections. Apps
-  that still need the network use the new profile when they open new
-  connections. The tunnel can stay connected.
+- **Switch profiles:** open connections usually close, and each app picks up the
+  new profile when it reconnects. The VPN can stay connected the whole time.
 - **Switch between Rule, Global, and Direct:** with **Close connections on node
-  or mode switch** on (the default), open connections are closed once, and apps
-  that still need the network reconnect in the new mode. With it off, existing
-  connections stay on their old route and new connections use the new mode
-  right away. Updating or editing the configuration later can still close old
-  connections.
-- **Change a node manually:** with that setting on, only connections using the
-  group you changed are closed; connections in other groups aren't touched. With
-  it off, old connections stay put.
-  The setting is under **More › App Settings › Client Settings**.
-- **Stop and reconnect the tunnel:** all connections are interrupted; new ones
-  use current settings.
+  or mode switch** on (the default), open connections close once, and apps pick
+  up the new mode when they reconnect. With it off, existing connections stay on
+  the old route, and new connections use the new mode right away. Updating or
+  editing the configuration later can still close old connections.
+- **Change a node manually:** with that setting on, only connections through the
+  group you changed are closed; other groups aren't touched. With it off, old
+  connections are left alone. The setting is under
+  **More › App Settings › Client Settings**.
+- **Stop and start again:** every connection closes, and everything that
+  reconnects uses your current settings.
 
-Try not to switch profiles or nodes, or restart the tunnel, in the middle of an
-important download, call, or game. To move traffic over right away, use
-**Close All** in Connections, then have the app open a new connection.
+Mid-download, mid-call, or mid-game? Hold off on switching profiles or nodes, or
+restarting. To make traffic use a new setting right away, use **Close All** in
+Connections, then have the app connect again.
 
 ## Shortcuts and widgets
 
@@ -218,7 +217,7 @@ status with a switch, a policy group, or network statistics.
 
 ## Use Clash from Terminal
 
-clash-cli comes built into Clash for Mac. From Terminal you can check status,
-switch nodes, inspect connections, and see which rule a site will use, and you
-can control Clash on your iPhone, iPad, and Apple TV from your Mac. See
+Clash for Mac comes with clash-cli built in. From Terminal you can check status,
+switch nodes, watch connections, and see which rule a site will hit. You can
+even control Clash on your iPhone, iPad, and Apple TV from your Mac. See
 [clash-cli](/guide/clash-cli).

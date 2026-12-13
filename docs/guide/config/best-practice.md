@@ -12,27 +12,27 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: Choose a template
-      text: Choose a regional template for one provider, the dual-provider version for two, or the per-service version for independent service routes.
+      text: Choose a regional template for one provider, the dual-provider version for two, or the per-service version to route services separately.
     - "@type": HowToStep
       position: 2
       name: Download and import
-      text: Download the YAML file locally, then import it into Clash as a local configuration.
+      text: Download the YAML file, then import it into Clash.
     - "@type": HowToStep
       position: 3
       name: Add the subscription URL
-      text: Open Edit Source, find proxy-providers, and paste the subscription URL between the quotation marks for the matching url field.
+      text: Open Edit Source, find proxy-providers, and paste your subscription URL between the quotation marks for the matching url field.
     - "@type": HowToStep
       position: 4
       name: Save and enable
       text: Save the file, select it as the current configuration, and connect from Home.
     - "@type": HowToStep
       position: 5
-      name: Verify behavior
-      text: Check DNS and WebRTC behavior, rule matches, and the actual exit route on every network and node you use.
+      name: Check that it works
+      text: Check DNS and WebRTC, rule matches, and the actual exit route, and test again whenever you change networks or nodes.
     - "@type": HowToStep
       position: 6
       name: Protect secrets
-      text: Back up before updates and redact subscription URLs, credentials, keys, and logs before sharing.
+      text: Back up before updates, and remove subscription URLs, credentials, keys, and logs before sharing.
 head:
   - - link
     - rel: canonical
@@ -47,85 +47,80 @@ head:
 
 <MrsGuidance />
 
-You do not need to master every configuration field before using Clash with
-confidence. Begin with a trusted configuration that works, then adjust it as
-your needs become clear. A good configuration is one where every change has a
-reason to exist.
+You don't need to understand every setting before you start. Get a
+configuration you trust running first, then adjust it as you go.
 
 ## Begin with a trusted configuration
 
-If you already have a Profile URL or mihomo YAML, this is a reliable starting
-path:
+If you already have a subscription URL or a mihomo configuration file, start
+here:
 
-1. Add the configuration you chose and trust.
-2. Use Rule mode and let its policy groups handle routine route selection.
-3. After the first connection, check that DNS, rule matches, and the actual
-   exit route meet your expectations.
-4. Keep a backup before changes or updates, and redact Profile URLs,
-   credentials, keys, and logs before asking for public help.
+1. Add a configuration you trust.
+2. Use **Rule Mode** and let its policy groups pick routes day to day.
+3. After you first connect, check that DNS, rule matches, and the actual exit
+   route look right.
+4. Back up before changes or updates. When asking for help in public, hide your
+   subscription URL, username, password, and keys.
 
-If your Profile already includes outbounds, policy groups, and rules, it rarely
-needs a second “optimization template” layered on top. When you use a single
-source, adding its complete Profile directly in Clash is the simplest path.
-Each community template below is a **complete configuration** that consumes
-your subscription as a Proxy Provider; do not paste one into another complete
-Profile.
+If your provider's subscription already includes nodes, policy groups, and
+rules, just add it to Clash. There's no need to stack an "optimization
+template" on top.
 
-When you maintain your own rules or combine several outbound sources under one
-policy, use the Provider structure below.
+Each community template below is a **complete configuration** that takes your
+subscription in as a node source, so don't paste one into another
+configuration. Use them, or the [minimal template](#prefer-a-minimal-template-when-you-maintain-it-yourself)
+further down, when you want to manage your own rules or combine nodes from
+several providers.
 
 ## Choose one of three community templates
 
-All three use the same DNS, ad-blocking, and mainland-China direct-routing
-rules. They differ only in the number of subscription sources and how policy
-groups are organized. No subscription URL is prefilled.
+All three use the same DNS and mainland-China direct rules. They differ only in
+how many providers they take and how the policy groups are organized. No
+subscription URL is filled in.
 
 | Template | Sources | Best for | Download |
 | --- | ---: | --- | --- |
-| Regional, single provider | 1 | Choosing routes by region, such as the US, Singapore, Hong Kong, Japan, Taiwan, or Europe | <a href="/configs/region-single-provider.yaml" download>Download YAML</a> |
-| Regional, dual provider | 2 | Combining a primary and backup provider with regional failover between them | <a href="/configs/region-dual-provider.yaml" download>Download YAML</a> |
-| Per-service, single provider | 1 | Giving YouTube, Netflix, GPT, Telegram, and other services independent route choices | <a href="/configs/service-single-provider.yaml" download>Download YAML</a> |
+| Regional, single provider | 1 | Picking routes by region, such as the US, Singapore, Hong Kong, Japan, Taiwan, or Europe | <a href="/configs/region-single-provider.yaml" download>Download YAML</a> |
+| Regional, dual provider | 2 | A main and a backup provider, switching automatically within a region when one goes down | <a href="/configs/region-dual-provider.yaml" download>Download YAML</a> |
+| Per-service, single provider | 1 | Letting YouTube, Netflix, GPT, Telegram, and other services each take their own route | <a href="/configs/service-single-provider.yaml" download>Download YAML</a> |
 
-Start with the **regional, single-provider** template if YAML is new to you.
-Use the dual-provider version only when you need two subscriptions, and the
-per-service version only when different services really need different routes.
-The comments inside the downloadable files are in Chinese.
+New to YAML? Start with **regional, single provider**. Move to the
+dual-provider version only if you really have two subscriptions, and to the
+per-service version only if different services really need different routes.
+The comments inside the files are in Chinese.
 
-::: warning Community-maintained configurations
-These files were shared publicly by community members. Clash does not endorse
-the third-party DNS services, icons, rule sets, or subscription providers they
-reference. Remote content can change, and behavior varies by provider,
-self-hosted node, network, and operating system. Back up your current Profile
-and add only a subscription URL you chose and trust.
+::: warning These are community templates
+They were shared publicly by community members. Clash doesn't endorse the
+third-party DNS services, icons, rule sets, or subscription providers they use.
+Remote content can change, and results vary with your provider, self-hosted
+nodes, network, and system. Back up your current configuration first, and only
+add a subscription URL you chose and trust.
 :::
 
-::: tip If a DNS test looks wrong after changing configurations
-First make sure Clash is **connected and running**. Then open
-**More → DNS → DNS Query** and select **Clear DNS Cache**, followed by
-**Clear Fake-IP Cache**. Keep the current configuration running and repeat the
-DNS leak test.
+::: tip DNS test looks wrong after switching configurations?
+Make sure Clash is connected. Then go to **More › DNS › DNS Query** and tap
+**Flush DNS Cache**, then **Flush Fake-IP Cache**. Keep the current
+configuration running and run the DNS leak test again.
 
-This is especially important after switching from an older or different
-configuration: cached DNS and Fake-IP results from the previous configuration
-can affect the test. These cache controls are available only while Clash is
-running the proxy.
+Skip this and leftovers from your old configuration can throw off the test,
+especially right after switching. Both buttons only work while Clash is
+connected.
 :::
 
-The files target general mihomo clients, so they retain cross-platform fields
-such as `mixed-port`, `tun`, and `external-controller`. In Clash, the system
-tunnel, provider paths, and control channel remain constrained by the App and
-Apple platform. Beginners do not need to change these fields. Do not enable
-`allow-lan` or expose a controller to the LAN; see the
+Leave fields such as `mixed-port`, `tun`, and `external-controller` as they are.
+Don't turn on `allow-lan` or open the controller to your local network, or
+other devices on that network can connect in. See
 [security boundaries](/guide/config/security).
 
 ## First use, step by step
 
-1. Download the required `.yaml` file from the table. Do not copy fragments
-   from a browser preview.
-2. Import the local file on Clash's configuration page.
-3. Select the exclamation-mark button beside the file, then choose Edit Source.
+1. Download the `.yaml` file you need from the table. Don't copy pieces from a
+   browser preview.
+2. Import the file on Clash's **Profiles** page.
+3. Tap the exclamation-mark button next to the file, then choose
+   **Edit Source**.
 4. Find `proxy-providers`. A single-provider file needs only `Primary-VPS`;
-   the dual-provider file also needs `Backup-VPS`. Paste the URL between the
+   the dual-provider file also needs `Backup-VPS`. Paste your URL between the
    quotation marks after `url`:
 
    ```yaml
@@ -136,95 +131,93 @@ Apple platform. Beginners do not need to change these fields. Do not enable
    ```
 
    Keep the quotation marks. Subscription URLs often contain `?`, `&`, or `#`,
-   and quoting prevents YAML from treating part of the URL as a comment. Do not
-   use the example URL above.
-5. Save, return to the configuration list, select the edited file, and connect
-   from Home.
-6. First activation downloads nodes, rule sets, and icons, so it can take longer
-   than a small Profile. If a download fails, check Provider and rule-set status
-   before repeatedly trying to connect.
-7. Confirm that policy-group references loaded, then check DNS, rule matches,
-   and the real exit route.
+   and without quotes part of the URL can get cut off, so the subscription
+   won't work. Don't use the example URL above.
+5. Save, go back to the configuration list, select the file you edited, and
+   connect from **Home**.
+6. The first connection downloads nodes, rule sets, and icons, so it takes a
+   little longer than usual. If a download fails, check the status of your
+   proxy providers and rule sets instead of reconnecting over and over.
+7. Open the policy groups to make sure your nodes are there, then check DNS,
+   rule matches, and the actual exit route.
 
-A subscription URL commonly contains a token that can consume account traffic.
-Treat it like a password. Remove the whole URL before sharing a screenshot,
-posting to a group, filing an issue, or sending the configuration to anyone.
+A subscription URL is usually as sensitive as a password: anyone who has it can
+use your data. Delete the whole URL before you share a screenshot, post in a
+group, file an issue, or send your configuration to anyone.
 
 ## How the templates route traffic
 
-Rules match once, from top to bottom. In simplified form:
+In short: mainland-China traffic goes direct, everything else goes through the
+proxy. Rules are checked from top to bottom, and the first match wins:
 
 1. Local and private-network addresses go direct.
-2. Apple Push uses its dedicated failover path, while GitHub and explicitly
-   listed overseas services follow their template policies.
-3. Advertising and privacy-list matches are rejected.
-4. Mainland-China traffic matched by `ChinaMax`, `GEOSITE,CN`, or `GEOIP,CN`
-   goes direct.
-5. Anything still unmatched reaches `MATCH,PROXY-Gate` and uses the proxy.
+2. Apple Push gets its own group that can switch routes automatically. GitHub
+   and the overseas services the template lists follow the template's choices.
+3. Anything matching the advertising and privacy lists is refused.
+4. Mainland-China sites and IPs go direct.
+5. Everything else goes to `PROXY-Gate` and through the proxy.
 
-The goal is therefore to keep mainland-China traffic direct **where the rules
-can identify it**, not to guarantee that every mainland request always stays
-direct. Rule lists change, shared CDNs are ambiguous, and a new mainland domain
-can reach the final proxy fallback before an upstream list learns about it.
+The goal is to keep mainland-China traffic direct **as much as possible**, not
+every single time. A new mainland site may go through the proxy until the rule
+lists catch up.
 
-Each YAML contains only dozens to a few hundred entry rules. Most coverage comes
-from 11 remote Rule Providers. The community publisher estimates roughly
-200,000 expanded rules, but the live count changes as upstream lists update and
-some sets overlap. More rules do not automatically mean more accurate routing;
-use Clash's actual match records as the source of truth.
+Behind the templates sit roughly 200,000 rules, by the community publisher's
+estimate. More rules don't mean more accurate routing, so trust what Clash's
+match records actually show.
 
 ## Choosing policy groups
 
-- `PROXY-Gate` is the default exit for traffic without a dedicated service
-  group. Selecting `DIRECT` makes that unmatched traffic direct; beginners
-  should not use it as a generic “fix the network” switch.
-- `Apple Push` is independent from `PROXY-Gate`. It first sends APNs traffic to
-  `APNs-Fallback`, configured with a 300-second check interval. Actual checks depend on lazy settings, system suspension, and resource limits. `Apple Push` chooses between the fallback group and `DIRECT` by health status; a test URL cannot detect every push-service failure.
-- Regional Auto groups such as `US-Auto` and `SG-Auto` regularly test nodes
-  whose names match that region and choose one automatically. They do not pin a
-  specific server. A node whose name lacks a recognized region keyword will not
-  appear in that Auto group.
-- `Global-Manual`, or `Primary-Manual` and `Backup-Manual`, pins a node manually.
-  The dual-provider regional Fallback groups choose healthy regional Auto entries in order for failover.
+- `PROXY-Gate`: traffic without its own group goes out here. Set it to `DIRECT`
+  and all that traffic goes direct, so don't treat it as a "fix my connection"
+  switch.
+- `Apple Push`: handles push notifications, separately from `PROXY-Gate`. It
+  picks between the proxy and `DIRECT` automatically, but some push problems
+  won't show up in its tests.
+- Regional Auto groups such as `US-Auto` and `SG-Auto`: they test that region's
+  nodes regularly and pick one automatically, rather than sticking to one
+  server. Nodes whose names don't include a region the template recognizes
+  won't show up in them.
+- `Global-Manual`, or `Primary-Manual` and `Backup-Manual` in the dual-provider
+  version: pick a node here to stick with it. The dual-provider regional
+  Fallback groups go down the list of regional groups and switch to the next
+  working one when one fails.
 - YouTube, Netflix, GPT, Telegram, and the other groups in the per-service
-  template are independent. Choosing `GPT → US-Auto` and
-  `Netflix → SG-Auto` means changing `PROXY-Gate` does not override them. To pin
-  one service to a single node, choose that node under
-  `PROXY-Gate → Global-Manual`, then set the service to `PROXY-Gate`.
+  template are independent. Set GPT to `US-Auto` and Netflix to `SG-Auto`, and
+  changing `PROXY-Gate` later won't touch them. To pin a service to one node,
+  choose that node under `PROXY-Gate → Global-Manual`, then set the service to
+  `PROXY-Gate`.
 
 ## DNS, WebRTC, and self-hosted VPS nodes
 
-The community publisher reports no observed DNS or WebRTC leak, and working
-policy-group references, across tests with eight provider URLs. That is a result
-from particular devices, networks, nodes, and test methods—**not a security
-guarantee for every environment**. Retest after changing a network, node,
-browser, or DNS setting.
+The community publisher tested with eight different providers and saw no DNS or
+WebRTC leaks, and the policy groups all worked. That's a result from their
+devices, networks, nodes, and test methods—**not a guarantee for yours**.
+Test again whenever you change networks, nodes, browsers, or DNS.
 
-Take extra care with a self-hosted VPS. When the proxy server uses a hostname,
-the DNS path that resolves it can depend on the local network,
-`proxy-server-nameserver`, and `proxy-server-nameserver-policy`. This can make
-the observed resolver or answer change unexpectedly. If that happens:
+Take extra care with a self-hosted VPS. If your server uses a domain name, the
+DNS that looks it up, and the answer it gets, can change unexpectedly. If that
+happens:
 
-1. Stop using the community template and verify that the VPS's original,
-   simpler Profile is stable.
-2. Do not add more public resolvers at random. Identify which resolver handles
-   the server hostname, then add only a precise policy that matches your trust
-   boundary.
-3. Test Wi-Fi and cellular separately, and recheck DNS, WebRTC, and the actual
-   exit after switching nodes.
-4. If the DNS path remains unexplained, use the original Profile or the minimal
-   template below rather than carrying sensitive traffic with these files.
+1. Stop using the community template and make sure your VPS's original, simpler
+   configuration connects reliably.
+2. Don't add more public DNS servers and hope for the best. Find out which DNS
+   server looks up your server's domain, then add one precise rule for it that
+   you trust.
+3. Test on Wi-Fi and cellular separately, and recheck DNS, WebRTC, and the
+   actual exit route after switching nodes.
+4. If you still can't tell how DNS is being routed, stay on your original
+   configuration or the minimal template below. Don't run sensitive traffic
+   through these templates.
 
-The templates also contact third-party DNS services, download rule sets from
-GitHub and clash.md, and fetch policy-group icons from CDNs. Those endpoints and maintainers
-become part of your trust boundary. Read the source before importing when you
-need the exact list.
+Using a template means trusting the services it relies on: third-party DNS,
+rule sets from GitHub and clash.md, and policy-group icons from CDNs. To see
+the exact addresses, open the YAML before you import it.
 
 ## Prefer a minimal template when you maintain it yourself
 
-If you do not need regional groups, per-service routing, or roughly 200,000
-remote rules, the smaller template below is easier to inspect, troubleshoot,
-and maintain over time.
+If you don't need regional groups, per-service routes, or roughly 200,000
+remote rules, this smaller template is easier to read, troubleshoot, and keep
+up to date.
 
 ```yaml
 # General
@@ -234,12 +227,12 @@ ipv6: true
 unified-delay: true
 tcp-concurrent: true
 
-# Remember the selected route. File-backed tvOS state may be cleared.
+# Remember the nodes you pick and the Fake-IP mappings
 profile:
   store-selected: true
   store-fake-ip: true
 
-# Clash Core keeps DNS enabled inside Apple Packet Tunnel.
+# DNS: use Fake IP, except for local network and .local names
 dns:
   enable: true
   ipv6: true
@@ -250,9 +243,8 @@ dns:
     - "+.lan"
     - "+.local"
 
-# Clash Core accepts a standard Proxy Provider or a complete mihomo Profile with
-# top-level proxies. Resources may be prepared before activation or loaded
-# by the core in the background after startup.
+# Node sources: your provider's subscription URL, or a link to a complete
+# mihomo configuration
 proxy-providers:
   provider-a:
     type: http
@@ -294,7 +286,7 @@ proxy-providers:
       additional-prefix: "[C] "
 
 proxy-groups:
-  # Daily entry: choose a node manually or hand selection to AUTO.
+  # Everyday entry point: pick a node yourself or leave it to AUTO.
   - name: PROXY
     type: select
     proxies:
@@ -305,7 +297,7 @@ proxy-groups:
       - provider-b
       - provider-c
 
-  # Automatically select by health-check result.
+  # Tests nodes regularly and picks the one with the lowest latency.
   - name: AUTO
     type: url-test
     use:
@@ -325,44 +317,46 @@ rules:
   - MATCH,PROXY
 ```
 
-## Adapt it deliberately
+## Make it yours {#adapt-it-deliberately}
 
-- Replace the three examples with Provider or complete mihomo Profile URLs you
-  chose and trust. If you need fewer sources, remove the extra Providers and
-  their names from both `use` lists.
-- Use distinct Provider names and paths that do not overwrite other resources. Optional prefixes keep identical
-  node names distinguishable. During activation, Clash Core rewrites each relative
-  `path` to an absolute file path inside the App's private directory.
-- `lazy: true` triggers Provider health checks on demand; it does not mean every
-  node is tested immediately after import. Keep the source type as `http`.
-  Clash uses a local file when prepared, or HTTP background loading when it is not.
-- Health checks create real requests. Replace the example with a small file or
-  `generate_204` endpoint that is reliably reachable through your nodes.
-- Add custom DNS only when you need it. A resolver can observe DNS queries, so
-  choose one you trust and can reach on the current network.
-- Automatic selection can use `url-test`, `fallback`, or `load-balance`.
-  The current upstream no longer supports the `relay` group type.
-- `warning` is suitable for daily logs; switch temporarily to `info` while
-  diagnosing a problem.
-- Do not copy `allow-lan`, local ports, listeners, external controllers, or
-  certificate-verification bypasses without understanding their attack surface.
+- Replace the three example URLs with subscription URLs, or links to complete
+  mihomo configurations, that you trust. Need fewer than three? Remove the
+  extras, along with their names in both `use` lists.
+- Give each node source its own name and `path`, or they'll overwrite each
+  other. Prefixes are optional; they keep nodes with the same name apart.
+- Keep `type: http`. Don't change it to `file`.
+- With `lazy: true`, not every node is tested right after import. That's
+  expected.
+- Health checks send real requests. If the example address doesn't load for
+  you, swap in a small file or a `generate_204` address that your network and
+  nodes can reach reliably.
+- Add custom DNS only when you need it. A DNS service can see which sites you
+  look up, so pick one you trust that works on your current network.
+- For automatic selection, use `url-test`, `fallback`, or `load-balance`.
+  `relay` no longer works.
+- `warning` is enough for everyday logs. Switch to `info` while you track down a
+  problem, then switch back.
+- Don't copy `allow-lan`, local ports, listeners, external controllers, or
+  certificate-check bypasses from other configurations. They make your device
+  easier to attack. See [security boundaries](/guide/config/security).
 
-## Why TUN and controllers are absent from the minimal template
+## What you can leave out: TUN and controllers {#why-tun-and-controllers-are-absent-from-the-minimal-template}
 
-Clash Core runs inside Apple Network Extension. The client manages virtual
-interfaces, routes, DNS hijacking, provider paths, and resource caches for the
-current platform. The minimal template therefore does not preconfigure mixed ports,
-`allow-lan`, an external controller, a TUN device name, strict process mode, or
-custom geodata download URLs.
+The client takes care of the virtual network interface, routes, DNS hijacking,
+file paths, and caches. That's why the minimal template has no mixed ports,
+`allow-lan`, external controller, TUN device name, strict process mode, or
+custom geodata download URLs, and you don't need to add them.
 
-Use macOS when routing by process name, path, or UID. On iOS and tvOS, use
-domain, IP, port, or network-type rules instead.
+Routing by process name, path, or UID only works on Mac. On iPhone, iPad, and
+Apple TV, use domain, IP, port, or network-type rules instead.
 
 ## Check before saving
 
-- YAML parses, and outbound names exactly match group and rule references.
-- A final rule closes the policy, such as `MATCH,PROXY`.
-- No real credentials appear in a public repository, screenshot, or issue.
-- iOS and tvOS do not depend on process rules; use macOS for process routing.
+- The YAML is valid and imports cleanly, and every node and group name matches
+  the rules exactly.
+- A final catch-all rule closes the list, such as `MATCH,PROXY`.
+- No real subscription URL or password appears in a public repository,
+  screenshot, or issue.
+- Nothing on iPhone, iPad, or Apple TV depends on process rules.
 
-When you need more, continue to the [complete field reference](/guide/config/).
+When you want to go further, see the [complete field reference](/guide/config/).

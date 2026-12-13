@@ -11,60 +11,67 @@ head:
       href: https://clash.md/zh/guide/compatibility/shadowrocket
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes when the provider returns mihomo YAML from an HTTPS profile URL. Switch the Download Identity when necessary."}},{"@type":"Question","name":"How do I use ss:// and other Shadowrocket node parameters in Clash?","acceptedAnswer":{"@type":"Answer","text":"Organize standalone link or Base64 list parameters as mihomo YAML, or enter them in the node editor. A QR code can add an HTTPS profile URL."}},{"@type":"Question","name":"How do I move Shadowrocket rules and modules?","acceptedAnswer":{"@type":"Answer","text":"Modules can be imported into Clash Modules by pasting their links; recreate rules with mihomo configuration and Clash rules."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider can serve the mihomo format. Add the subscription URL from Shadowrocket to Clash. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"How do I use ss:// and other Shadowrocket node parameters in Clash?","acceptedAnswer":{"@type":"Answer","text":"Paste single share links into a profile''s Custom Nodes, one at a time. Convert a Base64 node list to a mihomo configuration file first, then import it. A QR code for a subscription URL can be scanned straight in."}},{"@type":"Question","name":"How do I move Shadowrocket rules and modules?","acceptedAnswer":{"@type":"Answer","text":"Modules install into Clash Modules from a pasted link. Rules need to be set up again with Clash rules."}}]}'
 ---
 
 # Is Clash compatible with Shadowrocket?
 
-**Remote profiles, common nodes, and modules all continue to work.**
+**Your subscriptions, common nodes, and modules all keep working.**
 
-If you already use a provider profile URL in Shadowrocket and the provider
-returns mihomo YAML from an HTTPS URL, you can usually add the same profile
-URL to Clash. The same server can be used when its protocol and parameters match.
+If your provider can serve the mihomo format, the subscription URL you use in
+Shadowrocket usually works in Clash as is. When the protocol and settings
+match, the same server connects just like before.
 
 ## How do I import a Shadowrocket remote profile?
 
-1. Copy the active profile URL from Shadowrocket.
-2. Add it as a remote configuration in Clash.
-3. Update the profile and check its nodes and policy groups.
-4. When the provider offers multiple formats, switch the Download Identity to FlClash or Clash Verge to get Clash / mihomo output.
-5. Test latency, choose a node and connect.
+1. Copy the subscription URL you're using in Shadowrocket.
+2. In Clash, choose **Add Profile** and paste it in.
+3. Update the profile and check that your nodes and policy groups are there.
+4. If it won't add, switch **Download Identity** to FlClash or Clash Verge and
+   try again ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
+5. Test latency, pick a node, and connect.
 
 ## How to use share links and QR codes
 
-QR codes offer a quick way to add an HTTPS profile URL that returns mihomo
-YAML. For `ss://`, `ssr://`, `vmess://`, `vless://`, `trojan://`,
-`hysteria2://`, `tuic://`, `anytls://` and Base64 node lists, organize the
-server, port, credentials, TLS and transport parameters as mihomo YAML, or add
-them in the node editor.
+- **QR code for a subscription URL**: scan it in Clash.
+- **Single share links** such as `ss://`, `ssr://`, `vmess://`, `vless://`,
+  `trojan://`, `hysteria2://`, `tuic://`, or `anytls://`: paste them into a
+  profile's **Custom Nodes**, one at a time.
+- **Base64 node lists**: convert to a mihomo configuration file first, then
+  import it.
 
 ## How do I import Shadowrocket modules?
 
-Shadowrocket modules (`.module` or `.sgmodule`) import directly into Clash
-[Modules](/guide/modules): paste the module link on the **Modules**
-page. Rules, URL / header / body rewrites, local mappings, `[MITM]`
-hostnames, scripts, and panels take effect; lines that add nodes or policy
-groups are skipped. DNS scripts, rule scripts, and certificate replacements are skipped, and **Skipped** in module details explains why. Parts that need HTTPS decryption take effect once the certificate is installed and trusted.
+Shadowrocket modules (`.module` or `.sgmodule`) install directly into Clash
+[Modules](/guide/modules): on the **Modules** page, choose **Add Module** and
+paste the module link.
 
-Modules are available on iPhone, iPad, and Mac (Clash for iOS and iPadOS
-1.0.13 and macOS 1.0.15 or later); Apple TV does not support modules.
+- **What works**: rules, rewrites, local mappings, scripts, hostnames for HTTPS
+  decryption (`[MITM]`), and panels.
+- **What's skipped**: lines that add nodes or policy groups, plus DNS scripts,
+  rule scripts, and certificate replacements. **Skipped** in module details
+  says why.
+- Anything that needs HTTPS decryption starts working once the certificate is
+  installed and trusted.
 
-## What to recreate in Clash
+Modules work on iPhone and iPad from 1.0.13 and on Mac from 1.0.15. Apple TV
+doesn't support them.
 
-- express the original routing logic with Clash rules;
-- set node groups and scenarios to match your workflow;
-- use Clash profile management and backup options for your setup.
+## What to set up again in Clash {#what-to-recreate-in-clash}
 
-This keeps your existing nodes useful while giving the configuration a clear structure that matches Clash.
+- routing rules, rebuilt as Clash rules;
+- node groups and scenarios, arranged the way you like;
+- backups, handled by Clash's own profile management and backup.
 
-## Use standalone node parameters
+## Add a node by hand {#use-standalone-node-parameters}
 
-Inspect or export the node parameters in Shadowrocket, then recreate the node in
-Clash from its server, port, authentication, TLS, and transport parameters, or
-organize them as mihomo YAML.
+If a share link won't work, look up the node's server, port, authentication,
+TLS, and transport settings in Shadowrocket, then fill them in with the node
+editor in Clash.
 
 ## Can I keep using the same server?
 
-The same server can work when Clash supports the protocol and the protocol version, transport, TLS, authentication and other parameters match.
+Yes, as long as Clash supports the protocol and the protocol version, transport,
+TLS, authentication, and other settings all match.
 
 Return to the [compatibility overview](/guide/compatibility), or see [all supported protocols](/guide/protocols).

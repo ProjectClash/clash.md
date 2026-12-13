@@ -11,46 +11,47 @@ jsonLd:
   "@context": https://schema.org
   "@type": HowTo
   name: 如何在 Apple 平台上开始使用 Clash
-  description: 添加自己的 Clash 或 mihomo 配置，选择线路并完成第一次连接。
+  description: 加上自己的 Clash 或 mihomo 配置，选一条线路，点“启动”就连上了。
   inLanguage: zh-CN
   supply:
     - "@type": HowToSupply
-      name: 可用的 Clash 或 mihomo 配置，或 Profile 地址
+      name: 你自己的 Clash 或 mihomo 配置，或者配置链接
   step:
     - "@type": HowToStep
       position: 1
       name: 添加配置
-      text: 在 iPhone、iPad 或 Mac 上添加 Profile 地址或导入 YAML；在 Apple TV 上输入 Profile 地址。
+      text: 在 iPhone、iPad 或 Mac 上粘贴配置链接或配置内容、扫二维码或导入文件；Apple TV 上输入配置链接。
       url: https://clash.md/zh/guide/#_1-添加配置
     - "@type": HowToStep
       position: 2
       name: 选择线路
-      text: 打开策略组，查看延迟并选择要使用的线路。
+      text: 进入“代理”（Apple TV 上是“节点”），在策略组里点一条线路。
       url: https://clash.md/zh/guide/#_2-选择线路
     - "@type": HowToStep
       position: 3
       name: 连接
-      text: 从首页连接；iPhone 与 iPad 还可使用控制中心或快捷指令，Mac 可使用菜单栏。
+      text: 回首页点“启动”。第一次连接时，系统会问能不能添加 VPN 配置，点允许。Mac 第一次可能显示“设置”或“激活”，先点它，再按系统提示允许。
       url: https://clash.md/zh/guide/#_3-连接
 ---
 
 # 开始使用
 
-Clash 不附带服务器或线路。准备一份你自己选择并信任的 Clash / mihomo
-配置，接下来只需要添加配置、选择线路并连接。
+Clash 不送节点。带上你自己的 Clash 或 mihomo 配置，三步就能连上。
 
-::: tip 配置可能包含凭据
-请把配置文件、Profile 地址与备份视为敏感信息。公开求助时，不要贴出真实地址、
-用户名、密码、密钥或未脱敏日志。
+::: tip 配置别乱晒
+配置链接、配置文件和备份被别人拿到，可能就能用你的节点。网上求助时，别贴真实链接、
+用户名、密码和密钥，日志也先打码再发。
 :::
 
 ## 三步连接
 
 ### 1. 添加配置
 
-iPhone 在首页点左上角的配置名，进入“配置中心”；iPad 与 Mac 从侧边栏进入“配置（Profiles）”。
-然后选择“添加配置（Add Profile）”。iPhone、iPad 与 Mac
-可以使用 Profile 地址、配置文件、粘贴内容或扫描二维码。Apple TV 使用 HTTP 或 HTTPS Profile 地址。
+- iPhone：点首页左上角的配置名，进入“配置中心”。
+- iPad、Mac：点侧边栏的“配置”。
+
+然后在“添加配置”里粘贴配置链接或配置内容、扫二维码，或者导入文件，哪种顺手用哪种。
+Apple TV 上输入 http 或 https 开头的配置链接就行。
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-1a-zh.webp" alt="未连接的 iPhone 首页，左上角的配置名" width="681" height="940" loading="lazy">
@@ -62,8 +63,8 @@ iPhone 在首页点左上角的配置名，进入“配置中心”；iPad 与 M
 
 ### 2. 选择线路
 
-进入“代理（Proxies）”（Apple TV 上是“节点（Nodes）”），找到负责这类流量的策略组，查看
-延迟并选择线路。自动选择类策略组会按照配置中的健康检查自行决定结果。
+进入“代理”（Apple TV 上是“节点”），在策略组里点一条线路。延迟越低，响应越快。
+自动选择的策略组会自己挑，不用你操心。
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-2a-zh.webp" alt="未连接的 iPhone 首页，“代理”卡片" width="681" height="940" loading="lazy">
@@ -75,8 +76,9 @@ iPhone 在首页点左上角的配置名，进入“配置中心”；iPad 与 M
 
 ### 3. 连接
 
-回到首页连接。首次连接时，按照系统提示允许 Clash 添加 VPN 配置。日常使用
-推荐“规则（Rule）”模式：每条连接按照当前配置决定直连、使用代理或拒绝。
+回首页点“启动”。第一次连接时，系统会问能不能添加 VPN 配置，点允许。Mac 第一次可能显示“设置”或“激活”，先点它，再按系统提示允许。
+
+日常用“规则”模式就好：哪些走代理、哪些直连，全按你的配置来。
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-3a-zh.webp" alt="未连接的首页，右上角是“启动”按钮" width="681" height="940" loading="lazy">
@@ -86,15 +88,14 @@ iPhone 在首页点左上角的配置名，进入“配置中心”；iPad 与 M
   <span>连上后显示“停止”和连接时长</span>
 </figure>
 
-::: tip 需要另外开启 TUN 模式吗？
-Clash 通过 Apple NE 的 Packet Tunnel 接入网络，连接后无需再开启桌面式 TUN 模式。
-当前 NE 模式中，`tun.enable: false` 不会切换为仅代理端口模式。
-查看 [NE 与 TUN 的关系、字段处理及版本范围](/zh/guide/config/inbound#tun-mode)。
+::: tip 还要另外开 TUN 模式吗？
+不用，连上就行。配置里写了 `tun.enable: false` 也照样连着；想停，在 Clash 里断开就好。
+[详细说明](/zh/guide/config/inbound#tun-mode)
 :::
 
-::: info 需要一份配置起点？
-可以从[配置最佳实践与最小模板](/zh/guide/config/best-practice)开始。需要查询
-具体字段或平台差异时，再进入[完整配置参考](/zh/guide/config/)。
+::: info 想自己写一份配置？
+从[配置最佳实践与最小模板](/zh/guide/config/best-practice)抄起就行。要查某一项怎么写，
+看[完整配置参考](/zh/guide/config/)。
 :::
 
 ## 已经连接，接下来呢？
@@ -107,7 +108,7 @@ Clash 通过 Apple NE 的 Packet Tunnel 接入网络，连接后无需再开启�
     </div>
     <ClashMascot pose="guide" />
   </div>
-  <p>管理配置、选择节点、切换出站模式、查看活动连接，并确认新的设置什么时候真正生效。</p>
+  <p>换配置、换节点、换模式，看清每条连接走了哪条路，改完设置让它马上用上。</p>
   <a href="/zh/guide/everyday-use">查看日常使用 →</a>
 </section>
 
@@ -122,10 +123,10 @@ Clash 通过 Apple NE 的 Packet Tunnel 接入网络，连接后无需再开启�
 ## 继续了解
 
 <nav class="config-topic-grid" aria-label="继续了解 Clash">
-  <a href="/zh/guide/everyday-use"><strong>日常使用</strong><span>配置、节点、模式与活动连接</span></a>
-  <a href="/zh/guide/config/best-practice"><strong>配置最佳实践</strong><span>从可信、最小的配置开始</span></a>
-  <a href="/zh/guide/config/"><strong>配置参考</strong><span>字段、平台差异与安全边界</span></a>
-  <a href="/zh/guide/compatibility"><strong>兼容性说明</strong><span>迁移已有配置与节点</span></a>
-  <a href="/zh/guide/protocols"><strong>支持的协议</strong><span>查看完整出站协议范围</span></a>
-  <a href="/zh/guide/privacy-model"><strong>隐私模型</strong><span>了解哪些数据留在设备上</span></a>
+  <a href="/zh/guide/everyday-use"><strong>日常使用</strong><span>换配置、换节点、看连接</span></a>
+  <a href="/zh/guide/config/best-practice"><strong>配置最佳实践</strong><span>从一份最小模板写起</span></a>
+  <a href="/zh/guide/config/"><strong>配置参考</strong><span>每一项设置怎么写</span></a>
+  <a href="/zh/guide/compatibility"><strong>兼容性说明</strong><span>把已有的配置和节点带过来</span></a>
+  <a href="/zh/guide/protocols"><strong>支持的协议</strong><span>你的节点协议支不支持</span></a>
+  <a href="/zh/guide/privacy-model"><strong>隐私模型</strong><span>哪些数据只留在你的设备上</span></a>
 </nav>

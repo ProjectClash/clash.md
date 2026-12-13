@@ -36,7 +36,7 @@ pageClass: clash-platform-page
 <section class="platform-detail-hero">
   <p class="product-eyebrow">Clash for iPhone + iPad</p>
   <h1><span class="platform-detail-title-main">Wi-Fi to cellular.</span><span class="platform-detail-title-sub">Without constant toggling.</span></h1>
-  <p class="platform-detail-lede">Start a connection from Control Center, Shortcuts, or Siri. When you switch between Wi-Fi and cellular, Clash follows the rules you set, and the app shows exactly where each connection goes.</p>
+  <p class="platform-detail-lede">Connect from Control Center, Shortcuts, or Siri. Move between Wi-Fi and cellular, and Clash connects or disconnects the way you set it up. Want to switch routes or see where each connection goes? Just open the app.</p>
   <div class="product-actions">
     <AppStoreBadge destination="iphone" />
   </div>
@@ -55,32 +55,32 @@ pageClass: clash-platform-page
     <article>
       <span>01</span>
       <h3>Connect your way</h3>
-      <p>Control Center, Shortcuts, and Siri are all ready when you are.</p>
+      <p>Control Center, Shortcuts, or Siri. Use whichever is handy, and you're connected.</p>
     </article>
     <article>
       <span>02</span>
       <h3>No hassle when networks change</h3>
-      <p>Go from home Wi-Fi to cellular, and Clash connects or disconnects automatically based on conditions you set.</p>
+      <p>Set your conditions in <strong>On Demand</strong> once. Then go from home Wi-Fi to cellular, and Clash connects or disconnects on its own. No more toggling.</p>
     </article>
     <article>
       <span>03</span>
       <h3>Bring your profiles and modules</h3>
-      <p>Add an existing Profile URL or YAML configuration, or import the modules you already use. Even a configuration with two million rules imports and runs.</p>
+      <p>Add your profile URL, a YAML file, or the modules you already use, and they just work. Even a configuration with two million rules imports and runs.</p>
     </article>
     <article>
       <span>04</span>
       <h3>Every connection, made clear</h3>
-      <p>See the destination, matched rule, and proxy chain together—the actual route at a glance.</p>
+      <p>See where each connection went, which rule it matched, and which nodes it passed through, all at a glance.</p>
     </article>
     <article>
       <span>05</span>
       <h3>Your network, in one view</h3>
-      <p>Check node latency, DNS queries, network quality, and NAT status inside Clash.</p>
+      <p>Test node latency, look up DNS, and check network quality and NAT status right in Clash. No extra apps needed.</p>
     </article>
     <article>
       <span>06</span>
       <h3>Quick on iPhone. Clear on iPad.</h3>
-      <p>Get things done fast on iPhone, and see more at once on the bigger iPad screen. Every feature is on both.</p>
+      <p>Quick to use on iPhone, with room to see more on iPad. Every feature is on both.</p>
     </article>
   </div>
 </section>
@@ -104,7 +104,7 @@ pageClass: clash-platform-page
             <img src="/screenshots/platforms/ios/gallery/iphone-02.webp" alt="iPhone · Profiles" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-03.webp" alt="iPhone · Proxies and policy groups" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-04.webp" alt="iPhone · Routing rules" loading="lazy">
-            <img src="/screenshots/platforms/ios/gallery/iphone-05.webp" alt="iPhone · Network utilities" loading="lazy">
+            <img src="/screenshots/platforms/ios/gallery/iphone-05.webp" alt="iPhone · Network Tools" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-06.webp" alt="iPhone · Modules and HTTPS decryption" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-07.webp" alt="iPhone · Module details with panel and settings" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-08.webp" alt="iPhone · Viewing the source of a large configuration" loading="lazy">
@@ -116,7 +116,7 @@ pageClass: clash-platform-page
             <img src="/screenshots/platforms/ios/gallery/ipad-02.webp" alt="iPad · Profiles" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/ipad-03.webp" alt="iPad · Proxies and policy groups" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/ipad-04.webp" alt="iPad · Routing rules" loading="lazy">
-            <img src="/screenshots/platforms/ios/gallery/ipad-05.webp" alt="iPad · Network utilities" loading="lazy">
+            <img src="/screenshots/platforms/ios/gallery/ipad-05.webp" alt="iPad · Network Tools" loading="lazy">
           </div>
         </div>
       </div>
@@ -127,6 +127,6 @@ pageClass: clash-platform-page
 <section class="platform-privacy-callout">
   <p class="section-kicker">Security and privacy</p>
   <h2>Your configuration is not our business.</h2>
-  <p>No account, analytics, advertising, tracking, or automatic diagnostics upload. Both the Clash client and Clash Core are open source, so anyone can check exactly how the whole app works.</p>
+  <p>No account, no ads, no analytics or tracking, and no diagnostics sent automatically. The client and the core are both open source, so you can check every line yourself.</p>
   <a href="/guide/privacy-model">Read the privacy model →</a>
 </section>

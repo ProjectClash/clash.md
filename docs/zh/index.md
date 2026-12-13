@@ -75,7 +75,7 @@ pageClass: clash-home
     </div>
     <p class="product-platform-line">iPhone <span>·</span> iPad <span>·</span> Mac <span>·</span> Apple TV</p>
   </div>
-  <div class="product-hero-visual" role="img" aria-label="运行在 Apple TV、Mac、iPad 与 iPhone 上的 Clash 英文界面">
+  <div class="product-hero-visual" role="img" aria-label="运行在 Apple TV、Mac、iPad 与 iPhone 上的 Clash 中文界面">
     <img class="product-device-lockup product-device-lockup--light" src="/screenshots/hero/apple-product-lockup-official-light-zh.webp" alt="" width="3460" height="1300" fetchpriority="high" aria-hidden="true">
     <img class="product-device-lockup product-device-lockup--dark" src="/screenshots/hero/apple-product-lockup-official-dark-zh.webp" alt="" width="3460" height="1300" fetchpriority="high" aria-hidden="true">
   </div>
@@ -85,11 +85,11 @@ pageClass: clash-home
   <div class="open-source-proof-copy">
     <p class="section-kicker">向开源致敬</p>
     <h2 id="open-source-proof-title"><span>保护隐私的工具，</span><span>不该要求你盲目信任。</span></h2>
-    <p>代理客户端能接触你的配置、DNS 与每一次经过它的连接，它最不应该是一个黑盒。你不必只听我们保证“什么都没做”：Clash 原生客户端与 Clash Core 均已完整开源，任何人都能检查完整实现。</p>
+    <p>你的配置、DNS 和每一条连接都要从它这儿过，它最不该是个黑盒。客户端和内核的代码全部公开：我们做了什么、没做什么，不用听我们说，翻代码就知道。</p>
   </div>
   <div class="open-source-proof-links">
     <a href="https://github.com/ProjectClash/Clash-Client" target="_blank" rel="noopener noreferrer"><span>原生客户端</span><strong>ProjectClash/Clash-Client ↗</strong></a>
-    <a href="/zh/core"><span>驱动 Clash 的 Clash Core</span><strong>了解 Clash Core →</strong></a>
+    <a href="/zh/core"><span>驱动 Clash 的内核</span><strong>了解 Clash Core →</strong></a>
     <a href="/zh/guide/privacy-model"><span>隐私模型</span><strong>看看我们不收集什么 →</strong></a>
   </div>
 </section>
@@ -98,14 +98,14 @@ pageClass: clash-home
   <div class="platform-stage-heading">
     <p class="section-kicker">配置不变 · 规则不变</p>
     <h2 id="platform-stage-title">换了屏幕，不用换习惯。</h2>
-    <p>同一个 Clash Core，同一套配置逻辑。从 iPhone、iPad、Mac 到 Apple TV，改变的只是交互方式——每个平台都原生。</p>
+    <p>iPhone、iPad、Mac 和 Apple TV 跑的是同一个内核，认的是同一套配置。换台设备，变的只是操作方式，每台上都是原生 App。</p>
   </div>
   <div class="platform-stage-grid">
     <article class="platform-preview platform-preview--mobile">
       <div class="platform-preview-copy">
         <span>iPhone + iPad</span>
         <h3>移动设备</h3>
-        <p>为 iPhone 与 iPad 打造的触控界面。轻盈、直接，需要时就在手边。</p>
+        <p>控制中心、快捷指令或 Siri，一下就连上；在 Wi-Fi 和蜂窝网络之间切换，也能按你的设定自动连接或断开。</p>
         <a class="platform-preview-link" href="/zh/platforms/ios">了解 iPhone + iPad →</a>
       </div>
       <div class="platform-preview-media platform-preview-media--mobile">
@@ -117,7 +117,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Mac</span>
         <h3>桌面系统</h3>
-        <p>为 Mac 打造的原生桌面界面。融入窗口、键鼠与菜单栏，也融入你的日常工作流。</p>
+        <p>连接、切模式、选节点，菜单栏点一下就行，不用打断手头的活；浏览器、下载工具还能各走各的线路。</p>
         <a class="platform-preview-link" href="/zh/platforms/macos">了解 Mac →</a>
       </div>
       <div class="platform-preview-media">
@@ -128,7 +128,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Apple TV</span>
         <h3>客厅电视</h3>
-        <p>为 Apple TV 打造的大屏界面。适配焦点导航与 Siri Remote，坐在沙发上也能从容操作。</p>
+        <p>直接装在 Apple TV 上，不用改路由器；窝在沙发上，拿 Siri Remote 就能换线路。</p>
         <a class="platform-preview-link" href="/zh/platforms/tvos">了解 Apple TV →</a>
       </div>
       <div class="platform-preview-media">

@@ -11,54 +11,64 @@ head:
       href: https://clash.md/zh/guide/compatibility/stash
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a Stash configuration be used in Clash?","acceptedAnswer":{"@type":"Answer","text":"Standard Clash or mihomo YAML can be imported directly. Stash override files can be imported directly as modules, including MITM, rewrites, and scripts."}},{"@type":"Question","name":"Can I use a Stash remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes when the profile URL returns standard Clash or mihomo YAML. Add the same URL to Clash and switch the Download Identity when necessary."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a Stash configuration be used in Clash?","acceptedAnswer":{"@type":"Answer","text":"Standard Clash or mihomo configuration files import directly. Stash overrides install as modules from a pasted link, with HTTPS decryption, rewrites, and scripts all working."}},{"@type":"Question","name":"Can I use a Stash remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as the subscription URL serves a standard Clash or mihomo configuration. Add the same URL to Clash. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}}]}'
 ---
 
 # Is Clash compatible with Stash?
 
-**Standard Clash / mihomo YAML and remote profiles can be used directly.**
+**Standard Clash / mihomo configurations and subscription URLs work in Clash as is.**
 
-The Stash documentation says it imports [Stash / Clash formatted configurations](https://stash.wiki/en/get-started), and that [its configuration files use YAML](https://stash.wiki/en/configuration/example-config). A standard Clash or mihomo YAML configuration used in Stash can therefore be imported directly into Clash.
+If what you use in Stash is a standard Clash or mihomo configuration, import it
+into Clash and your nodes, policy groups, and rules come with it. Overrides
+install as modules.
 
 ## What moves directly?
 
-- standard Clash / mihomo YAML configurations;
-- remote profiles returning Clash / mihomo YAML;
-- nodes, proxy providers and rule providers;
-- policy groups, health checks and routing rules;
-- DNS and other fields supported by both apps.
+- standard Clash / mihomo configuration files;
+- subscription URLs that serve Clash / mihomo configurations;
+- nodes, proxy providers, and rule providers;
+- policy groups, latency tests, and routing rules;
+- DNS and the other settings both apps support.
 
 ## Fastest migration path
 
-1. Copy the profile URL used by the active Stash configuration.
-2. Add it as a remote configuration in Clash.
-3. A local YAML file can also be opened or shared into Clash.
-4. Update the profile and check its nodes, groups and rules.
-5. When the provider offers multiple formats, switch the Download Identity to FlClash or Clash Verge to get Clash / mihomo output.
+1. Copy the subscription URL your current Stash configuration uses.
+2. In Clash, choose **Add Profile** and paste it in.
+3. Using a local YAML file in Stash? Import the file into Clash, or send it with
+   the system share sheet.
+4. Update the profile and check that your nodes, groups, and rules are there.
+5. If it won't add, switch **Download Identity** to FlClash or Clash Verge and
+   try again ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
 
-## Recreate Stash features in Clash
+## What to set up again in Clash {#recreate-stash-features-in-clash}
 
-- import override files directly as modules, as described below;
-- set on-demand behavior, sync, remote control and app preferences to match your workflow.
+- overrides: install them as modules, as described below;
+- on-demand behavior, sync, remote control, and app preferences: set them up
+  in Clash the way you like.
 
 ## How do I import Stash overrides?
 
-Override files (`.stoverride`) import directly into Clash
-[Modules](/guide/modules): paste the override link on the **Modules**
-page. Rules and rule providers, MITM, rewrites, and scripts under
-`http`, scheduled scripts, DNS, and hosts take effect, and tiles become panels
-in module details. Nodes an override adds under `proxies` are skipped, so put
-them in the configuration itself; settings such as `dns.enhanced-mode` that
-conflict with Clash's own settings follow Clash.
+Override files (`.stoverride`) install directly into Clash
+[Modules](/guide/modules): on the **Modules** page, choose **Add Module** and paste
+the override link.
 
-If Stash builds its configuration from several override files, add each one as
-its own module.
+- **What works**: rules and rule providers; HTTPS decryption, rewrites, and
+  scripts under `http`; scheduled scripts; DNS and hosts. Tiles become panels
+  in module details.
+- **What's skipped**: nodes an override adds under `proxies`. Put those in the
+  configuration itself.
+- Settings such as `dns.enhanced-mode` that conflict with Clash's own settings
+  follow Clash.
 
-Modules are available on iPhone, iPad, and Mac (Clash for iOS and iPadOS
-1.0.13 and macOS 1.0.15 or later); Apple TV does not support modules.
+If Stash builds your configuration from several overrides, add each one as its
+own module.
+
+Modules work on iPhone and iPad from 1.0.13 and on Mac from 1.0.15. Apple TV
+doesn't support them.
 
 ## Can I keep using the same server?
 
-The same server can be used directly when both apps use the same standard node configuration.
+Yes. When both apps use the same standard node configuration, the same server
+connects directly.
 
 Return to the [compatibility overview](/guide/compatibility).

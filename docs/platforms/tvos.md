@@ -47,11 +47,11 @@ pageClass: clash-platform-page
 <section class="platform-detail-section">
   <div class="platform-detail-heading"><p class="section-kicker">Made for the living room</p><h2>Pick up the remote. That's all you need.</h2></div>
   <div class="platform-feature-grid">
-    <article><span>01</span><h3>Apple TV connects on its own</h3><p>No router changes and no effect on other devices. With Connect automatically on, Apple TV connects as soon as it is on and online, without opening the app.</p></article>
-    <article><span>02</span><h3>Your profile. Your rules.</h3><p>Connections handled by Clash follow the routes defined by your profile.</p></article>
-    <article><span>03</span><h3>Change routes from the sofa</h3><p>Browse policy groups and nodes, view latency history, and choose with the Siri Remote.</p></article>
-    <article><span>04</span><h3>Typing, made easier</h3><p>Enter or paste a profile address from a nearby iPhone or iPad, or restore the profiles on your iPhone, iPad, or Mac from iCloud.</p></article>
-    <article><span>05</span><h3>Clear from across the room</h3><p>Status, profiles, and important actions are laid out to read from the couch, not a phone screen blown up.</p></article>
+    <article><span>01</span><h3>Apple TV connects on its own</h3><p>No router changes, and nothing else in the house is affected. Turn on <strong>Connect automatically</strong>, and Apple TV connects as soon as it's on and online. No need to open the app first.</p></article>
+    <article><span>02</span><h3>Your profile. Your rules.</h3><p>Just like on your phone or computer, connections follow the routes in your profile.</p></article>
+    <article><span>03</span><h3>Change routes from the sofa</h3><p>Browse policy groups, check node latency, and pick a node, all with the Siri Remote.</p></article>
+    <article><span>04</span><h3>Typing, made easier</h3><p>Need to enter a profile address? Type or paste it on your iPhone or iPad. Or, on your iPhone, iPad, or Mac, turn on <strong>Sync Profiles to Apple TV</strong> in <strong>Backup &amp; Restore</strong>, then choose <strong>Restore from iCloud</strong> on Apple TV.</p></article>
+    <article><span>05</span><h3>Clear from across the room</h3><p>Status, profiles, and key actions are laid out to read from the couch. Not a phone screen blown up.</p></article>
     <article><span>06</span><h3>Switch profiles anytime</h3><p>Keep several profiles and switch between them in seconds, without touching your network setup.</p></article>
   </div>
 </section>
@@ -64,12 +64,12 @@ pageClass: clash-platform-page
     <img src="/screenshots/platforms/tvos/gallery/03.webp" alt="Policy groups and nodes on Apple TV" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/04.webp" alt="Rule coverage on Apple TV" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/06.webp" alt="Profile details on Apple TV: script, rules, auto update, and edit" loading="lazy">
-    <img src="/screenshots/platforms/tvos/gallery/05.webp" alt="The More tab on Apple TV: connect automatically, sharing, and External Controller" loading="lazy">
+    <img src="/screenshots/platforms/tvos/gallery/05.webp" alt="The More tab on Apple TV: Connect automatically, Share on this network, and External Controller" loading="lazy">
   </div>
 </section>
 
 <section class="platform-privacy-callout">
   <p class="section-kicker">Security and privacy</p><h2>Your viewing habits are not ours to see.</h2>
-  <p>Clash has no account, analytics, advertising, tracking, or automatic diagnostics upload. Both the Clash client and Clash Core are open source, so anyone can check exactly how the whole app works.</p>
+  <p>No account, no ads, no analytics or tracking, and no diagnostics sent automatically. The client and the core are both open source, so you can check every line yourself.</p>
   <a href="/guide/privacy-model">Read the privacy model →</a>
 </section>
