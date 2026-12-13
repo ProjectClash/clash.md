@@ -466,10 +466,7 @@ rules:
 
 
   # ⑤ 广告 / 隐私拦截
-  - RULE-SET,AdvertisingLite,REJECT
-  - RULE-SET,AdvertisingLite_Domain,REJECT
-  - RULE-SET,Privacy,REJECT
-  - RULE-SET,Privacy_Domain,REJECT
+  - RULE-SET,category-ads-all,REJECT
   - RULE-SET,ACL4SSR_BanAD,REJECT
   - RULE-SET,ACL4SSR_BanProgramAD,REJECT
 
@@ -569,33 +566,12 @@ rule-providers:
     interval: 86400
     url: https://clash.md/rules/Apple_Domain.mrs
 
-  AdvertisingLite:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: https://clash.md/rules/AdvertisingLite.yaml
-
-  AdvertisingLite_Domain:
+  category-ads-all:
     type: http
     behavior: domain
     format: mrs
     interval: 86400
-    url: https://clash.md/rules/AdvertisingLite_Domain.mrs
-
-  Privacy:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: https://clash.md/rules/Privacy.yaml
-
-  Privacy_Domain:
-    type: http
-    behavior: domain
-    format: mrs
-    interval: 86400
-    url: https://clash.md/rules/Privacy_Domain.mrs
+    url: https://clash.md/rules/category-ads-all.mrs
 
   ACL4SSR_BanAD:
     type: http
