@@ -370,6 +370,7 @@ export default defineConfig({
                   ]
                 },
                 { text: 'Modules and HTTPS decryption', link: '/guide/modules' },
+                { text: 'Proxy chains', link: '/guide/proxy-chain' },
                 { text: 'clash-cli (command line)', link: '/guide/clash-cli' },
                 { text: 'One-tap import for providers', link: '/guide/install-links' },
                 {
@@ -544,6 +545,7 @@ export default defineConfig({
                   ]
                 },
                 { text: '模块与 HTTPS 解密', link: '/zh/guide/modules' },
+                { text: '链式代理', link: '/zh/guide/proxy-chain' },
                 { text: 'clash-cli 命令行', link: '/zh/guide/clash-cli' },
                 { text: '机场面板一键导入', link: '/zh/guide/install-links' },
                 {

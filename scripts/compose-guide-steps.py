@@ -11,6 +11,7 @@ Inputs are full-screen iPhone shots (any size with the 645x1398 aspect):
   (proxies page). Names ending in -01 are read from the site gallery webp.
 Usage:
   RAW=<dir of full-screen pngs> python3 scripts/compose-guide-steps.py <out dir> [1b 2b ...]
+  SET=chain RAW=<dir> python3 scripts/compose-guide-steps.py <out dir>   (proxy-chain guide)
 Tap-dot positions are in 645x1398 screen points; check them against each new
 shot before replacing the images. Requires Pillow.
 """
@@ -30,6 +31,7 @@ BZ = 18                  # bezel
 DW, DH = SW + 2 * BZ, SH + 2 * BZ
 VIEW = 940               # visible window height
 FADE = 150
+SHORT = 40
 SS = 3                   # supersampling for vector bits
 
 
@@ -75,38 +77,58 @@ def device(name, dot):
 
 
 def window(dev, end):
-    """Top ('top') or bottom ('bottom') part of the device, cut edge faded out."""
-    top = 0 if end == 'top' else DH - VIEW
+    """Top ('top') or bottom ('bottom') part of the device, cut edge faded out.
+    A number is the device row a middle cut starts at: both cut edges fade,
+    the bottom one over SHORT rows so it can end in a gap between cards."""
+    top = {'top': 0, 'bottom': DH - VIEW}.get(end, end)
     im = dev.crop((0, top, DW, top + VIEW))
     alpha = im.getchannel('A')
     ramp = Image.new('L', im.size, 255)
     rd = ImageDraw.Draw(ramp)
-    for i in range(FADE):
-        v = int(255 * (i / FADE) ** 1.5)
-        y = VIEW - 1 - i if end == 'top' else i
-        rd.line([(0, y), (DW, y)], fill=v)
+    edges = {'top': [('bottom', FADE)], 'bottom': [('top', FADE)]}.get(end, [('top', FADE), ('bottom', SHORT)])
+    for side, n in edges:
+        for i in range(n):
+            v = int(255 * (i / n) ** 1.5)
+            y = VIEW - 1 - i if side == 'bottom' else i
+            rd.line([(0, y), (DW, y)], fill=v)
     im.putalpha(ImageChops.multiply(alpha, ramp))
     return im
 
 
+# SET=chain composes the proxy-chain guide (docs/guide/proxy-chain.md) from
+# RAW/chain-<lang>-<step>.png; dots and crop ends are set per shot after
+# looking at each one.
+CHAIN = {
+    '1a': ((506, 152), 'top'),   # ⊕ on Proxies
+    '1b': ((76, 636), 'top'),    # New Proxy Chain row (its icon)
+    '2a': ((500, 628), 'top'),   # Exit Node: Choose Node
+    '2b': ((561, 166), 'top'),   # Done
+    '3a': ((74, 812), 'top'),    # the chain in PROXY (its check)
+    '3b': (None, 326),           # Rules down to External IP; ends in the gap above the traffic card
+}
+SET = os.environ.get('SET', 'connect')
+
 for lang, sfx in (('zh', '-zh'), ('en', '')):
     idle, live = f'iphone{sfx}-01-idle', f'iphone{sfx}-01'
-    shots = {
-        '1a': (idle, (258, 160), 'top'),
-        '1b': (f'iphone{sfx}-02', (553, 967), 'bottom'),  # 1.0.19: paste button under the three libraries
-        '2a': (idle, (540, 722), 'top'),
-        '2b': (f'iphone{sfx}-03', (450, 471), 'top'),
-        '3a': (idle, (560, 160), 'top'),
-        '3b': (live, None, 'top'),
-    }
+    if SET == 'chain':
+        shots = {k: (f'chain-{lang}-{k}', dot, end) for k, (dot, end) in CHAIN.items()}
+    else:
+        shots = {
+            '1a': (idle, (258, 160), 'top'),
+            '1b': (f'iphone{sfx}-02', (553, 967), 'bottom'),  # 1.0.19: paste button under the three libraries
+            '2a': (idle, (540, 722), 'top'),
+            '2b': (f'iphone{sfx}-03', (450, 471), 'top'),
+            '3a': (idle, (560, 160), 'top'),
+            '3b': (live, None, 'top'),
+        }
     out = {}
     only = sys.argv[2:]
     for k, (name, dot, end) in shots.items():
         if only and k not in only:
             continue
         out[k] = window(device(name, dot), end)
-        out[k].save(f'{OUT}/connect-{k}-{lang}.webp', 'WEBP', quality=90, method=6)
+        out[k].save(f'{OUT}/{SET}-{k}-{lang}.webp', 'WEBP', quality=90, method=6)
     sheet = Image.new('RGB', (DW * len(out) + 40 * (len(out) - 1), VIEW), (245, 245, 247))
     for i, k in enumerate(out):
         sheet.paste(out[k], (i * (DW + 40), 0), out[k])
-    sheet.save(f'{OUT}/sheet-{lang}.png')
+    sheet.save(f'{OUT}/sheet-{SET}-{lang}.png')
