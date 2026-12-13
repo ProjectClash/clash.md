@@ -17,7 +17,7 @@ confirms, and their subscription is added. No copying and pasting.
 ## Link format
 
 ```text
-hako://install-config?url=<encoded subscription URL>&rules=<rule scheme>
+hako://install-config?rules=<rule scheme>&url=<encoded subscription URL>
 ```
 
 ::: tip Versions
@@ -39,11 +39,22 @@ The three `rules` values:
 | `lazy` | Lazy Rules | Takes only the nodes from your subscription and uses Clash's Lazy Rules. |
 | `original` | Original | Runs the whole configuration your subscription returns, with your nodes and your rules. |
 
+::: tip Providers: use original
+If your subscription returns a complete configuration you've set up (nodes,
+policy groups, and rules), add `rules=original` so people run exactly what you
+built. If the subscription has no rules, Clash falls back to Default Rules and
+says: “This link asked to run as the original configuration, but its content
+has no rules of its own. Default Rules are used instead.”
+:::
+
 - Leave out `rules`, or send a value Clash doesn't know (a typo, an empty
   value), and it's treated as if it weren't there. The link still imports and
   nothing errors.
-- Values aren't case-sensitive, and parameter order doesn't matter. If a
-  parameter appears twice, the first one wins.
+- If the subscription is already in Clash, tapping an import link again
+  doesn't change its rule scheme. Clash tells them the profile URL is already
+  in the Profile Center and its rule scheme stays as it was.
+- Values aren't case-sensitive. If a parameter appears twice, the first one
+  wins.
 
 ## Full example
 
@@ -59,16 +70,16 @@ Encoded:
 https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dxxx
 ```
 
-The finished import link (with Lazy Rules):
+The finished import link (with Original):
 
 ```text
-hako://install-config?url=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dxxx&rules=lazy
+hako://install-config?rules=original&url=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dxxx
 ```
 
 Building it in your dashboard's front end takes one line:
 
 ```js
-const link = 'hako://install-config?url=' + encodeURIComponent(subscribeUrl) + '&rules=lazy'
+const link = 'hako://install-config?rules=original&url=' + encodeURIComponent(subscribeUrl)
 ```
 
 ::: warning Always encode url
@@ -83,7 +94,7 @@ Clash never imports silently. It asks first:
 
 - Title: **Add this profile URL?**
 - Message: “An install link wants to add a profile URL to Clash.” If the link
-  has `rules`, the next line reads “Rule scheme: Lazy Rules”. Last comes the
+  has `rules`, the next line reads “Rule scheme: Original”. Last comes the
   full subscription URL, with the `token` shown as is.
 - Nothing is imported until they tap **Add**. **Don't Add** does nothing.
 
@@ -118,6 +129,11 @@ Store version is updated, `hako://` alone is enough.
 The difference: other proxy apps use `clash://` and the like too. If someone
 has another one installed, their device may open the link in that app instead.
 `hako://` is Clash's own, so a tap opens Clash.
+
+When you add `rules` to a `clash://` link, put it before `url`, as every
+example on this page does. Some apps read everything after `url=` as the
+subscription URL, so a `rules` placed after it ends up inside the subscription
+address.
 
 ## One-tap install for modules
 

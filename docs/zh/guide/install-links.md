@@ -17,7 +17,7 @@ keywords:
 ## 链接格式
 
 ```text
-hako://install-config?url=<编码后的订阅链接>&rules=<规则方案>
+hako://install-config?rules=<规则方案>&url=<编码后的订阅链接>
 ```
 
 ::: tip 版本
@@ -38,9 +38,17 @@ hako://install-config?url=<编码后的订阅链接>&rules=<规则方案>
 | `lazy` | 懒人规则 | 只取订阅里的节点，套用 Clash 的懒人规则。 |
 | `original` | 原始配置 | 订阅返回的整份配置原样运行，节点和规则都用你的。 |
 
+::: tip 机场面板建议用 original
+订阅返回的是你配好的整份配置（节点、策略组、规则都有）时，带上 `rules=original`，
+用户导入后跑的就是你配的那一套。订阅里没有规则的话，Clash 会改用默认规则，并提示
+“这个链接要按原始配置运行，但它的内容里没有规则，已改用默认规则。”
+:::
+
 - 不写 `rules`，或者写了 Clash 不认识的值（拼错、留空），都当没写：链接照常导入，
   不会因此报错。
-- 取值不分大小写，参数顺序随意。同一个参数写了两次，以第一个为准。
+- 同一条订阅已经在 Clash 里时，再点导入链接不会改它的规则方案，Clash 会提示
+  “这条配置链接已在配置中心，规则方案没改，仍是「…」。”
+- 取值不分大小写。同一个参数写了两次，以第一个为准。
 
 ## 完整示例
 
@@ -56,16 +64,16 @@ https://example.com/sub?token=xxx
 https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dxxx
 ```
 
-拼成导入链接（这里选了懒人规则）：
+拼成导入链接（这里选了原始配置）：
 
 ```text
-hako://install-config?url=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dxxx&rules=lazy
+hako://install-config?rules=original&url=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dxxx
 ```
 
 面板前端拼链接，一行就够：
 
 ```js
-const link = 'hako://install-config?url=' + encodeURIComponent(subscribeUrl) + '&rules=lazy'
+const link = 'hako://install-config?rules=original&url=' + encodeURIComponent(subscribeUrl)
 ```
 
 ::: warning url 一定要编码
@@ -79,7 +87,7 @@ Clash 不会悄悄导入，而是先弹窗问一句：
 
 - 标题：**添加该配置链接？**
 - 正文：“有链接想向 Clash 添加配置链接。”带了 `rules` 的话，下面多一行
-  “规则方案：懒人规则”；最后是完整的订阅链接，`token` 也会原样显示。
+  “规则方案：原始配置”；最后是完整的订阅链接，`token` 也会原样显示。
 - 用户点**添加**才会导入，点**不添加**什么都不会发生。
 
 iPhone、iPad 和 Mac 上都是这个流程。Apple TV 不支持从链接导入。
@@ -108,6 +116,9 @@ App Store 上的版本暂时还不认 `hako://`。在它更新之前，建议面
 
 区别在于：`clash://` 这几个格式，别的代理客户端也在用。用户手机上同时装了别的客户端时，
 系统可能把链接交给别的 App 打开。`hako://` 是 Clash 自己的，点了就是 Clash。
+
+给 `clash://` 链接带 `rules` 时，记得把 `rules` 写在 `url` 前面，本页的示例都是这个顺序。
+有的客户端会把 `url=` 后面的整段都当成订阅链接，`rules` 写在后面就会被拼进订阅地址里。
 
 ## 模块也能一键安装
 
