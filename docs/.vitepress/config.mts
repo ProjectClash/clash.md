@@ -29,6 +29,31 @@ function routeFromRelativePath(relativePath: string) {
   return `/${withoutExtension}`
 }
 
+type SiteLocale = 'en' | 'zh' | 'ja'
+
+function routeLocale(route: string): SiteLocale {
+  if (route === '/zh/' || route.startsWith('/zh/')) return 'zh'
+  if (route === '/ja/' || route.startsWith('/ja/')) return 'ja'
+  return 'en'
+}
+
+function routeWithoutLocale(route: string): string {
+  const locale = routeLocale(route)
+  if (locale === 'en') return route
+
+  const stripped = route.slice(locale.length + 1)
+  return stripped === '' ? '/' : stripped
+}
+
+function routeWithLocale(contentRoute: string, locale: SiteLocale): string {
+  if (locale === 'en') return contentRoute
+  return contentRoute === '/' ? `/${locale}/` : `/${locale}${contentRoute}`
+}
+
+function localeOpenGraphTag(locale: SiteLocale) {
+  return locale === 'zh' ? 'zh_CN' : locale === 'ja' ? 'ja_JP' : 'en_US'
+}
+
 function hasLink(
   head: HeadConfig[],
   rel: string,
@@ -69,7 +94,7 @@ export default defineConfig({
     }
   },
   transformPageData(pageData) {
-    if (/^(zh\/)?guide\/config\//.test(pageData.relativePath)) {
+    if (/^((zh|ja)\/)?guide\/config\//.test(pageData.relativePath)) {
       pageData.frontmatter.pageClass = 'clash-config-page'
       if (!pageData.relativePath.endsWith('/best-practice.md')) {
         pageData.frontmatter.aside = false
@@ -97,20 +122,23 @@ export default defineConfig({
     }
 
     const route = routeFromRelativePath(pageData.relativePath)
-    const isChinese = route.startsWith('/zh/')
-    const englishRoute = isChinese ? route.slice('/zh'.length) : route
-    const chineseRoute = isChinese
-      ? route
-      : route === '/'
-        ? '/zh/'
-        : `/zh${route}`
+    const pageLocale = routeLocale(route)
+    const isChinese = pageLocale === 'zh'
+    const contentRoute = routeWithoutLocale(route)
+    const routeInLocale = (locale: SiteLocale) => routeWithLocale(contentRoute, locale)
+    const englishRoute = contentRoute
     const canonicalUrl = `${siteOrigin}${route}`
     const englishUrl = `${siteOrigin}${englishRoute}`
-    const chineseUrl = `${siteOrigin}${chineseRoute}`
-    const socialImage = isChinese ? `${siteOrigin}/og-clash-zh.png` : `${siteOrigin}/og-clash-en.png`
+    const chineseUrl = `${siteOrigin}${routeInLocale('zh')}`
+    const japaneseUrl = `${siteOrigin}${routeInLocale('ja')}`
+    // There is no Japanese social image yet, so Japanese pages reuse the
+    // English artwork instead of pointing at a file that does not exist.
+    const socialImage = `${siteOrigin}/og-clash-${isChinese ? 'zh' : 'en'}.png`
     const socialImageAlt = isChinese
       ? 'Clash 官方网站：还是原来的配置，还是熟悉的规则。Clash 原生运行在 Apple TV、Mac、iPad 与 iPhone 上'
-      : 'Clash Official Site: Same profiles. Same rules. Clash running natively on Apple TV, Mac, iPad, and iPhone'
+      : pageLocale === 'ja'
+        ? 'Clash 公式サイト：いつもの構成、いつものルール。Clash は Apple TV、Mac、iPad、iPhone でネイティブに動作します'
+        : 'Clash Official Site: Same profiles. Same rules. Clash running natively on Apple TV, Mac, iPad, and iPhone'
     const openGraphType = englishRoute.startsWith('/guide/')
       ? 'article'
       : 'website'
@@ -130,14 +158,16 @@ export default defineConfig({
         'meta',
         {
           property: 'og:locale',
-          content: isChinese ? 'zh_CN' : 'en_US'
+          content: localeOpenGraphTag(pageLocale)
         }
       ],
       [
         'meta',
         {
+          // VitePress keeps only one meta per property, so name the other
+          // primary language rather than repeating og:locale:alternate.
           property: 'og:locale:alternate',
-          content: isChinese ? 'en_US' : 'zh_CN'
+          content: localeOpenGraphTag(pageLocale === 'en' ? 'zh' : 'en')
         }
       ],
       ['meta', { property: 'og:image', content: socialImage }],
@@ -160,18 +190,17 @@ export default defineConfig({
         JSON.stringify(rewriteSiteUrls(pageData.frontmatter.jsonLd))
       ])
     }
-    if (route !== '/' && route !== '/zh/') {
-      const routeParts = route.split('/').filter(Boolean)
-      const contentParts = isChinese ? routeParts.slice(1) : routeParts
+    if (contentRoute !== '/') {
+      const contentParts = contentRoute.split('/').filter(Boolean)
       const breadcrumbItems: Array<Record<string, unknown>> = [
         {
           '@type': 'ListItem',
           position: 1,
-          name: isChinese ? '首页' : 'Home',
-          item: `${siteOrigin}${isChinese ? '/zh/' : '/'}`
+          name: isChinese ? '首页' : pageLocale === 'ja' ? 'ホーム' : 'Home',
+          item: `${siteOrigin}${routeWithLocale('/', pageLocale)}`
         }
       ]
-      let accumulatedRoute = isChinese ? '/zh' : ''
+      let accumulatedRoute = pageLocale === 'en' ? '' : `/${pageLocale}`
 
       contentParts.forEach((part, index) => {
         accumulatedRoute += `/${part}`
@@ -187,16 +216,22 @@ export default defineConfig({
           : part === 'guide'
             ? isChinese
               ? '使用指南'
-              : 'Guide'
+              : pageLocale === 'ja'
+                ? 'ガイド'
+                : 'Guide'
             : part === 'compatibility'
               ? isChinese
                 ? '兼容性说明'
-                : 'Compatibility'
+                : pageLocale === 'ja'
+                  ? '互換性'
+                  : 'Compatibility'
               : part === 'platforms'
                 ? isChinese
                   ? '平台'
-                  : 'Platforms'
-              : part
+                  : pageLocale === 'ja'
+                    ? 'プラットフォーム'
+                    : 'Platforms'
+                : part
         const itemRoute =
           part === 'guide' ? `${accumulatedRoute}/` : accumulatedRoute
 
@@ -239,6 +274,16 @@ export default defineConfig({
           rel: 'alternate',
           hreflang: 'zh-CN',
           href: chineseUrl
+        }
+      ])
+    }
+    if (!hasLink(head, 'alternate', 'ja-JP')) {
+      tags.push([
+        'link',
+        {
+          rel: 'alternate',
+          hreflang: 'ja-JP',
+          href: japaneseUrl
         }
       ])
     }
@@ -668,6 +713,184 @@ export default defineConfig({
           copyright: 'Copyright © 2026 The Clash Team'
         }
       }
+    },
+    ja: {
+      label: '日本語',
+      lang: 'ja-JP',
+      link: '/ja/',
+      description:
+        'App Store の Clash 公式版。Apple ネイティブのルールベースプロキシで、全機能オープンソース、完全無料。',
+      themeConfig: {
+        darkModeSwitchLabel: '外観',
+        lightModeSwitchTitle: 'ライトモードに切り替え',
+        darkModeSwitchTitle: 'ダークモードに切り替え',
+        skipToContentLabel: '本文へ移動',
+        navMenuLabel: 'メインナビゲーション',
+        mobileMenuLabel: 'メニュー',
+        nav: [
+          { text: 'iOS', link: '/ja/platforms/ios' },
+          { text: 'macOS', link: '/ja/platforms/macos' },
+          { text: 'tvOS', link: '/ja/platforms/tvos' },
+          {
+            text: 'ガイド',
+            link: '/ja/guide/',
+            activeMatch: '^/ja/guide/'
+          },
+          { text: 'プライバシー', link: '/ja/privacy' },
+          { text: '利用規約', link: '/ja/terms' },
+          {
+            text: 'コミュニティ',
+            items: [
+              {
+                text: 'Telegram・公式チャンネル',
+                link: 'https://t.me/clashbyclash'
+              },
+              {
+                text: 'Telegram・公式グループ',
+                link: 'https://t.me/+t__WNRvjUbk3M2Nl'
+              },
+              {
+                text: 'X・Clash',
+                link: 'https://x.com/ClashbyClash'
+              },
+              {
+                text: 'GitHub・Clash アプリ',
+                link: 'https://github.com/ProjectClash/Clash-Client'
+              },
+              {
+                text: 'GitHub・Clash Core',
+                link: 'https://github.com/ProjectClash/Clash'
+              }
+            ]
+          }
+        ],
+        sidebar: {
+          '/ja/guide/': [
+            {
+              text: 'ガイド',
+              items: [
+                { text: 'はじめに', link: '/ja/guide/' },
+                { text: '日常の使い方', link: '/ja/guide/everyday-use' },
+                {
+                  text: 'デバイス別ガイド',
+                  collapsed: true,
+                  items: [
+                    { text: 'iPhone・iPad', link: '/ja/guide/ios' },
+                    { text: 'Mac', link: '/ja/guide/macos' },
+                    { text: 'Apple TV', link: '/ja/guide/tvos' }
+                  ]
+                },
+                { text: 'モジュールとHTTPS復号', link: '/ja/guide/modules' },
+                { text: 'プロキシチェーン', link: '/ja/guide/proxy-chain' },
+                { text: 'UDPフォールバック', link: '/ja/guide/udp-fallback' },
+                { text: 'clash-cli（コマンドライン）', link: '/ja/guide/clash-cli' },
+                { text: 'プロバイダのワンタップ取り込み', link: '/ja/guide/install-links' },
+                {
+                  text: '構成のベストプラクティス',
+                  link: '/ja/guide/config/best-practice'
+                },
+                {
+                  text: '構成リファレンス',
+                  link: '/ja/guide/config/',
+                  collapsed: true,
+                  items: [
+                    { text: '一般構成', link: '/ja/guide/config/general' },
+                    { text: 'DNS', link: '/ja/guide/config/dns' },
+                    { text: 'ドメインスニッフィング', link: '/ja/guide/config/sniffer' },
+                    { text: 'インバウンド', link: '/ja/guide/config/inbounds', collapsed: true, items: [{ text: 'TUN', link: '/ja/guide/config/inbound' }] },
+                    { text: 'アウトバウンドプロキシ', link: '/ja/guide/config/proxies', collapsed: true, items: [
+                      { text: 'TLSと証明書', link: '/ja/guide/config/outbound/tls' },
+                      { text: 'トランスポート', link: '/ja/guide/config/outbound/transport' },
+                      { text: 'dialer-proxy', link: '/ja/guide/config/outbound/dialer-proxy' },
+                      { text: '組み込みアウトバウンド', link: '/ja/guide/config/outbound/built-in' },
+                      { text: 'HTTP / HTTPS', link: '/ja/guide/config/outbound/http' },
+                      { text: 'SOCKS5', link: '/ja/guide/config/outbound/socks5' },
+                      { text: 'Shadowsocks', link: '/ja/guide/config/outbound/ss' },
+                      { text: 'ShadowsocksR', link: '/ja/guide/config/outbound/ssr' },
+                      { text: 'Snell', link: '/ja/guide/config/outbound/snell' },
+                      { text: 'VMess', link: '/ja/guide/config/outbound/vmess' },
+                      { text: 'VLESS', link: '/ja/guide/config/outbound/vless' },
+                      { text: 'Trojan', link: '/ja/guide/config/outbound/trojan' },
+                      { text: 'AnyTLS', link: '/ja/guide/config/outbound/anytls' },
+                      { text: 'Mieru', link: '/ja/guide/config/outbound/mieru' },
+                      { text: 'Sudoku', link: '/ja/guide/config/outbound/sudoku' },
+                      { text: 'Hysteria', link: '/ja/guide/config/outbound/hysteria' },
+                      { text: 'Hysteria2', link: '/ja/guide/config/outbound/hysteria2' },
+                      { text: 'TUIC', link: '/ja/guide/config/outbound/tuic' },
+                      { text: 'ShadowQUIC', link: '/ja/guide/config/outbound/shadowquic' },
+                      { text: 'GOST Relay', link: '/ja/guide/config/outbound/gost-relay' },
+                      { text: 'WireGuard', link: '/ja/guide/config/outbound/wireguard' },
+                      { text: 'Tailscale', link: '/ja/guide/config/outbound/tailscale' },
+                      { text: 'ZeroTier', link: '/ja/guide/config/outbound/zerotier' },
+                      { text: 'EasyTier（macOS）', link: '/ja/guide/config/outbound/easytier' },
+                      { text: 'SSH', link: '/ja/guide/config/outbound/ssh' },
+                      { text: 'MASQUE', link: '/ja/guide/config/outbound/masque' },
+                      { text: 'TrustTunnel', link: '/ja/guide/config/outbound/trusttunnel' },
+                      { text: 'OpenVPN', link: '/ja/guide/config/outbound/openvpn' }
+                    ] },
+                    { text: 'プロキシプロバイダ', link: '/ja/guide/config/proxy-providers' },
+                    { text: 'プロキシグループ', link: '/ja/guide/config/proxy-groups' },
+                    { text: 'ルーティングルール', link: '/ja/guide/config/rules' },
+                    { text: 'ルールプロバイダ', link: '/ja/guide/config/rule-providers' },
+                    { text: 'サブルール', link: '/ja/guide/config/sub-rules' },
+                    { text: 'トンネル', link: '/ja/guide/config/tunnels' },
+                    { text: 'NTP', link: '/ja/guide/config/ntp' },
+                    { text: '実験的な構成', link: '/ja/guide/config/experimental' }
+                  ]
+                },
+                {
+                  text: '構成の補足',
+                  collapsed: true,
+                  items: [
+                    { text: 'デバイスによる違い', link: '/ja/guide/config/apple-platforms' },
+                    { text: 'セキュリティ', link: '/ja/guide/config/security' }
+                  ]
+                },
+                {
+                  text: '互換性',
+                  link: '/ja/guide/compatibility',
+                  collapsed: true,
+                  items: [
+                    { text: 'mihomo', link: '/ja/guide/compatibility/mihomo' },
+                    { text: 'sing-box', link: '/ja/guide/compatibility/sing-box' },
+                    { text: 'Surge', link: '/ja/guide/compatibility/surge' },
+                    { text: 'Quantumult X', link: '/ja/guide/compatibility/quantumult-x' },
+                    { text: 'Shadowrocket', link: '/ja/guide/compatibility/shadowrocket' },
+                    { text: 'Stash', link: '/ja/guide/compatibility/stash' },
+                    { text: 'Loon', link: '/ja/guide/compatibility/loon' }
+                  ]
+                },
+                { text: '対応プロトコル', link: '/ja/guide/protocols' },
+                { text: 'プライバシーモデル', link: '/ja/guide/privacy-model' }
+              ]
+            }
+          ]
+        },
+        outline: {
+          level: [2, 3],
+          label: 'このページの内容'
+        },
+        lastUpdated: {
+          text: '最終更新',
+          formatOptions: {
+            dateStyle: 'long'
+          }
+        },
+        editLink: {
+          pattern: 'https://github.com/ProjectClash/clash.md/edit/main/docs/:path',
+          text: 'GitHubでこのページを編集'
+        },
+        docFooter: {
+          prev: '前へ',
+          next: '次へ'
+        },
+        sidebarMenuLabel: 'メニュー',
+        returnToTopLabel: 'トップへ戻る',
+        langMenuLabel: '言語を切り替え',
+        footer: {
+          copyright: 'Copyright © 2026 The Clash Team'
+        }
+      }
     }
   },
   themeConfig: {
@@ -708,6 +931,29 @@ export default defineConfig({
                   navigateDownKeyAriaLabel: '下箭头',
                   closeText: '关闭',
                   closeKeyAriaLabel: 'Esc 键'
+                }
+              }
+            }
+          },
+          ja: {
+            translations: {
+              button: {
+                buttonText: '検索',
+                buttonAriaLabel: '検索'
+              },
+              modal: {
+                displayDetails: '詳細リストを表示',
+                resetButtonTitle: '検索をクリア',
+                backButtonTitle: '検索を閉じる',
+                noResultsText: '該当する結果が見つかりません',
+                footer: {
+                  selectText: '開く',
+                  selectKeyAriaLabel: 'Enterキー',
+                  navigateText: '移動',
+                  navigateUpKeyAriaLabel: '上矢印キー',
+                  navigateDownKeyAriaLabel: '下矢印キー',
+                  closeText: '閉じる',
+                  closeKeyAriaLabel: 'Escキー'
                 }
               }
             }

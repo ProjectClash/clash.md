@@ -5,17 +5,35 @@ import ClashMascot from './ClashMascot.vue'
 
 const { lang } = useData()
 const isZh = computed(() => lang.value.startsWith('zh'))
-const guideLink = computed(() => withBase(isZh.value ? '/zh/guide/' : '/guide/'))
+const isJa = computed(() => lang.value.startsWith('ja'))
+const guideLink = computed(() =>
+  withBase(isZh.value ? '/zh/guide/' : isJa.value ? '/ja/guide/' : '/guide/')
+)
+const title = computed(() =>
+  isZh.value
+    ? '先看文档，少走弯路。'
+    : isJa.value
+      ? '先にガイドを読めば、回り道が減ります。'
+      : 'A little guidance goes a long way.'
+)
+const summary = computed(() =>
+  isZh.value
+    ? '从第一次连接，到把 Clash 用顺手。'
+    : isJa.value
+      ? '最初の接続から、Clash を自分のものにするまで。'
+      : 'From your first connection to making Clash your own.'
+)
+const linkText = computed(() =>
+  isZh.value ? '打开使用指南' : isJa.value ? 'ガイドを開く' : 'Open the guide'
+)
 </script>
 
 <template>
   <section class="clash-guide-invite" aria-labelledby="clash-guide-invite-title">
     <div class="clash-guide-invite__copy">
-      <h2 id="clash-guide-invite-title">
-        {{ isZh ? '先看文档，少走弯路。' : 'A little guidance goes a long way.' }}
-      </h2>
-      <p>{{ isZh ? '从第一次连接，到把 Clash 用顺手。' : 'From your first connection to making Clash your own.' }}</p>
-      <a :href="guideLink">{{ isZh ? '打开使用指南' : 'Open the guide' }} <span aria-hidden="true">→</span></a>
+      <h2 id="clash-guide-invite-title">{{ title }}</h2>
+      <p>{{ summary }}</p>
+      <a :href="guideLink">{{ linkText }} <span aria-hidden="true">→</span></a>
     </div>
     <ClashMascot pose="welcome" />
   </section>

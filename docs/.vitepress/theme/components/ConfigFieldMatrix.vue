@@ -8,7 +8,7 @@ const reviewedFields = new Map(fieldAudit.fields.map((field) => [field.path, fie
 
 const tunFields = new Map(tunAudit.fields.map((field) => [field.path, field]))
 
-type Locale = 'en' | 'zh'
+type Locale = 'en' | 'zh' | 'ja'
 type Platform = 'all' | 'ios' | 'macos' | 'tvos'
 type Status = 'supported' | 'limited' | 'advanced' | 'unsupported' | 'na'
 
@@ -31,10 +31,18 @@ const copy = {
     search: '搜索配置字段', platform: '平台', status: '状态', all: '全部',
     field: '字段', type: '类型', notes: '平台说明', shown: '个字段', empty: '没有匹配的字段。',
     supported: '支持', limited: '受管理 / 有限制', advanced: '高级功能', unsupported: '不支持', na: '不适用'
+  },
+  ja: {
+    search: '構成フィールドを検索', platform: 'プラットフォーム', status: '状態', all: 'すべて',
+    field: 'フィールド', type: '型', notes: 'プラットフォームの補足', shown: '件のフィールド', empty: '該当するフィールドはありません。',
+    supported: '対応', limited: '管理下／一部制限', advanced: '詳細設定', unsupported: '非対応', na: '対象外'
   }
 } as const
 
 const t = computed(() => copy[props.lang])
+const localePrefix = computed(() =>
+  props.lang === 'zh' ? '/zh' : props.lang === 'ja' ? '/ja' : ''
+)
 const fields = computed(() => snapshot.fields.filter((field) => !props.category || field.category === props.category))
 const filtered = computed(() => {
   const needle = query.value.trim().toLowerCase()
@@ -51,15 +59,18 @@ const filtered = computed(() => {
 
 const statusText = (value: Status) => t.value[value]
 const fieldTypeText = (value: string) => {
-  if (value === 'bool') return props.lang === 'zh' ? '布尔值' : 'Boolean'
-  if (/^(u?int)(32|64)?$/.test(value)) return props.lang === 'zh' ? '整数' : 'Integer'
-  if (value.startsWith('[]')) return props.lang === 'zh' ? '列表' : 'List'
-  if (value.includes('map') || value.includes('OrderedMap')) return props.lang === 'zh' ? '映射' : 'Mapping'
-  return props.lang === 'zh' ? '字符串' : 'String'
+  if (value === 'bool') return props.lang === 'zh' ? '布尔值' : props.lang === 'ja' ? 'ブール値' : 'Boolean'
+  if (/^(u?int)(32|64)?$/.test(value)) return props.lang === 'zh' ? '整数' : props.lang === 'ja' ? '整数' : 'Integer'
+  if (value.startsWith('[]')) return props.lang === 'zh' ? '列表' : props.lang === 'ja' ? 'リスト' : 'List'
+  if (value.includes('map') || value.includes('OrderedMap')) return props.lang === 'zh' ? '映射' : props.lang === 'ja' ? 'マップ' : 'Mapping'
+  return props.lang === 'zh' ? '字符串' : props.lang === 'ja' ? '文字列' : 'String'
 }
 const noteText = (field: typeof snapshot.fields[number]) => {
   const reviewed = reviewedFields.get(field.path)
-  return reviewed ? reviewed[props.lang] : ''
+  if (!reviewed) return ''
+  // Platform notes are added language by language; fall back to English so a
+  // missing note never renders as an empty cell.
+  return reviewed[props.lang] ?? reviewed.en ?? ''
 }
 
 </script>
@@ -94,6 +105,7 @@ const noteText = (field: typeof snapshot.fields[number]) => {
     </div>
     <p v-if="!category || category === 'inbound'">
       <template v-if="lang === 'zh'">部分 TUN 设置随版本变化。<a href="/zh/guide/config/inbound#scope">查看 TUN 使用说明</a>。</template>
+      <template v-else-if="lang === 'ja'">TUN の一部設定はバージョンによって変わります。<a :href="`${localePrefix}/guide/config/inbound#scope`">TUN の使い方を見る</a>。</template>
       <template v-else>Some TUN settings vary by version. <a href="/guide/config/inbound#scope">TUN guide and version notes</a>.</template>
     </p>
     <p class="config-matrix__count" aria-live="polite">{{ filtered.length }} {{ t.shown }}</p>
@@ -108,7 +120,7 @@ const noteText = (field: typeof snapshot.fields[number]) => {
               <span class="config-status" :class="`config-status--${field[key].status}`">{{ statusText(field[key].status as Status) }}</span>
             </td>
             <td>
-              <a v-if="tunFields.has(field.path)" :href="`${lang === 'zh' ? '/zh' : ''}/guide/config/inbound#fields`">{{ lang === 'zh' ? '查看 TUN 使用说明' : 'See TUN field guide' }}</a>
+              <a v-if="tunFields.has(field.path)" :href="`${localePrefix}/guide/config/inbound#fields`">{{ lang === 'zh' ? '查看 TUN 使用说明' : lang === 'ja' ? 'TUN のフィールド解説を見る' : 'See TUN field guide' }}</a>
               <template v-else>{{ noteText(field) }}</template>
             </td>
           </tr>

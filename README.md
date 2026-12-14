@@ -51,6 +51,7 @@ git config core.hooksPath scripts/hooks
 - `docs/guide/` — product documentation
 - `docs/privacy.md` — canonical Privacy Policy
 - `docs/terms.md` — canonical supplementary Terms of Use
+- `docs/zh/`, `docs/ja/` — Chinese and Japanese pages, mirroring the English tree
 
 ## Product screenshots
 
@@ -64,7 +65,8 @@ variables; the script exits with an error if either is unset:
 - `HAKO_STORE_ASSETS`: the directory with the Apple product bezels and the
   original tvOS screenshots.
 
-English pages use `en-US` screenshots and Chinese pages use `zh-Hans`.
+English pages use `en-US` screenshots and Chinese pages use `zh-Hans`. Japanese
+pages use the `en-US` screenshots, because there is no Japanese capture set yet.
 The iPhone, iPad, and Mac galleries show Home, Profiles, Proxies, Rules, and Utilities.
 The tvOS gallery omits the legacy About capture, which contains retired branding.
 WebP outputs are generated at display-appropriate sizes; the original captures
