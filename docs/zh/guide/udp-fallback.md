@@ -1,0 +1,63 @@
+---
+title: UDP 兜底怎么选
+description: 节点不支持 UDP 时，网页和 App 的一部分流量会绕过代理，带着你自己的 IP 出去。打开 UDP 兜底，选一档就堵上。
+keywords:
+  - Clash UDP 兜底
+  - QUIC 泄漏
+  - 拒绝 QUIC
+  - IP 泄漏
+  - 节点不支持 UDP
+---
+
+# UDP 兜底怎么选
+
+节点不支持 UDP 时，一部分流量会绕过代理，带着你自己的 IP 出去。
+UDP 兜底就是用来堵这个口子的。它默认关着，要你自己打开。
+
+::: info 要求
+iPhone、iPad 和 Mac 上的 Clash。Apple TV 上没有这一项。
+:::
+
+## 什么时候会漏
+
+只有你选的节点不支持 UDP 时才会漏：
+
+- HTTP、HTTPS 节点：一律不支持。
+- Shadowsocks、VMess、Trojan 这类节点：没打开 UDP 的不支持。点开节点详情，看 UDP 那一项开没开。
+
+这时网页和 App 用的 QUIC 会绕过代理直连。
+我们看过一次真机日志：漏出去的 UDP 八成多是 443 端口的 QUIC。
+
+Hysteria2、TUIC 和打开了 UDP 的节点不会漏，UDP 兜底对它们也不起作用。
+
+## 怎么看出来
+
+有下面任何一种情况，多半就是漏了：
+
+- 首页的「出口 IP」偶尔显示你自己的地址，手动刷新又对了。
+- 日志里出现 UDP 开头、以 `doesn't match any rule using DIRECT` 结尾的行，比如：
+
+```text
+[UDP] 192.0.2.10:52814 --> www.example.com:443 doesn't match any rule using DIRECT
+```
+
+## 选哪一档
+
+| 选项 | 结果 |
+|---|---|
+| **拒绝 QUIC** | 大多数人选这个。网页和 App 会自动改走代理，电话、FaceTime、游戏不受影响。 |
+| 拒绝 443 与 80 上的 QUIC | 和上一档一样，再多堵一个少见的端口。 |
+| 拒绝全部落到兜底的 UDP | 一点都不漏。但节点不支持 UDP 时，电话和游戏会不通。 |
+| 关闭 | 默认。按你的配置原样跑。 |
+
+## 在哪设
+
+- **iPhone、iPad**：更多 › 客户端设置 › UDP 兜底。
+- **Mac**：点菜单栏里的「设置…」（⌘,）进入「更多」，再点客户端设置 › UDP 兜底。
+- **Apple TV**：没有这一项。
+
+选好就生效，所有配置都会用这一档。
+
+## 最省事的办法
+
+换一个支持 UDP 的节点，比如 Hysteria2、TUIC，或者打开了 UDP 的节点，问题自然就没了。

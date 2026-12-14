@@ -1,0 +1,63 @@
+---
+title: Choosing a UDP Fallback setting
+description: When your node can't carry UDP, some web and app traffic skips the proxy and goes out with your own IP. Turn on UDP Fallback and pick one setting to stop it.
+keywords:
+  - Clash UDP Fallback
+  - QUIC leak
+  - Reject QUIC
+  - IP leak
+  - node without UDP
+---
+
+# Choosing a UDP Fallback setting
+
+When your node can't carry UDP, some traffic skips the proxy and goes out with your own IP.
+UDP Fallback closes that gap. It's off by default, so you turn it on yourself.
+
+::: info Requirements
+Clash on iPhone, iPad, and Mac. Apple TV doesn't have this setting.
+:::
+
+## When it leaks
+
+It only leaks when the node you picked can't carry UDP:
+
+- HTTP and HTTPS nodes: never can.
+- Shadowsocks, VMess, Trojan, and similar nodes: can't unless UDP is turned on. Open the node's details and check the UDP row.
+
+When that happens, the QUIC traffic that web pages and apps use goes straight out instead of through the proxy.
+In one log we looked at from a real device, more than 80% of the leaked UDP was QUIC on port 443.
+
+Hysteria2, TUIC, and nodes with UDP on don't leak, and UDP Fallback doesn't touch them.
+
+## How to tell
+
+Either of these means you're probably leaking:
+
+- The **External IP** card on the home screen sometimes shows your own address, then shows the right one after you refresh it.
+- Your logs have UDP lines that end in `doesn't match any rule using DIRECT`, like this:
+
+```text
+[UDP] 192.0.2.10:52814 --> www.example.com:443 doesn't match any rule using DIRECT
+```
+
+## Which setting to pick
+
+| Setting | What you get |
+|---|---|
+| **Reject QUIC** | The one most people want. Web pages and apps switch to the proxy on their own; calls, FaceTime, and games keep working. |
+| Reject QUIC on 443 and 80 | Same as above, and also covers a rarely used port. |
+| Reject all fallthrough UDP | Nothing leaks. But when your node can't carry UDP, calls and games won't connect. |
+| Off | The default. Your configuration runs as written. |
+
+## Where to find it
+
+- **iPhone and iPad**: More › Client Settings › UDP Fallback.
+- **Mac**: choose **Settings…** (⌘,) in the menu bar menu to open More, then Client Settings › UDP Fallback.
+- **Apple TV**: not available.
+
+Your pick takes effect right away and applies to all your profiles.
+
+## The easiest fix
+
+Switch to a node that carries UDP, such as Hysteria2, TUIC, or any node with UDP on, and the leak goes away on its own.
