@@ -12,7 +12,8 @@ keywords:
 # Choosing a UDP Fallback setting
 
 When your node can't carry UDP, some traffic skips the proxy and goes out with your own IP.
-UDP Fallback closes that gap. It's off by default, so you turn it on yourself.
+Watch out on sites like ChatGPT and Claude: they use QUIC, so they may see your real IP.
+Clash's UDP Fallback closes that gap. It's off by default, so you turn it on yourself.
 
 ::: info Requirements
 Clash on iPhone, iPad, and Mac. Apple TV doesn't have this setting.

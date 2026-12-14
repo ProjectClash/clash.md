@@ -12,7 +12,8 @@ keywords:
 # UDP 兜底怎么选
 
 节点不支持 UDP 时，一部分流量会绕过代理，带着你自己的 IP 出去。
-UDP 兜底就是用来堵这个口子的。它默认关着，要你自己打开。
+打开 ChatGPT、Claude 这类网站时尤其要当心：它们会用到 QUIC，对方可能看到你的真实 IP。
+Clash 的 UDP 兜底就是用来堵这个口子的。它默认关着，要你自己打开。
 
 ::: info 要求
 iPhone、iPad 和 Mac 上的 Clash。Apple TV 上没有这一项。
