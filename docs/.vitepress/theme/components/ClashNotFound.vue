@@ -5,8 +5,36 @@ import ClashMascot from './ClashMascot.vue'
 
 const route = useRoute()
 const isZh = computed(() => route.path.startsWith(withBase('/zh/')))
-const homeLink = computed(() => withBase(isZh.value ? '/zh/' : '/'))
-const guideLink = computed(() => withBase(isZh.value ? '/zh/guide/' : '/guide/'))
+const isJa = computed(() => route.path.startsWith(withBase('/ja/')))
+const homeLink = computed(() =>
+  withBase(isZh.value ? '/zh/' : isJa.value ? '/ja/' : '/')
+)
+const guideLink = computed(() =>
+  withBase(isZh.value ? '/zh/guide/' : isJa.value ? '/ja/guide/' : '/guide/')
+)
+const title = computed(() =>
+  isZh.value
+    ? '这条路，走不通。'
+    : isJa.value
+      ? 'この道は行き止まりです。'
+      : 'This route is a dead end.'
+)
+const summary = computed(() =>
+  isZh.value
+    ? '页面可能搬家了。跟我回文档看看。'
+    : isJa.value
+      ? 'ページが引っ越したのかもしれません。ガイドに戻りましょう。'
+      : 'This page may have moved. Let’s get you back to the docs.'
+)
+const navLabel = computed(() =>
+  isZh.value ? '继续浏览' : isJa.value ? '続けて見る' : 'Keep exploring'
+)
+const guideText = computed(() =>
+  isZh.value ? '打开使用指南' : isJa.value ? 'ガイドを開く' : 'Open the guide'
+)
+const homeText = computed(() =>
+  isZh.value ? '返回首页' : isJa.value ? 'ホームへ戻る' : 'Back to home'
+)
 </script>
 
 <template>
@@ -14,11 +42,11 @@ const guideLink = computed(() => withBase(isZh.value ? '/zh/guide/' : '/guide/')
     <ClashMascot pose="lost" />
     <div class="clash-not-found__copy">
       <p class="clash-not-found__code">404</p>
-      <h1>{{ isZh ? '这条路，走不通。' : 'This route is a dead end.' }}</h1>
-      <p>{{ isZh ? '页面可能搬家了。跟我回文档看看。' : 'This page may have moved. Let’s get you back to the docs.' }}</p>
-      <nav :aria-label="isZh ? '继续浏览' : 'Keep exploring'">
-        <a :href="guideLink">{{ isZh ? '打开使用指南' : 'Open the guide' }} <span aria-hidden="true">→</span></a>
-        <a class="clash-not-found__home" :href="homeLink">{{ isZh ? '返回首页' : 'Back to home' }}</a>
+      <h1>{{ title }}</h1>
+      <p>{{ summary }}</p>
+      <nav :aria-label="navLabel">
+        <a :href="guideLink">{{ guideText }} <span aria-hidden="true">→</span></a>
+        <a class="clash-not-found__home" :href="homeLink">{{ homeText }}</a>
       </nav>
     </div>
   </main>

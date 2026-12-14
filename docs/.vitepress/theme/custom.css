@@ -972,28 +972,34 @@ button:focus-visible {
   letter-spacing: -0.045em;
 }
 
-:lang(zh) .product-hero h1 {
+:lang(zh) .product-hero h1,
+:lang(ja) .product-hero h1 {
   gap: 0.12em;
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
 :lang(zh) .open-source-proof h2,
-:lang(zh) .platform-stage-heading h2 {
+:lang(ja) .open-source-proof h2,
+:lang(zh) .platform-stage-heading h2,
+:lang(ja) .platform-stage-heading h2 {
   line-height: 1.14;
   letter-spacing: -0.028em;
 }
 
-:lang(zh) .platform-stage-heading h2 {
+:lang(zh) .platform-stage-heading h2,
+:lang(ja) .platform-stage-heading h2 {
   white-space: nowrap;
 }
 
-:lang(zh) .platform-preview-copy h3 {
+:lang(zh) .platform-preview-copy h3,
+:lang(ja) .platform-preview-copy h3 {
   line-height: 1.18;
   letter-spacing: -0.02em;
 }
 
-:lang(zh) .clash-product-lockup h1 {
+:lang(zh) .clash-product-lockup h1,
+:lang(ja) .clash-product-lockup h1 {
   line-height: 1.12;
   letter-spacing: -0.028em;
 }
@@ -1153,7 +1159,8 @@ button:focus-visible {
     font-size: clamp(44px, 13vw, 58px);
   }
 
-  :lang(zh) .product-hero h1 {
+  :lang(zh) .product-hero h1,
+  :lang(ja) .product-hero h1 {
     gap: 0.14em;
     font-size: clamp(32px, 10vw, 44px);
   }
@@ -1218,7 +1225,8 @@ button:focus-visible {
     font-size: 40px;
   }
 
-  :lang(zh) .platform-stage-heading h2 {
+  :lang(zh) .platform-stage-heading h2,
+  :lang(ja) .platform-stage-heading h2 {
     font-size: clamp(22px, 7vw, 34px);
   }
 
@@ -1857,14 +1865,17 @@ button:focus-visible {
   letter-spacing: -0.05em;
 }
 
-:lang(zh) .platform-detail-hero h1 {
+:lang(zh) .platform-detail-hero h1,
+:lang(ja) .platform-detail-hero h1 {
   gap: 0.14em;
   line-height: 1.1;
   letter-spacing: -0.026em;
 }
 
 :lang(zh) .platform-detail-heading h2,
-:lang(zh) .platform-privacy-callout h2 {
+:lang(ja) .platform-detail-heading h2,
+:lang(zh) .platform-privacy-callout h2,
+:lang(ja) .platform-privacy-callout h2 {
   line-height: 1.15;
   letter-spacing: -0.026em;
   white-space: nowrap;
@@ -2123,7 +2134,8 @@ button:focus-visible {
     font-size: clamp(44px, 13vw, 58px);
   }
 
-  :lang(zh) .platform-detail-hero h1 {
+  :lang(zh) .platform-detail-hero h1,
+  :lang(ja) .platform-detail-hero h1 {
     gap: 0.14em;
     font-size: clamp(32px, 10vw, 44px);
   }
@@ -2185,7 +2197,9 @@ button:focus-visible {
   }
 
   :lang(zh) .platform-detail-heading h2,
-  :lang(zh) .platform-privacy-callout h2 {
+  :lang(ja) .platform-detail-heading h2,
+  :lang(zh) .platform-privacy-callout h2,
+  :lang(ja) .platform-privacy-callout h2 {
     font-size: clamp(16px, 5vw, 30px);
   }
 
@@ -2304,7 +2318,8 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-:lang(zh) .core-hero h1 {
+:lang(zh) .core-hero h1,
+:lang(ja) .core-hero h1 {
   font-size: clamp(52px, 5.7vw, 80px);
   letter-spacing: -0.03em;
 }
@@ -2481,7 +2496,9 @@ button:focus-visible {
 }
 
 :lang(zh) .core-section-heading h2,
-:lang(zh) .core-cta h2 {
+:lang(ja) .core-section-heading h2,
+:lang(zh) .core-cta h2,
+:lang(ja) .core-cta h2 {
   line-height: 1.18;
   letter-spacing: -0.025em;
 }
@@ -2920,7 +2937,8 @@ button:focus-visible {
   }
 
   .core-hero h1,
-  :lang(zh) .core-hero h1 {
+  :lang(zh) .core-hero h1,
+  :lang(ja) .core-hero h1 {
     font-size: clamp(36px, 11.3vw, 48px);
   }
 

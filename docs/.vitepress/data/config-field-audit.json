@@ -14,7 +14,8 @@
         "tvos": "supported"
       },
       "zh": "设置 DNS 缓存算法或容量，请使用有效的算法名和数值。",
-      "en": "Sets the DNS cache algorithm or size; use a valid algorithm name and value."
+      "en": "Sets the DNS cache algorithm or size; use a valid algorithm name and value.",
+      "ja": "DNSキャッシュのアルゴリズムか容量を設定します。有効なアルゴリズム名と値を使ってください。"
     },
     {
       "path": "dns.cache-max-size",
@@ -26,7 +27,8 @@
         "tvos": "supported"
       },
       "zh": "每个解析器最多缓存多少条应答。iPhone、iPad、Apple TV 上不写或写 0 时为 1024，macOS 与上游 mihomo 为 4096；写了其他值按所写生效。",
-      "en": "Maximum cached answers per resolver. Omitted or 0 means 1024 on iPhone, iPad, and Apple TV, and 4096 on macOS and upstream mihomo; any other value is kept."
+      "en": "Maximum cached answers per resolver. Omitted or 0 means 1024 on iPhone, iPad, and Apple TV, and 4096 on macOS and upstream mihomo; any other value is kept.",
+      "ja": "解決サーバごとにキャッシュする応答の上限です。省略か0なら、iPhone、iPad、Apple TVで1024件、macOSと上流のmihomoで4096件です。それ以外の値はそのまま使われます。"
     },
     {
       "path": "dns.default-nameserver",
@@ -38,7 +40,8 @@
         "tvos": "limited"
       },
       "zh": "设置 DNS 服务器。system/dhcp 来源会使用连接前的系统 DNS 地址；无可用地址时会过滤或补齐。",
-      "en": "Sets DNS servers. system/dhcp sources use pre-connection system DNS addresses; unavailable entries are filtered or repaired."
+      "en": "Sets DNS servers. system/dhcp sources use pre-connection system DNS addresses; unavailable entries are filtered or repaired.",
+      "ja": "DNSサーバを設定します。system/dhcpのソースは接続前のシステムDNSのアドレスを使い、使えない項目は取り除くか補います。"
     },
     {
       "path": "dns.direct-nameserver",
@@ -50,7 +53,8 @@
         "tvos": "limited"
       },
       "zh": "设置直连或回退解析器；system/dhcp 地址会替换或过滤。fallback 仅按回退条件使用。",
-      "en": "Sets direct or fallback resolvers; system/dhcp entries are replaced or filtered. Fallback is used according to its conditions."
+      "en": "Sets direct or fallback resolvers; system/dhcp entries are replaced or filtered. Fallback is used according to its conditions.",
+      "ja": "直接接続用またはフォールバックの解決サーバを設定します。system/dhcpの項目は置き換えるか取り除きます。フォールバックはその条件に従って使われます。"
     },
     {
       "path": "dns.direct-nameserver-follow-policy",
@@ -62,7 +66,8 @@
         "tvos": "supported"
       },
       "zh": "控制直连 DNS 是否跟随解析策略。",
-      "en": "Controls whether direct DNS follows resolver policies."
+      "en": "Controls whether direct DNS follows resolver policies.",
+      "ja": "直接接続のDNSが解決サーバのポリシーに従うかを制御します。"
     },
     {
       "path": "dns.enable",
@@ -74,7 +79,8 @@
         "tvos": "limited"
       },
       "zh": "Clash 连接期间保持 DNS 开启，填写 false 不会关闭。",
-      "en": "DNS stays enabled while Clash is connected; false does not disable it."
+      "en": "DNS stays enabled while Clash is connected; false does not disable it.",
+      "ja": "Clashが接続中のあいだDNSは有効なままで、falseにしても無効にはなりません。"
     },
     {
       "path": "dns.enhanced-mode",
@@ -86,7 +92,8 @@
         "tvos": "supported"
       },
       "zh": "选择 DNS 增强模式；Fake IP 相关字段在使用对应模式时生效。",
-      "en": "Selects the DNS enhancement mode; Fake IP settings apply when that mode is used."
+      "en": "Selects the DNS enhancement mode; Fake IP settings apply when that mode is used.",
+      "ja": "DNSの拡張モードを選びます。Fake IPの設定は、そのモードを使うときに適用されます。"
     },
     {
       "path": "dns.fake-ip-filter",
@@ -98,7 +105,8 @@
         "tvos": "supported"
       },
       "zh": "控制哪些目标使用或跳过 Fake IP，需配合 Fake IP 模式。",
-      "en": "Controls which destinations use or bypass Fake IP; requires Fake IP mode."
+      "en": "Controls which destinations use or bypass Fake IP; requires Fake IP mode.",
+      "ja": "どの接続先がFake IPを使うか、外すかを制御します。Fake IPモードが必要です。"
     },
     {
       "path": "dns.fake-ip-filter-mode",
@@ -110,7 +118,8 @@
         "tvos": "supported"
       },
       "zh": "控制哪些目标使用或跳过 Fake IP，需配合 Fake IP 模式。",
-      "en": "Controls which destinations use or bypass Fake IP; requires Fake IP mode."
+      "en": "Controls which destinations use or bypass Fake IP; requires Fake IP mode.",
+      "ja": "どの接続先がFake IPを使うか、外すかを制御します。Fake IPモードが必要です。"
     },
     {
       "path": "dns.fake-ip-range",
@@ -122,7 +131,8 @@
         "tvos": "supported"
       },
       "zh": "设置有效的 IPv4 Fake IP 网段，也可能用作默认隧道 IPv4 地址来源。",
-      "en": "Sets a valid IPv4 Fake IP range; it may also supply the default tunnel IPv4 address."
+      "en": "Sets a valid IPv4 Fake IP range; it may also supply the default tunnel IPv4 address.",
+      "ja": "有効なIPv4のFake IPの範囲を設定します。トンネルの既定のIPv4アドレスにも使われることがあります。"
     },
     {
       "path": "dns.fake-ip-range6",
@@ -134,7 +144,8 @@
         "tvos": "limited"
       },
       "zh": "设置 IPv6 Fake IP 网段，还需启用有效的 IPv6 设置。",
-      "en": "Sets the IPv6 Fake IP range; effective IPv6 settings must also enable it."
+      "en": "Sets the IPv6 Fake IP range; effective IPv6 settings must also enable it.",
+      "ja": "IPv6のFake IPの範囲を設定します。有効なIPv6の設定でも有効にする必要があります。"
     },
     {
       "path": "dns.fake-ip-ttl",
@@ -146,7 +157,8 @@
         "tvos": "supported"
       },
       "zh": "设置 Fake IP 响应的 TTL，在 Fake IP 模式下使用。",
-      "en": "Sets the response TTL for Fake IP mode."
+      "en": "Sets the response TTL for Fake IP mode.",
+      "ja": "Fake IPモードの応答のTTLを設定します。"
     },
     {
       "path": "dns.fallback",
@@ -158,7 +170,8 @@
         "tvos": "limited"
       },
       "zh": "设置直连或回退解析器；system/dhcp 地址会替换或过滤。fallback 仅按回退条件使用。",
-      "en": "Sets direct or fallback resolvers; system/dhcp entries are replaced or filtered. Fallback is used according to its conditions."
+      "en": "Sets direct or fallback resolvers; system/dhcp entries are replaced or filtered. Fallback is used according to its conditions.",
+      "ja": "直接接続用またはフォールバックの解決サーバを設定します。system/dhcpの項目は置き換えるか取り除きます。フォールバックはその条件に従って使われます。"
     },
     {
       "path": "dns.fallback-filter.domain",
@@ -170,7 +183,8 @@
         "tvos": "supported"
       },
       "zh": "设置 fallback 的使用条件；GeoIP/GeoSite 条件需要相应规则资源。",
-      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources."
+      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources.",
+      "ja": "フォールバックの条件を設定します。GeoIP/GeoSiteの条件には、それぞれのデータが必要です。"
     },
     {
       "path": "dns.fallback-filter.geoip",
@@ -182,7 +196,8 @@
         "tvos": "supported"
       },
       "zh": "设置 fallback 的使用条件；GeoIP/GeoSite 条件需要相应规则资源。",
-      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources."
+      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources.",
+      "ja": "フォールバックの条件を設定します。GeoIP/GeoSiteの条件には、それぞれのデータが必要です。"
     },
     {
       "path": "dns.fallback-filter.geoip-code",
@@ -194,7 +209,8 @@
         "tvos": "supported"
       },
       "zh": "设置 fallback 的使用条件；GeoIP/GeoSite 条件需要相应规则资源。",
-      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources."
+      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources.",
+      "ja": "フォールバックの条件を設定します。GeoIP/GeoSiteの条件には、それぞれのデータが必要です。"
     },
     {
       "path": "dns.fallback-filter.geosite",
@@ -206,7 +222,8 @@
         "tvos": "supported"
       },
       "zh": "设置 fallback 的使用条件；GeoIP/GeoSite 条件需要相应规则资源。",
-      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources."
+      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources.",
+      "ja": "フォールバックの条件を設定します。GeoIP/GeoSiteの条件には、それぞれのデータが必要です。"
     },
     {
       "path": "dns.fallback-filter.ipcidr",
@@ -218,7 +235,8 @@
         "tvos": "supported"
       },
       "zh": "设置 fallback 的使用条件；GeoIP/GeoSite 条件需要相应规则资源。",
-      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources."
+      "en": "Sets fallback conditions; GeoIP/GeoSite conditions require their data resources.",
+      "ja": "フォールバックの条件を設定します。GeoIP/GeoSiteの条件には、それぞれのデータが必要です。"
     },
     {
       "path": "dns.fallback-lazy-query",
@@ -230,7 +248,8 @@
         "tvos": "supported"
       },
       "zh": "控制回退 DNS 查询的调度，与节点健康检查的 lazy 不同。",
-      "en": "Controls fallback DNS query scheduling; separate from lazy node health checks."
+      "en": "Controls fallback DNS query scheduling; separate from lazy node health checks.",
+      "ja": "フォールバックのDNS照会の予定を制御します。ノードのlazyなヘルスチェックとは別です。"
     },
     {
       "path": "dns.ipv6",
@@ -242,7 +261,8 @@
         "tvos": "limited"
       },
       "zh": "会受 App 的 IP Stack 设置影响；DNS IPv6 还需全局 IPv6 开启。隧道 IPv6 接管是另一项设置。",
-      "en": "Affected by the app’s IP Stack settings; DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting."
+      "en": "Affected by the app’s IP Stack settings; DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting.",
+      "ja": "アプリのIPスタックの設定の影響を受けます。DNSのIPv6には全体のIPv6も必要です。トンネルがIPv6を捕捉するかは別の設定です。"
     },
     {
       "path": "dns.ipv6-timeout",
@@ -254,7 +274,8 @@
         "tvos": "supported"
       },
       "zh": "控制相关 DNS 查询的 IPv6 等待时间，不是 VPN 总连接超时。",
-      "en": "Controls IPv6 waiting in relevant DNS queries, not the overall VPN connection timeout."
+      "en": "Controls IPv6 waiting in relevant DNS queries, not the overall VPN connection timeout.",
+      "ja": "該当するDNS照会でIPv6を待つ時間を制御します。VPN接続全体のタイムアウトではありません。"
     },
     {
       "path": "dns.listen",
@@ -266,7 +287,8 @@
         "tvos": "advanced"
       },
       "zh": "创建 TCP/UDP DNS 监听。代理 authentication、allow-lan 和控制器 secret 不为它提供统一访问保护。",
-      "en": "Creates a TCP/UDP DNS listener. Proxy authentication, allow-lan, and controller secret do not provide shared access protection for it."
+      "en": "Creates a TCP/UDP DNS listener. Proxy authentication, allow-lan, and controller secret do not provide shared access protection for it.",
+      "ja": "TCP/UDPのDNSリスナーを作ります。プロキシの認証、allow-lan、コントローラのシークレットは、このリスナーへの共通の保護にはなりません。"
     },
     {
       "path": "dns.listen-routing-mark",
@@ -278,7 +300,8 @@
         "tvos": "unsupported"
       },
       "zh": "不生效，Apple 版本不使用此路由标记。",
-      "en": "No effect; this routing mark is not used on Apple platforms."
+      "en": "No effect; this routing mark is not used on Apple platforms.",
+      "ja": "効果はありません。このルーティングマークはAppleのプラットフォームでは使われません。"
     },
     {
       "path": "dns.nameserver",
@@ -290,7 +313,8 @@
         "tvos": "limited"
       },
       "zh": "设置 DNS 服务器。system/dhcp 来源会使用连接前的系统 DNS 地址；无可用地址时会过滤或补齐。",
-      "en": "Sets DNS servers. system/dhcp sources use pre-connection system DNS addresses; unavailable entries are filtered or repaired."
+      "en": "Sets DNS servers. system/dhcp sources use pre-connection system DNS addresses; unavailable entries are filtered or repaired.",
+      "ja": "DNSサーバを設定します。system/dhcpのソースは接続前のシステムDNSのアドレスを使い、使えない項目は取り除くか補います。"
     },
     {
       "path": "dns.nameserver-policy",
@@ -302,7 +326,8 @@
         "tvos": "limited"
       },
       "zh": "按域名选择解析器。策略中的地址也会过滤；若全部不可用，该策略可能返回名称不存在。",
-      "en": "Selects resolvers by domain. Addresses are also filtered; if none remain, that policy may return name-not-found."
+      "en": "Selects resolvers by domain. Addresses are also filtered; if none remain, that policy may return name-not-found.",
+      "ja": "ドメインごとに解決サーバを選びます。アドレスも絞り込まれ、残らなければそのポリシーは名前が見つからないエラーを返すことがあります。"
     },
     {
       "path": "dns.prefer-h3",
@@ -314,7 +339,8 @@
         "tvos": "supported"
       },
       "zh": "对支持的 DNS 连接优先使用 HTTP/3。",
-      "en": "Prefers HTTP/3 for DNS connections that support it."
+      "en": "Prefers HTTP/3 for DNS connections that support it.",
+      "ja": "対応しているDNS接続でHTTP/3を優先します。"
     },
     {
       "path": "dns.proxy-server-nameserver",
@@ -326,7 +352,8 @@
         "tvos": "limited"
       },
       "zh": "设置 DNS 服务器。system/dhcp 来源会使用连接前的系统 DNS 地址；无可用地址时会过滤或补齐。",
-      "en": "Sets DNS servers. system/dhcp sources use pre-connection system DNS addresses; unavailable entries are filtered or repaired."
+      "en": "Sets DNS servers. system/dhcp sources use pre-connection system DNS addresses; unavailable entries are filtered or repaired.",
+      "ja": "DNSサーバを設定します。system/dhcpのソースは接続前のシステムDNSのアドレスを使い、使えない項目は取り除くか補います。"
     },
     {
       "path": "dns.proxy-server-nameserver-policy",
@@ -338,7 +365,8 @@
         "tvos": "limited"
       },
       "zh": "按域名选择解析器。策略中的地址也会过滤；若全部不可用，该策略可能返回名称不存在。",
-      "en": "Selects resolvers by domain. Addresses are also filtered; if none remain, that policy may return name-not-found."
+      "en": "Selects resolvers by domain. Addresses are also filtered; if none remain, that policy may return name-not-found.",
+      "ja": "ドメインごとに解決サーバを選びます。アドレスも絞り込まれ、残らなければそのポリシーは名前が見つからないエラーを返すことがあります。"
     },
     {
       "path": "dns.respect-rules",
@@ -350,7 +378,8 @@
         "tvos": "supported"
       },
       "zh": "让相关 DNS 请求遵循分流规则；解析节点域名的 proxy-server-nameserver 不递归应用此设置。",
-      "en": "Routes relevant DNS requests by rules; proxy-server-nameserver does not recursively apply this setting."
+      "en": "Routes relevant DNS requests by rules; proxy-server-nameserver does not recursively apply this setting.",
+      "ja": "該当するDNSの要求をルールで振り分けます。proxy-server-nameserverには、この設定が再帰的には適用されません。"
     },
     {
       "path": "dns.use-hosts",
@@ -362,7 +391,8 @@
         "tvos": "supported"
       },
       "zh": "DNS 查询使用顶层 hosts 中的映射。",
-      "en": "Uses mappings from top-level hosts for DNS queries."
+      "en": "Uses mappings from top-level hosts for DNS queries.",
+      "ja": "最上位のhostsの対応表をDNSの照会に使います。"
     },
     {
       "path": "dns.use-system-hosts",
@@ -374,7 +404,8 @@
         "tvos": "supported"
       },
       "zh": "使用 Clash 进程可读取的系统 hosts；不代表可以编辑 iOS/tvOS 的系统 hosts。",
-      "en": "Uses system hosts readable by Clash; does not enable editing system hosts on iOS/tvOS."
+      "en": "Uses system hosts readable by Clash; does not enable editing system hosts on iOS/tvOS.",
+      "ja": "Clashから読めるシステムのhostsを使います。iOS/tvOSでシステムのhostsを編集できるようになるものではありません。"
     },
     {
       "path": "experimental.dialer-ip4p-convert",
@@ -386,7 +417,8 @@
         "tvos": "advanced"
       },
       "zh": "启用 IP4P 地址转换，按需使用。",
-      "en": "Enables IP4P address conversion when needed."
+      "en": "Enables IP4P address conversion when needed.",
+      "ja": "必要に応じてIP4Pのアドレス変換を有効にします。"
     },
     {
       "path": "experimental.fingerprints",
@@ -398,7 +430,8 @@
         "tvos": "unsupported"
       },
       "zh": "旧字段可以读取，但当前不产生指纹效果。",
-      "en": "The legacy field is accepted but has no fingerprint effect."
+      "en": "The legacy field is accepted but has no fingerprint effect.",
+      "ja": "従来の項目で、受け付けますがフィンガープリントとしては効果がありません。"
     },
     {
       "path": "experimental.quic-go-disable-ecn",
@@ -410,7 +443,8 @@
         "tvos": "advanced"
       },
       "zh": "关闭相关 quic-go 功能。改回 false 不会清除当前进程已设置的开关，热重载或断开重连均不保证立即恢复。与 TUN GSO 不同。",
-      "en": "Disables the relevant quic-go feature. Setting false does not clear a flag already set in the current process; neither hot reload nor reconnect guarantees immediate restoration. Separate from TUN GSO."
+      "en": "Disables the relevant quic-go feature. Setting false does not clear a flag already set in the current process; neither hot reload nor reconnect guarantees immediate restoration. Separate from TUN GSO.",
+      "ja": "該当するquic-goの機能を無効にします。falseに戻しても、いまのプロセスで設定済みのフラグは消えず、読み込み直しや再接続でもすぐ元に戻る保証はありません。TUNのGSOとは別です。"
     },
     {
       "path": "experimental.quic-go-disable-gso",
@@ -422,7 +456,8 @@
         "tvos": "advanced"
       },
       "zh": "关闭相关 quic-go 功能。改回 false 不会清除当前进程已设置的开关，热重载或断开重连均不保证立即恢复。与 TUN GSO 不同。",
-      "en": "Disables the relevant quic-go feature. Setting false does not clear a flag already set in the current process; neither hot reload nor reconnect guarantees immediate restoration. Separate from TUN GSO."
+      "en": "Disables the relevant quic-go feature. Setting false does not clear a flag already set in the current process; neither hot reload nor reconnect guarantees immediate restoration. Separate from TUN GSO.",
+      "ja": "該当するquic-goの機能を無効にします。falseに戻しても、いまのプロセスで設定済みのフラグは消えず、読み込み直しや再接続でもすぐ元に戻る保証はありません。TUNのGSOとは別です。"
     },
     {
       "path": "clash-for-android.append-system-dns",
@@ -434,7 +469,8 @@
         "tvos": "na"
       },
       "zh": "Android 专用设置，Apple 版本不使用。",
-      "en": "Android-specific; not used on Apple platforms."
+      "en": "Android-specific; not used on Apple platforms.",
+      "ja": "Android専用で、Appleのプラットフォームでは使われません。"
     },
     {
       "path": "clash-for-android.ui-subtitle-pattern",
@@ -446,7 +482,8 @@
         "tvos": "na"
       },
       "zh": "Android 专用设置，Apple 版本不使用。",
-      "en": "Android-specific; not used on Apple platforms."
+      "en": "Android-specific; not used on Apple platforms.",
+      "ja": "Android専用で、Appleのプラットフォームでは使われません。"
     },
     {
       "path": "disable-keep-alive",
@@ -458,7 +495,8 @@
         "tvos": "supported"
       },
       "zh": "控制相应连接的保活行为；修改后请用新连接验证。",
-      "en": "Controls connection keep-alive behavior; verify changes with new connections."
+      "en": "Controls connection keep-alive behavior; verify changes with new connections.",
+      "ja": "接続のキープアライブの動きを制御します。変更は新しい接続で確かめてください。"
     },
     {
       "path": "etag-support",
@@ -470,7 +508,8 @@
         "tvos": "supported"
       },
       "zh": "控制相关 HTTP 资源请求的 ETag 使用。",
-      "en": "Controls ETag use for relevant HTTP resource requests."
+      "en": "Controls ETag use for relevant HTTP resource requests.",
+      "ja": "該当するHTTPリソースの要求でETagを使うかを制御します。"
     },
     {
       "path": "external-controller",
@@ -482,7 +521,8 @@
         "tvos": "advanced"
       },
       "zh": "创建 HTTP/HTTPS 控制器。建议绑定回环地址并设置 secret；部分桌面控制 API 不提供。",
-      "en": "Creates an HTTP/HTTPS controller. Prefer loopback binding and a secret; some desktop control APIs are unavailable."
+      "en": "Creates an HTTP/HTTPS controller. Prefer loopback binding and a secret; some desktop control APIs are unavailable.",
+      "ja": "HTTP/HTTPSのコントローラを作ります。ループバックで待ち受け、シークレットを設定するのが望ましいです。デスクトップ向けの操作のAPIの一部は使えません。"
     },
     {
       "path": "external-controller-cors.allow-origins",
@@ -494,7 +534,8 @@
         "tvos": "advanced"
       },
       "zh": "控制浏览器跨域访问，不代替密码认证。",
-      "en": "Controls browser cross-origin access; does not replace authentication."
+      "en": "Controls browser cross-origin access; does not replace authentication.",
+      "ja": "ブラウザからのオリジンをまたぐアクセスを制御します。認証の代わりにはなりません。"
     },
     {
       "path": "external-controller-cors.allow-private-network",
@@ -506,7 +547,8 @@
         "tvos": "advanced"
       },
       "zh": "控制浏览器跨域访问，不代替密码认证。",
-      "en": "Controls browser cross-origin access; does not replace authentication."
+      "en": "Controls browser cross-origin access; does not replace authentication.",
+      "ja": "ブラウザからのオリジンをまたぐアクセスを制御します。認証の代わりにはなりません。"
     },
     {
       "path": "external-controller-pipe",
@@ -518,7 +560,8 @@
         "tvos": "na"
       },
       "zh": "Windows 专用管道设置，Apple 版本不使用。",
-      "en": "Windows named-pipe setting; not used on Apple platforms."
+      "en": "Windows named-pipe setting; not used on Apple platforms.",
+      "ja": "Windowsの名前付きパイプの設定で、Appleのプラットフォームでは使われません。"
     },
     {
       "path": "external-controller-routing-mark",
@@ -530,7 +573,8 @@
         "tvos": "na"
       },
       "zh": "Linux 路由标记，Apple 版本不使用。",
-      "en": "Linux routing mark; not used on Apple platforms."
+      "en": "Linux routing mark; not used on Apple platforms.",
+      "ja": "Linuxのルーティングマークで、Appleのプラットフォームでは使われません。"
     },
     {
       "path": "external-controller-tls",
@@ -542,7 +586,8 @@
         "tvos": "advanced"
       },
       "zh": "创建 HTTP/HTTPS 控制器。建议绑定回环地址并设置 secret；部分桌面控制 API 不提供。",
-      "en": "Creates an HTTP/HTTPS controller. Prefer loopback binding and a secret; some desktop control APIs are unavailable."
+      "en": "Creates an HTTP/HTTPS controller. Prefer loopback binding and a secret; some desktop control APIs are unavailable.",
+      "ja": "HTTP/HTTPSのコントローラを作ります。ループバックで待ち受け、シークレットを設定するのが望ましいです。デスクトップ向けの操作のAPIの一部は使えません。"
     },
     {
       "path": "external-controller-unix",
@@ -554,7 +599,8 @@
         "tvos": "unsupported"
       },
       "zh": "三端都不使用用户填写的 Unix 控制器路径。",
-      "en": "The user-supplied Unix controller path is not used on any of the three platforms."
+      "en": "The user-supplied Unix controller path is not used on any of the three platforms.",
+      "ja": "利用者が指定するUnixのコントローラのパスは、3つのプラットフォームのどれでも使われません。"
     },
     {
       "path": "external-doh-server",
@@ -566,7 +612,8 @@
         "tvos": "advanced"
       },
       "zh": "设置控制器上的 DoH 路径；控制器 secret 不保护此路径。",
-      "en": "Sets a DoH path on the controller; controller secret does not protect this path."
+      "en": "Sets a DoH path on the controller; controller secret does not protect this path.",
+      "ja": "コントローラにDoHのパスを設定します。コントローラのシークレットはこのパスを守りません。"
     },
     {
       "path": "external-ui",
@@ -578,7 +625,8 @@
         "tvos": "advanced"
       },
       "zh": "设置控制面板目录、名称或下载地址。名称需为本地相对路径；静态页面不受 secret 保护，API 另行认证。",
-      "en": "Sets the dashboard directory, name, or download URL. The name must be a local relative path; static pages are outside secret authentication, while APIs authenticate separately."
+      "en": "Sets the dashboard directory, name, or download URL. The name must be a local relative path; static pages are outside secret authentication, while APIs authenticate separately.",
+      "ja": "ダッシュボードのディレクトリ、名前、ダウンロードのURLを設定します。名前はローカルの相対パスである必要があります。静的なページはシークレットの認証の外にあり、APIは別に認証します。"
     },
     {
       "path": "external-ui-name",
@@ -590,7 +638,8 @@
         "tvos": "advanced"
       },
       "zh": "设置控制面板目录、名称或下载地址。名称需为本地相对路径；静态页面不受 secret 保护，API 另行认证。",
-      "en": "Sets the dashboard directory, name, or download URL. The name must be a local relative path; static pages are outside secret authentication, while APIs authenticate separately."
+      "en": "Sets the dashboard directory, name, or download URL. The name must be a local relative path; static pages are outside secret authentication, while APIs authenticate separately.",
+      "ja": "ダッシュボードのディレクトリ、名前、ダウンロードのURLを設定します。名前はローカルの相対パスである必要があります。静的なページはシークレットの認証の外にあり、APIは別に認証します。"
     },
     {
       "path": "external-ui-url",
@@ -602,7 +651,8 @@
         "tvos": "advanced"
       },
       "zh": "设置控制面板目录、名称或下载地址。名称需为本地相对路径；静态页面不受 secret 保护，API 另行认证。",
-      "en": "Sets the dashboard directory, name, or download URL. The name must be a local relative path; static pages are outside secret authentication, while APIs authenticate separately."
+      "en": "Sets the dashboard directory, name, or download URL. The name must be a local relative path; static pages are outside secret authentication, while APIs authenticate separately.",
+      "ja": "ダッシュボードのディレクトリ、名前、ダウンロードのURLを設定します。名前はローカルの相対パスである必要があります。静的なページはシークレットの認証の外にあり、APIは別に認証します。"
     },
     {
       "path": "find-process-mode",
@@ -614,7 +664,8 @@
         "tvos": "unsupported"
       },
       "zh": "macOS 可按连接查询进程名、路径和 UID；iOS/tvOS 固定关闭。无法保证每条连接都能取得进程信息。",
-      "en": "macOS can query process name, path, and UID per connection; always off on iOS/tvOS. Some connections may lack process information."
+      "en": "macOS can query process name, path, and UID per connection; always off on iOS/tvOS. Some connections may lack process information.",
+      "ja": "macOSは接続ごとにプロセス名、パス、UIDを問い合わせられます。iOS/tvOSでは常にオフです。接続によってはプロセスの情報がないことがあります。"
     },
     {
       "path": "geo-auto-update",
@@ -626,7 +677,8 @@
         "tvos": "limited"
       },
       "zh": "运行时固定关闭；资源准备由 Clash 管理。",
-      "en": "Always off at runtime; Clash manages resource preparation."
+      "en": "Always off at runtime; Clash manages resource preparation.",
+      "ja": "実行時は常にオフで、リソースの準備はClashが管理します。"
     },
     {
       "path": "geo-update-interval",
@@ -638,7 +690,8 @@
         "tvos": "unsupported"
       },
       "zh": "自动更新已关闭，填写此间隔不会启用定时更新。",
-      "en": "Automatic updates are off; this interval does not enable scheduled updates."
+      "en": "Automatic updates are off; this interval does not enable scheduled updates.",
+      "ja": "自動更新はオフで、この間隔を書いても定時の更新は有効になりません。"
     },
     {
       "path": "geodata-loader",
@@ -650,7 +703,8 @@
         "tvos": "limited"
       },
       "zh": "iOS/tvOS 使用 memconservative；macOS 保留选择。已有预编译资源时不再加载源数据。",
-      "en": "iOS/tvOS use memconservative; macOS keeps the selection. Precompiled resources bypass source-data loading."
+      "en": "iOS/tvOS use memconservative; macOS keeps the selection. Precompiled resources bypass source-data loading.",
+      "ja": "iOS/tvOSはmemconservativeを使い、macOSは選択を保ちます。事前コンパイル済みのリソースは元データの読み込みを通りません。"
     },
     {
       "path": "geodata-mode",
@@ -662,7 +716,8 @@
         "tvos": "limited"
       },
       "zh": "选择 GeoIP 数据模式，需要对应资源；不会绕过平台的预编译资源要求。",
-      "en": "Selects the GeoIP data mode and requires matching resources; does not bypass platform precompilation requirements."
+      "en": "Selects the GeoIP data mode and requires matching resources; does not bypass platform precompilation requirements.",
+      "ja": "GeoIPのデータのモードを選び、合ったリソースが必要です。プラットフォームの事前コンパイルの要件を迂回するものではありません。"
     },
     {
       "path": "geosite-matcher",
@@ -674,7 +729,8 @@
         "tvos": "limited"
       },
       "zh": "预编译 GeoSite 使用固定匹配器。iOS/tvOS 使用预编译资源；macOS 回退到源数据时才可能使用此选择。",
-      "en": "Precompiled GeoSite uses a fixed matcher. iOS/tvOS use precompiled resources; macOS may apply this choice when falling back to source data."
+      "en": "Precompiled GeoSite uses a fixed matcher. iOS/tvOS use precompiled resources; macOS may apply this choice when falling back to source data.",
+      "ja": "事前コンパイル済みのGeoSiteは照合方法が固定です。iOS/tvOSは事前コンパイル済みのリソースを使い、macOSは元データに戻すときにこの選択が働くことがあります。"
     },
     {
       "path": "geox-url.asn",
@@ -686,7 +742,8 @@
         "tvos": "limited"
       },
       "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management.",
+      "ja": "トンネルの中で自動のダウンロードを起こしません。データはClashのリソース管理で用意してください。"
     },
     {
       "path": "geox-url.geoip",
@@ -698,7 +755,8 @@
         "tvos": "limited"
       },
       "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management.",
+      "ja": "トンネルの中で自動のダウンロードを起こしません。データはClashのリソース管理で用意してください。"
     },
     {
       "path": "geox-url.geosite",
@@ -710,7 +768,8 @@
         "tvos": "limited"
       },
       "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management.",
+      "ja": "トンネルの中で自動のダウンロードを起こしません。データはClashのリソース管理で用意してください。"
     },
     {
       "path": "geox-url.mmdb",
@@ -722,7 +781,8 @@
         "tvos": "limited"
       },
       "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management.",
+      "ja": "トンネルの中で自動のダウンロードを起こしません。データはClashのリソース管理で用意してください。"
     },
     {
       "path": "global-client-fingerprint",
@@ -734,7 +794,8 @@
         "tvos": "unsupported"
       },
       "zh": "已失去全局指纹作用；请在支持的节点协议中设置 client-fingerprint。",
-      "en": "No longer sets a global fingerprint; use client-fingerprint on a supported outbound protocol."
+      "en": "No longer sets a global fingerprint; use client-fingerprint on a supported outbound protocol.",
+      "ja": "全体のフィンガープリントを設定する項目ではなくなりました。対応するアウトバウンドのプロトコルでclient-fingerprintを使ってください。"
     },
     {
       "path": "global-ua",
@@ -746,7 +807,8 @@
         "tvos": "supported"
       },
       "zh": "设置相关 HTTP 请求的默认 User-Agent。",
-      "en": "Sets the default User-Agent for relevant HTTP requests."
+      "en": "Sets the default User-Agent for relevant HTTP requests.",
+      "ja": "該当するHTTP要求の既定のUser-Agentを設定します。"
     },
     {
       "path": "hosts",
@@ -758,7 +820,8 @@
         "tvos": "supported"
       },
       "zh": "设置静态域名与地址映射。",
-      "en": "Sets static domain-to-address mappings."
+      "en": "Sets static domain-to-address mappings.",
+      "ja": "ドメインとアドレスの静的な対応を設定します。"
     },
     {
       "path": "ipv6",
@@ -770,7 +833,8 @@
         "tvos": "limited"
       },
       "zh": "会受 App 的 IP Stack 设置影响；DNS IPv6 还需全局 IPv6 开启。隧道 IPv6 接管是另一项设置。",
-      "en": "Affected by the app’s IP Stack settings; DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting."
+      "en": "Affected by the app’s IP Stack settings; DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting.",
+      "ja": "アプリのIPスタックの設定の影響を受けます。DNSのIPv6には全体のIPv6も必要です。トンネルがIPv6を捕捉するかは別の設定です。"
     },
     {
       "path": "keep-alive-idle",
@@ -782,7 +846,8 @@
         "tvos": "supported"
       },
       "zh": "控制相应连接的保活行为；修改后请用新连接验证。",
-      "en": "Controls connection keep-alive behavior; verify changes with new connections."
+      "en": "Controls connection keep-alive behavior; verify changes with new connections.",
+      "ja": "接続のキープアライブの動きを制御します。変更は新しい接続で確かめてください。"
     },
     {
       "path": "keep-alive-interval",
@@ -794,7 +859,8 @@
         "tvos": "supported"
       },
       "zh": "控制相应连接的保活行为；修改后请用新连接验证。",
-      "en": "Controls connection keep-alive behavior; verify changes with new connections."
+      "en": "Controls connection keep-alive behavior; verify changes with new connections.",
+      "ja": "接続のキープアライブの動きを制御します。変更は新しい接続で確かめてください。"
     },
     {
       "path": "log-level",
@@ -806,7 +872,8 @@
         "tvos": "supported"
       },
       "zh": "设置日志级别。debug 还会在控制器中开启调试接口；排查后可恢复常用级别。",
-      "en": "Sets logging level. debug also enables controller debugging endpoints; restore a normal level after troubleshooting."
+      "en": "Sets logging level. debug also enables controller debugging endpoints; restore a normal level after troubleshooting.",
+      "ja": "ログのレベルを設定します。debugではコントローラのデバッグ用のエンドポイントも有効になるため、原因を調べ終わったら通常のレベルに戻してください。"
     },
     {
       "path": "mode",
@@ -818,7 +885,8 @@
         "tvos": "supported"
       },
       "zh": "选择 rule、global 或 direct 出站模式。",
-      "en": "Selects rule, global, or direct outbound mode."
+      "en": "Selects rule, global, or direct outbound mode.",
+      "ja": "ルール、グローバル、直接接続のアウトバウンドモードを選びます。"
     },
     {
       "path": "secret",
@@ -830,7 +898,8 @@
         "tvos": "advanced"
       },
       "zh": "保护控制器的认证 API；为空时不要求密码。不会保护静态 UI、External DoH 或其他独立服务。",
-      "en": "Protects authenticated controller APIs; an empty value requires no password. Does not protect static UI, External DoH, or independent services."
+      "en": "Protects authenticated controller APIs; an empty value requires no password. Does not protect static UI, External DoH, or independent services.",
+      "ja": "認証のあるコントローラのAPIを守ります。空にするとパスワード不要です。静的なUI、外部のDoH、独立したサービスは守りません。"
     },
     {
       "path": "tcp-concurrent",
@@ -842,7 +911,8 @@
         "tvos": "supported"
       },
       "zh": "控制并发 TCP 拨号；修改后请用新连接验证。",
-      "en": "Controls concurrent TCP dialing; verify changes with new connections."
+      "en": "Controls concurrent TCP dialing; verify changes with new connections.",
+      "ja": "TCP接続を同時に試すかを制御します。変更は新しい接続で確かめてください。"
     },
     {
       "path": "unified-delay",
@@ -854,7 +924,8 @@
         "tvos": "limited"
       },
       "zh": "未填写时默认 true；明确填写 false 会保留。",
-      "en": "Defaults to true when omitted; an explicit false is preserved."
+      "en": "Defaults to true when omitted; an explicit false is preserved.",
+      "ja": "省略時はtrueで、明示的なfalseはそのまま保たれます。"
     },
     {
       "path": "allow-lan",
@@ -866,7 +937,8 @@
         "tvos": "limited"
       },
       "zh": "只有 App 允许局域网共享时，YAML 的 true 才会保留；不统一控制 DNS 或控制器访问。",
-      "en": "YAML true is kept only when the app permits LAN sharing; this does not control DNS or controller access globally."
+      "en": "YAML true is kept only when the app permits LAN sharing; this does not control DNS or controller access globally.",
+      "ja": "YAMLのtrueは、アプリがLAN共有を許可しているときだけ保たれます。DNSやコントローラへのアクセスを全体として制御するものではありません。"
     },
     {
       "path": "authentication",
@@ -878,7 +950,8 @@
         "tvos": "advanced"
       },
       "zh": "设置相应本地代理入口的用户名和密码，不是 DNS 或控制器的密码。",
-      "en": "Sets credentials for applicable local proxy listeners, not DNS or controller credentials."
+      "en": "Sets credentials for applicable local proxy listeners, not DNS or controller credentials.",
+      "ja": "該当するローカルのプロキシリスナーの認証情報を設定します。DNSやコントローラの認証情報ではありません。"
     },
     {
       "path": "bind-address",
@@ -890,7 +963,8 @@
         "tvos": "advanced"
       },
       "zh": "设置相应本地代理入口的绑定或来源限制，不统一约束其他监听服务。",
-      "en": "Sets binding or source restrictions for applicable local proxy listeners, not all other services."
+      "en": "Sets binding or source restrictions for applicable local proxy listeners, not all other services.",
+      "ja": "該当するローカルのプロキシリスナーの待ち受けや送信元の制限を設定します。ほかのすべてのサービスではありません。"
     },
     {
       "path": "inbound-mptcp",
@@ -902,7 +976,8 @@
         "tvos": "advanced"
       },
       "zh": "请求在监听连接中使用相应功能；是否实际启用取决于系统和连接协商。",
-      "en": "Requests the feature for inbound connections; actual use depends on the system and connection negotiation."
+      "en": "Requests the feature for inbound connections; actual use depends on the system and connection negotiation.",
+      "ja": "インバウンドの接続でこの機能を要求します。実際に使われるかは、システムと接続の交渉によります。"
     },
     {
       "path": "inbound-tfo",
@@ -914,7 +989,8 @@
         "tvos": "advanced"
       },
       "zh": "请求在监听连接中使用相应功能；是否实际启用取决于系统和连接协商。",
-      "en": "Requests the feature for inbound connections; actual use depends on the system and connection negotiation."
+      "en": "Requests the feature for inbound connections; actual use depends on the system and connection negotiation.",
+      "ja": "インバウンドの接続でこの機能を要求します。実際に使われるかは、システムと接続の交渉によります。"
     },
     {
       "path": "interface-name",
@@ -926,7 +1002,8 @@
         "tvos": "unsupported"
       },
       "zh": "不采用用户指定的出口接口，Clash 自动管理物理出口。",
-      "en": "The requested interface is not used; Clash manages the physical outbound interface."
+      "en": "The requested interface is not used; Clash manages the physical outbound interface.",
+      "ja": "指定したインターフェースは使われず、物理的なアウトバウンドのインターフェースはClashが管理します。"
     },
     {
       "path": "iptables.bypass",
@@ -938,7 +1015,8 @@
         "tvos": "na"
       },
       "zh": "Linux iptables 设置，在 Apple 版本中不生效。",
-      "en": "Linux iptables setting; no effect on Apple platforms."
+      "en": "Linux iptables setting; no effect on Apple platforms.",
+      "ja": "Linuxのiptablesの設定で、Appleのプラットフォームでは効果がありません。"
     },
     {
       "path": "iptables.dns-redirect",
@@ -950,7 +1028,8 @@
         "tvos": "na"
       },
       "zh": "Linux iptables 设置，在 Apple 版本中不生效。",
-      "en": "Linux iptables setting; no effect on Apple platforms."
+      "en": "Linux iptables setting; no effect on Apple platforms.",
+      "ja": "Linuxのiptablesの設定で、Appleのプラットフォームでは効果がありません。"
     },
     {
       "path": "iptables.enable",
@@ -962,7 +1041,8 @@
         "tvos": "na"
       },
       "zh": "Linux iptables 设置，在 Apple 版本中不生效。",
-      "en": "Linux iptables setting; no effect on Apple platforms."
+      "en": "Linux iptables setting; no effect on Apple platforms.",
+      "ja": "Linuxのiptablesの設定で、Appleのプラットフォームでは効果がありません。"
     },
     {
       "path": "iptables.inbound-interface",
@@ -974,7 +1054,8 @@
         "tvos": "na"
       },
       "zh": "Linux iptables 设置，在 Apple 版本中不生效。",
-      "en": "Linux iptables setting; no effect on Apple platforms."
+      "en": "Linux iptables setting; no effect on Apple platforms.",
+      "ja": "Linuxのiptablesの設定で、Appleのプラットフォームでは効果がありません。"
     },
     {
       "path": "lan-allowed-ips",
@@ -986,7 +1067,8 @@
         "tvos": "advanced"
       },
       "zh": "设置相应本地代理入口的绑定或来源限制，不统一约束其他监听服务。",
-      "en": "Sets binding or source restrictions for applicable local proxy listeners, not all other services."
+      "en": "Sets binding or source restrictions for applicable local proxy listeners, not all other services.",
+      "ja": "該当するローカルのプロキシリスナーの待ち受けや送信元の制限を設定します。ほかのすべてのサービスではありません。"
     },
     {
       "path": "lan-disallowed-ips",
@@ -998,7 +1080,8 @@
         "tvos": "advanced"
       },
       "zh": "设置相应本地代理入口的绑定或来源限制，不统一约束其他监听服务。",
-      "en": "Sets binding or source restrictions for applicable local proxy listeners, not all other services."
+      "en": "Sets binding or source restrictions for applicable local proxy listeners, not all other services.",
+      "ja": "該当するローカルのプロキシリスナーの待ち受けや送信元の制限を設定します。ほかのすべてのサービスではありません。"
     },
     {
       "path": "listeners",
@@ -1010,7 +1093,8 @@
         "tvos": "advanced"
       },
       "zh": "用于自定义监听或转发；请按具体协议设置地址与认证，实际可用性还受系统限制。",
-      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints."
+      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints.",
+      "ja": "独自のリスナーや転送を設定します。プロトコルごとの待ち受けと認証を使ってください。使えるかはシステムの制約にもよります。"
     },
     {
       "path": "mixed-port",
@@ -1022,7 +1106,8 @@
         "tvos": "advanced"
       },
       "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、共享许可和该入口的认证。",
-      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication."
+      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication.",
+      "ja": "ローカルのプロキシのポートを設定します。アクセスできるかは、待ち受け、共有の許可、リスナーの認証によります。"
     },
     {
       "path": "port",
@@ -1034,7 +1119,8 @@
         "tvos": "advanced"
       },
       "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、共享许可和该入口的认证。",
-      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication."
+      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication.",
+      "ja": "ローカルのプロキシのポートを設定します。アクセスできるかは、待ち受け、共有の許可、リスナーの認証によります。"
     },
     {
       "path": "redir-port",
@@ -1046,7 +1132,8 @@
         "tvos": "unsupported"
       },
       "zh": "不生效，不会创建这个顶层监听端口。",
-      "en": "No effect; this top-level listening port is not created."
+      "en": "No effect; this top-level listening port is not created.",
+      "ja": "効果はありません。この最上位の待ち受けポートは作られません。"
     },
     {
       "path": "routing-mark",
@@ -1058,7 +1145,8 @@
         "tvos": "unsupported"
       },
       "zh": "不生效，Apple 版本不使用此路由标记。",
-      "en": "No effect; this routing mark is not used on Apple platforms."
+      "en": "No effect; this routing mark is not used on Apple platforms.",
+      "ja": "効果はありません。このルーティングマークはAppleのプラットフォームでは使われません。"
     },
     {
       "path": "skip-auth-prefixes",
@@ -1070,7 +1158,8 @@
         "tvos": "advanced"
       },
       "zh": "让指定来源网段跳过相应代理入口的认证，按需设置。",
-      "en": "Skips authentication for the specified source ranges on applicable proxy listeners."
+      "en": "Skips authentication for the specified source ranges on applicable proxy listeners.",
+      "ja": "該当するプロキシリスナーで、指定した送信元の範囲の認証を飛ばします。"
     },
     {
       "path": "socks-port",
@@ -1082,7 +1171,8 @@
         "tvos": "advanced"
       },
       "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、共享许可和该入口的认证。",
-      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication."
+      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication.",
+      "ja": "ローカルのプロキシのポートを設定します。アクセスできるかは、待ち受け、共有の許可、リスナーの認証によります。"
     },
     {
       "path": "ss-config",
@@ -1094,7 +1184,8 @@
         "tvos": "advanced"
       },
       "zh": "用于自定义监听或转发；请按具体协议设置地址与认证，实际可用性还受系统限制。",
-      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints."
+      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints.",
+      "ja": "独自のリスナーや転送を設定します。プロトコルごとの待ち受けと認証を使ってください。使えるかはシステムの制約にもよります。"
     },
     {
       "path": "tproxy-port",
@@ -1106,7 +1197,8 @@
         "tvos": "unsupported"
       },
       "zh": "不生效，不会创建这个顶层监听端口。",
-      "en": "No effect; this top-level listening port is not created."
+      "en": "No effect; this top-level listening port is not created.",
+      "ja": "効果はありません。この最上位の待ち受けポートは作られません。"
     },
     {
       "path": "tuic-server.alpn",
@@ -1118,7 +1210,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务端 TLS；证书/私钥可用有效内容或进程可读的文件，不是出站节点设置。",
-      "en": "Sets TUIC server TLS; certificates/keys may be valid content or readable files. These are not outbound-node settings."
+      "en": "Sets TUIC server TLS; certificates/keys may be valid content or readable files. These are not outbound-node settings.",
+      "ja": "TUICサーバのTLSを設定します。証明書と鍵は、有効な中身でも読めるファイルでも構いません。アウトバウンドのノードの設定ではありません。"
     },
     {
       "path": "tuic-server.authentication-timeout",
@@ -1130,7 +1223,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务的相应超时，单位为毫秒；零值使用默认处理。",
-      "en": "Sets the relevant TUIC server timeout in milliseconds; zero uses default handling."
+      "en": "Sets the relevant TUIC server timeout in milliseconds; zero uses default handling.",
+      "ja": "該当するTUICサーバのタイムアウトをミリ秒で設定します。0では既定の扱いになります。"
     },
     {
       "path": "tuic-server.certificate",
@@ -1142,7 +1236,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务端 TLS；证书/私钥可用有效内容或进程可读的文件，不是出站节点设置。",
-      "en": "Sets TUIC server TLS; certificates/keys may be valid content or readable files. These are not outbound-node settings."
+      "en": "Sets TUIC server TLS; certificates/keys may be valid content or readable files. These are not outbound-node settings.",
+      "ja": "TUICサーバのTLSを設定します。証明書と鍵は、有効な中身でも読めるファイルでも構いません。アウトバウンドのノードの設定ではありません。"
     },
     {
       "path": "tuic-server.congestion-controller",
@@ -1154,7 +1249,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务参数；实际数值会受默认值、范围和协商限制。",
-      "en": "Sets TUIC server parameters; effective values depend on defaults, bounds, and negotiation."
+      "en": "Sets TUIC server parameters; effective values depend on defaults, bounds, and negotiation.",
+      "ja": "TUICサーバのパラメータを設定します。実際の値は、既定値、上限、交渉によります。"
     },
     {
       "path": "tuic-server.cwnd",
@@ -1166,7 +1262,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务参数；实际数值会受默认值、范围和协商限制。",
-      "en": "Sets TUIC server parameters; effective values depend on defaults, bounds, and negotiation."
+      "en": "Sets TUIC server parameters; effective values depend on defaults, bounds, and negotiation.",
+      "ja": "TUICサーバのパラメータを設定します。実際の値は、既定値、上限、交渉によります。"
     },
     {
       "path": "tuic-server.enable",
@@ -1178,7 +1275,8 @@
         "tvos": "advanced"
       },
       "zh": "开启 TUIC 服务或设置 UDP 监听地址，需满足系统的端口与权限条件。",
-      "en": "Enables the TUIC server or sets its UDP address, subject to system port and permission constraints."
+      "en": "Enables the TUIC server or sets its UDP address, subject to system port and permission constraints.",
+      "ja": "TUICサーバを有効にし、UDPのアドレスを設定します。システムのポートと許可の制約を受けます。"
     },
     {
       "path": "tuic-server.listen",
@@ -1190,7 +1288,8 @@
         "tvos": "advanced"
       },
       "zh": "开启 TUIC 服务或设置 UDP 监听地址，需满足系统的端口与权限条件。",
-      "en": "Enables the TUIC server or sets its UDP address, subject to system port and permission constraints."
+      "en": "Enables the TUIC server or sets its UDP address, subject to system port and permission constraints.",
+      "ja": "TUICサーバを有効にし、UDPのアドレスを設定します。システムのポートと許可の制約を受けます。"
     },
     {
       "path": "tuic-server.max-idle-time",
@@ -1202,7 +1301,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务的相应超时，单位为毫秒；零值使用默认处理。",
-      "en": "Sets the relevant TUIC server timeout in milliseconds; zero uses default handling."
+      "en": "Sets the relevant TUIC server timeout in milliseconds; zero uses default handling.",
+      "ja": "該当するTUICサーバのタイムアウトをミリ秒で設定します。0では既定の扱いになります。"
     },
     {
       "path": "tuic-server.max-udp-relay-packet-size",
@@ -1214,7 +1314,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务参数；实际数值会受默认值、范围和协商限制。",
-      "en": "Sets TUIC server parameters; effective values depend on defaults, bounds, and negotiation."
+      "en": "Sets TUIC server parameters; effective values depend on defaults, bounds, and negotiation.",
+      "ja": "TUICサーバのパラメータを設定します。実際の値は、既定値、上限、交渉によります。"
     },
     {
       "path": "tuic-server.private-key",
@@ -1226,7 +1327,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务端 TLS；证书/私钥可用有效内容或进程可读的文件，不是出站节点设置。",
-      "en": "Sets TUIC server TLS; certificates/keys may be valid content or readable files. These are not outbound-node settings."
+      "en": "Sets TUIC server TLS; certificates/keys may be valid content or readable files. These are not outbound-node settings.",
+      "ja": "TUICサーバのTLSを設定します。証明書と鍵は、有効な中身でも読めるファイルでも構いません。アウトバウンドのノードの設定ではありません。"
     },
     {
       "path": "tuic-server.token",
@@ -1238,7 +1340,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务自己的认证信息，与顶层 authentication 分开。",
-      "en": "Sets TUIC server credentials separately from top-level authentication."
+      "en": "Sets TUIC server credentials separately from top-level authentication.",
+      "ja": "TUICサーバの認証情報を、最上位のauthenticationとは別に設定します。"
     },
     {
       "path": "tuic-server.users",
@@ -1250,7 +1353,8 @@
         "tvos": "advanced"
       },
       "zh": "设置 TUIC 服务自己的认证信息，与顶层 authentication 分开。",
-      "en": "Sets TUIC server credentials separately from top-level authentication."
+      "en": "Sets TUIC server credentials separately from top-level authentication.",
+      "ja": "TUICサーバの認証情報を、最上位のauthenticationとは別に設定します。"
     },
     {
       "path": "tunnels",
@@ -1262,7 +1366,8 @@
         "tvos": "advanced"
       },
       "zh": "用于自定义监听或转发；请按具体协议设置地址与认证，实际可用性还受系统限制。",
-      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints."
+      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints.",
+      "ja": "独自のリスナーや転送を設定します。プロトコルごとの待ち受けと認証を使ってください。使えるかはシステムの制約にもよります。"
     },
     {
       "path": "vmess-config",
@@ -1274,7 +1379,8 @@
         "tvos": "advanced"
       },
       "zh": "用于自定义监听或转发；请按具体协议设置地址与认证，实际可用性还受系统限制。",
-      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints."
+      "en": "Configures custom listeners or forwarding; use protocol-specific binding and authentication. Availability also depends on system constraints.",
+      "ja": "独自のリスナーや転送を設定します。プロトコルごとの待ち受けと認証を使ってください。使えるかはシステムの制約にもよります。"
     },
     {
       "path": "ntp.dialer-proxy",
@@ -1286,7 +1392,8 @@
         "tvos": "limited"
       },
       "zh": "启用并配置时间同步，为相关协议提供时间偏移；不修改设备时钟。",
-      "en": "Configures time synchronization for protocol time offsets; does not change the device clock."
+      "en": "Configures time synchronization for protocol time offsets; does not change the device clock.",
+      "ja": "プロトコル向けの時計のずれのための時刻同期を設定します。デバイスの時刻は変えません。"
     },
     {
       "path": "ntp.enable",
@@ -1298,7 +1405,8 @@
         "tvos": "limited"
       },
       "zh": "启用并配置时间同步，为相关协议提供时间偏移；不修改设备时钟。",
-      "en": "Configures time synchronization for protocol time offsets; does not change the device clock."
+      "en": "Configures time synchronization for protocol time offsets; does not change the device clock.",
+      "ja": "プロトコル向けの時計のずれのための時刻同期を設定します。デバイスの時刻は変えません。"
     },
     {
       "path": "ntp.interval",
@@ -1310,7 +1418,8 @@
         "tvos": "limited"
       },
       "zh": "时间同步间隔，单位为分钟。",
-      "en": "Time synchronization interval in minutes."
+      "en": "Time synchronization interval in minutes.",
+      "ja": "時刻同期の間隔を分で指定します。"
     },
     {
       "path": "ntp.port",
@@ -1322,7 +1431,8 @@
         "tvos": "limited"
       },
       "zh": "启用并配置时间同步，为相关协议提供时间偏移；不修改设备时钟。",
-      "en": "Configures time synchronization for protocol time offsets; does not change the device clock."
+      "en": "Configures time synchronization for protocol time offsets; does not change the device clock.",
+      "ja": "プロトコル向けの時計のずれのための時刻同期を設定します。デバイスの時刻は変えません。"
     },
     {
       "path": "ntp.server",
@@ -1334,7 +1444,8 @@
         "tvos": "limited"
       },
       "zh": "启用并配置时间同步，为相关协议提供时间偏移；不修改设备时钟。",
-      "en": "Configures time synchronization for protocol time offsets; does not change the device clock."
+      "en": "Configures time synchronization for protocol time offsets; does not change the device clock.",
+      "ja": "プロトコル向けの時計のずれのための時刻同期を設定します。デバイスの時刻は変えません。"
     },
     {
       "path": "ntp.write-to-system",
@@ -1346,7 +1457,8 @@
         "tvos": "unsupported"
       },
       "zh": "固定 false，不修改设备时钟。",
-      "en": "Always false; does not change the device clock."
+      "en": "Always false; does not change the device clock.",
+      "ja": "常にfalseで、デバイスの時刻は変えません。"
     },
     {
       "path": "profile.store-fake-ip",
@@ -1358,7 +1470,8 @@
         "tvos": "limited"
       },
       "zh": "控制 Fake IP 映射缓存，未填写默认 true；false 关闭。需要可用持久缓存，tvOS 缓存丢失后不保证恢复原映射。",
-      "en": "Controls Fake IP cache persistence; defaults to true, false disables it. Requires persistent storage; tvOS cache loss may discard previous mappings."
+      "en": "Controls Fake IP cache persistence; defaults to true, false disables it. Requires persistent storage; tvOS cache loss may discard previous mappings.",
+      "ja": "Fake IPのキャッシュを保存するかを制御します。既定はtrueで、falseで無効になります。持続的なストレージが必要で、tvOSはキャッシュを失って以前の対応を捨てることがあります。"
     },
     {
       "path": "profile.store-selected",
@@ -1370,7 +1483,8 @@
         "tvos": "limited"
       },
       "zh": "控制内核策略选择缓存，默认 true；false 关闭。不是保存配置文件的开关；tvOS 缓存丢失后不保证恢复原选择。",
-      "en": "Controls core policy-selection persistence; defaults to true, false disables it. Does not save Profiles; tvOS cache loss may discard previous selections."
+      "en": "Controls core policy-selection persistence; defaults to true, false disables it. Does not save Profiles; tvOS cache loss may discard previous selections.",
+      "ja": "コアのポリシーの選択の保存を制御します。既定はtrueで、falseで無効になります。プロファイルは保存せず、tvOSはキャッシュを失って以前の選択を捨てることがあります。"
     },
     {
       "path": "proxy-providers",
@@ -1382,7 +1496,8 @@
         "tvos": "limited"
       },
       "zh": "inline 直接读取；远程资源可由 App 预先准备，也可在启动后由内核加载。预编译规则更新可能在下次激活时生效。",
-      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. Precompiled rule updates may take effect at the next activation."
+      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. Precompiled rule updates may take effect at the next activation.",
+      "ja": "埋め込みの中身は直接読み込まれます。リモートのリソースは、アプリが用意するか、起動後にコアが読み込むことがあります。事前コンパイルされたルールの更新は、次に有効にしたときに反映されることがあります。"
     },
     {
       "path": "rule-providers",
@@ -1394,7 +1509,8 @@
         "tvos": "limited"
       },
       "zh": "inline 直接读取；远程资源可由 App 预先准备，也可在启动后由内核加载。预编译规则更新可能在下次激活时生效。",
-      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. Precompiled rule updates may take effect at the next activation."
+      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. Precompiled rule updates may take effect at the next activation.",
+      "ja": "埋め込みの中身は直接読み込まれます。リモートのリソースは、アプリが用意するか、起動後にコアが読み込むことがあります。事前コンパイルされたルールの更新は、次に有効にしたときに反映されることがあります。"
     },
     {
       "path": "proxies",
@@ -1406,7 +1522,8 @@
         "tvos": "supported"
       },
       "zh": "定义出站节点；具体参数请查对应协议。节点中的接口名和路由标记受 Apple 平台处理限制。",
-      "en": "Defines outbounds; consult each protocol for its parameters. Interface names and routing marks are subject to Apple-platform handling."
+      "en": "Defines outbounds; consult each protocol for its parameters. Interface names and routing marks are subject to Apple-platform handling.",
+      "ja": "アウトバウンドを定義します。パラメータはプロトコルごとに確かめてください。インターフェース名とルーティングマークは、Appleのプラットフォームの扱いに従います。"
     },
     {
       "path": "proxy-groups",
@@ -1418,7 +1535,8 @@
         "tvos": "supported"
       },
       "zh": "支持 select、url-test、fallback、load-balance。fallback 按顺序选择健康项；检查频率受 lazy 和系统运行状态影响。",
-      "en": "Supports select, url-test, fallback, and load-balance. Fallback chooses healthy entries in order; checks depend on lazy settings and system runtime conditions."
+      "en": "Supports select, url-test, fallback, and load-balance. Fallback chooses healthy entries in order; checks depend on lazy settings and system runtime conditions.",
+      "ja": "select、url-test、fallback、load-balanceに対応します。fallbackは動く項目を順に選び、確認はlazyの設定とシステムの実行状況によります。"
     },
     {
       "path": "rules",
@@ -1430,7 +1548,8 @@
         "tvos": "limited"
       },
       "zh": "按顺序分流。macOS 支持进程/UID；iOS/tvOS 不能可靠按应用匹配，进程通配/正则可能匹配空身份，UID 规则另有移除处理。",
-      "en": "Routes traffic by rules. macOS supports process/UID matching; iOS/tvOS cannot reliably identify apps, process patterns may match empty identities, and UID rules have separate removal handling."
+      "en": "Routes traffic by rules. macOS supports process/UID matching; iOS/tvOS cannot reliably identify apps, process patterns may match empty identities, and UID rules have separate removal handling.",
+      "ja": "ルールで通信を振り分けます。macOSはプロセス・UIDの照合に対応し、iOS/tvOSはアプリを確実に識別できません。プロセスのパターンは空の識別情報に一致することがあり、UIDのルールには別途取り除く扱いがあります。"
     },
     {
       "path": "sub-rules",
@@ -1442,7 +1561,8 @@
         "tvos": "limited"
       },
       "zh": "按顺序分流。macOS 支持进程/UID；iOS/tvOS 不能可靠按应用匹配，进程通配/正则可能匹配空身份，UID 规则另有移除处理。",
-      "en": "Routes traffic by rules. macOS supports process/UID matching; iOS/tvOS cannot reliably identify apps, process patterns may match empty identities, and UID rules have separate removal handling."
+      "en": "Routes traffic by rules. macOS supports process/UID matching; iOS/tvOS cannot reliably identify apps, process patterns may match empty identities, and UID rules have separate removal handling.",
+      "ja": "ルールで通信を振り分けます。macOSはプロセス・UIDの照合に対応し、iOS/tvOSはアプリを確実に識別できません。プロセスのパターンは空の識別情報に一致することがあり、UIDのルールには別途取り除く扱いがあります。"
     },
     {
       "path": "tls.certificate",
@@ -1454,7 +1574,8 @@
         "tvos": "advanced"
       },
       "zh": "用于外部 TLS 控制器的服务端证书、客户端认证或 ECH；在启用相应服务时使用。",
-      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled."
+      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled.",
+      "ja": "外部のTLSコントローラの証明書、クライアント認証、ECHを設定します。そのサービスを有効にしたときに使われます。"
     },
     {
       "path": "tls.client-auth-cert",
@@ -1466,7 +1587,8 @@
         "tvos": "advanced"
       },
       "zh": "用于外部 TLS 控制器的服务端证书、客户端认证或 ECH；在启用相应服务时使用。",
-      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled."
+      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled.",
+      "ja": "外部のTLSコントローラの証明書、クライアント認証、ECHを設定します。そのサービスを有効にしたときに使われます。"
     },
     {
       "path": "tls.client-auth-type",
@@ -1478,7 +1600,8 @@
         "tvos": "advanced"
       },
       "zh": "用于外部 TLS 控制器的服务端证书、客户端认证或 ECH；在启用相应服务时使用。",
-      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled."
+      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled.",
+      "ja": "外部のTLSコントローラの証明書、クライアント認証、ECHを設定します。そのサービスを有効にしたときに使われます。"
     },
     {
       "path": "tls.custom-certifactes",
@@ -1490,7 +1613,8 @@
         "tvos": "advanced"
       },
       "zh": "填写要加入出站信任库的证书内容，不是文件路径。只添加你信任的证书；字段拼写需保持原样。",
-      "en": "Adds certificate content to outbound trust, not a file path. Add only trusted certificates and keep this field’s spelling."
+      "en": "Adds certificate content to outbound trust, not a file path. Add only trusted certificates and keep this field’s spelling.",
+      "ja": "アウトバウンドの信頼に証明書の中身を追加します。ファイルのパスではありません。信頼できる証明書だけを追加し、この項目の綴りはそのままにしてください。"
     },
     {
       "path": "tls.ech-key",
@@ -1502,7 +1626,8 @@
         "tvos": "advanced"
       },
       "zh": "用于外部 TLS 控制器的服务端证书、客户端认证或 ECH；在启用相应服务时使用。",
-      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled."
+      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled.",
+      "ja": "外部のTLSコントローラの証明書、クライアント認証、ECHを設定します。そのサービスを有効にしたときに使われます。"
     },
     {
       "path": "tls.private-key",
@@ -1514,7 +1639,8 @@
         "tvos": "advanced"
       },
       "zh": "用于外部 TLS 控制器的服务端证书、客户端认证或 ECH；在启用相应服务时使用。",
-      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled."
+      "en": "Configures external TLS controller certificates, client authentication, or ECH; used when that service is enabled.",
+      "ja": "外部のTLSコントローラの証明書、クライアント認証、ECHを設定します。そのサービスを有効にしたときに使われます。"
     },
     {
       "path": "sniffer.enable",
@@ -1526,7 +1652,8 @@
         "tvos": "supported"
       },
       "zh": "控制嗅探开关及适用/跳过条件；实际嗅探取决于协议、端口和域名条件，不会解密所有加密流量。",
-      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic."
+      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic.",
+      "ja": "スニッフィングと、含める・除く条件を制御します。使われ方はプロトコル、ポート、ドメインの条件によります。暗号化された通信のすべてを復号するものではありません。"
     },
     {
       "path": "sniffer.force-dns-mapping",
@@ -1538,7 +1665,8 @@
         "tvos": "supported"
       },
       "zh": "控制嗅探开关及适用/跳过条件；实际嗅探取决于协议、端口和域名条件，不会解密所有加密流量。",
-      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic."
+      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic.",
+      "ja": "スニッフィングと、含める・除く条件を制御します。使われ方はプロトコル、ポート、ドメインの条件によります。暗号化された通信のすべてを復号するものではありません。"
     },
     {
       "path": "sniffer.force-domain",
@@ -1550,7 +1678,8 @@
         "tvos": "supported"
       },
       "zh": "控制嗅探开关及适用/跳过条件；实际嗅探取决于协议、端口和域名条件，不会解密所有加密流量。",
-      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic."
+      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic.",
+      "ja": "スニッフィングと、含める・除く条件を制御します。使われ方はプロトコル、ポート、ドメインの条件によります。暗号化された通信のすべてを復号するものではありません。"
     },
     {
       "path": "sniffer.override-destination",
@@ -1562,7 +1691,8 @@
         "tvos": "supported"
       },
       "zh": "设置默认目标覆盖行为；sniff 中单个协议的显式设置可覆盖它。",
-      "en": "Sets default destination overriding; an explicit per-protocol value in sniff takes precedence."
+      "en": "Sets default destination overriding; an explicit per-protocol value in sniff takes precedence.",
+      "ja": "接続先を置き換える既定の動きを設定します。sniffにプロトコルごとの明示的な値がある場合は、そちらが優先されます。"
     },
     {
       "path": "sniffer.parse-pure-ip",
@@ -1574,7 +1704,8 @@
         "tvos": "supported"
       },
       "zh": "控制嗅探开关及适用/跳过条件；实际嗅探取决于协议、端口和域名条件，不会解密所有加密流量。",
-      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic."
+      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic.",
+      "ja": "スニッフィングと、含める・除く条件を制御します。使われ方はプロトコル、ポート、ドメインの条件によります。暗号化された通信のすべてを復号するものではありません。"
     },
     {
       "path": "sniffer.port-whitelist",
@@ -1586,7 +1717,8 @@
         "tvos": "limited"
       },
       "zh": "兼容旧写法，仅在 sniff 为空时使用；新配置优先用 sniff。",
-      "en": "Legacy syntax, used only when sniff is empty; prefer sniff in new configurations."
+      "en": "Legacy syntax, used only when sniff is empty; prefer sniff in new configurations.",
+      "ja": "従来の文法で、sniffが空のときだけ使われます。新しい構成ではsniffを使ってください。"
     },
     {
       "path": "sniffer.skip-domain",
@@ -1598,7 +1730,8 @@
         "tvos": "supported"
       },
       "zh": "控制嗅探开关及适用/跳过条件；实际嗅探取决于协议、端口和域名条件，不会解密所有加密流量。",
-      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic."
+      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic.",
+      "ja": "スニッフィングと、含める・除く条件を制御します。使われ方はプロトコル、ポート、ドメインの条件によります。暗号化された通信のすべてを復号するものではありません。"
     },
     {
       "path": "sniffer.skip-dst-address",
@@ -1610,7 +1743,8 @@
         "tvos": "supported"
       },
       "zh": "控制嗅探开关及适用/跳过条件；实际嗅探取决于协议、端口和域名条件，不会解密所有加密流量。",
-      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic."
+      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic.",
+      "ja": "スニッフィングと、含める・除く条件を制御します。使われ方はプロトコル、ポート、ドメインの条件によります。暗号化された通信のすべてを復号するものではありません。"
     },
     {
       "path": "sniffer.skip-src-address",
@@ -1622,7 +1756,8 @@
         "tvos": "supported"
       },
       "zh": "控制嗅探开关及适用/跳过条件；实际嗅探取决于协议、端口和域名条件，不会解密所有加密流量。",
-      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic."
+      "en": "Controls sniffing and inclusion/exclusion conditions; use depends on protocol, port, and domain conditions. Does not decrypt all encrypted traffic.",
+      "ja": "スニッフィングと、含める・除く条件を制御します。使われ方はプロトコル、ポート、ドメインの条件によります。暗号化された通信のすべてを復号するものではありません。"
     },
     {
       "path": "sniffer.sniff",
@@ -1634,7 +1769,8 @@
         "tvos": "supported"
       },
       "zh": "按协议配置端口和目标覆盖行为；填写后优先于旧 sniffing/port-whitelist。",
-      "en": "Configures ports and destination overriding per protocol; takes precedence over legacy sniffing/port-whitelist."
+      "en": "Configures ports and destination overriding per protocol; takes precedence over legacy sniffing/port-whitelist.",
+      "ja": "プロトコルごとにポートと接続先の置き換えを設定します。従来のスニッフィングとport-whitelistより優先されます。"
     },
     {
       "path": "sniffer.sniffing",
@@ -1646,7 +1782,8 @@
         "tvos": "limited"
       },
       "zh": "兼容旧写法，仅在 sniff 为空时使用；新配置优先用 sniff。",
-      "en": "Legacy syntax, used only when sniff is empty; prefer sniff in new configurations."
+      "en": "Legacy syntax, used only when sniff is empty; prefer sniff in new configurations.",
+      "ja": "従来の文法で、sniffが空のときだけ使われます。新しい構成ではsniffを使ってください。"
     }
   ],
   "tunInventory": [
