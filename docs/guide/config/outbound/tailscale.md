@@ -15,7 +15,7 @@ proxies:
   - name: ts
     type: tailscale
     hostname: my-iphone
-    auth-key: YOUR_TAILSCALE_AUTH_KEY # omit to join with a login link, see below
+    auth-key: YOUR_TAILSCALE_AUTH_KEY # omit to sign in on the web, see below
     udp: true
     # control-url: https://your-control-server # for a self-hosted control server
 
@@ -47,22 +47,49 @@ rules:
 - After setting it up, open a 100.x address in your Tailnet through it once, then
   look for the device in the admin console.
 
-### Without an auth-key {#login-link}
+### Without an auth-key: sign in on the web {#login-link}
 
-You can join without an `auth-key`. When the first connection reaches the node,
-the log shows a login link:
+Don't want to deal with keys? Leave out `auth-key` and sign in once in your
+browser. On iPhone, iPad, and Mac, starting with version 1.0.22:
+
+1. Connect Clash, open **Proxies**, and test the latency of this Tailscale node.
+2. Stay on the page for a moment; it can take about half a minute. When **Sign In**
+   appears beside the node, choose it and sign in in your browser.
+3. Come back to Clash. Once you see **Signed in to Tailscale**, you're set. Clash
+   remembers it, so you normally won't have to sign in again.
+
+::: tip Signed in, but the latency test still fails?
+That's normal for a node without an `exit-node`: it reaches only your Tailnet, not
+the public internet, and the latency test needs the internet. Once the **Sign In**
+button is gone, you're signed in. Just open a device in your Tailnet.
+:::
+
+**If you see “Sign-In Page May Not Load”**, your traffic may be going through this
+very node, which isn't signed in yet. Choose **Change Node**, pick a node that
+works, then come back and choose **Sign In**. Switch back once you're signed in.
+
+**If Sign In never appears:**
+
+- The node has to be in a policy group. A node named only in a rule, and in no
+  group, doesn't get the button.
+- If you signed in before and it has expired, stop Clash, start it again, and test
+  the latency once more.
+
+#### Apple TV, and version 1.0.21 or earlier
+
+There's no Sign In button; the login link is in the log. When the first connection
+reaches the node, you'll see a line like this:
 
 ```text
 [Tailscale](ts) To start this tsnet server, restart with TS_AUTHKEY set, or go to: https://login.tailscale.com/a/…
 ```
 
-With a self-hosted control server, the link is `<control-url>/register/…`. Open
-it in a browser and sign in; about ten seconds later the node connects on its own,
-with no restart. Until you sign in, connections through it time out. After that,
-the identity is kept in `state-dir`, and you are not asked to sign in again.
+Open the link in a browser and sign in. About ten seconds later the node connects
+on its own, with no restart. With a self-hosted control server, the link is
+`<control-url>/register/…`. `log-level` in the configuration must be `info` for the
+line to appear; at `warning` or higher it is hidden.
 
-`log-level` in the configuration must be `info` for the link to appear in the
-log; at `warning` or higher it is hidden.
+Until you sign in, connections through the node time out.
 
 ## Where the device identity is kept {#state-dir}
 
@@ -137,7 +164,7 @@ proxies:
 | Field | How to configure it |
 | --- | --- |
 | `hostname` | Device name shown in the Tailnet. |
-| `auth-key` | Authorization key for joining the Tailnet, generated under **Settings › Keys** in the Tailscale admin console; omit it to join with a [login link](#login-link). |
+| `auth-key` | Authorization key for joining the Tailnet, generated under **Settings › Keys** in the Tailscale admin console; omit it to [sign in on the web](#login-link). |
 | `control-url` | Set for a custom control server; omit for ordinary Tailscale. |
 | `udp` | Whether UDP traffic also goes through this node. |
 | `accept-routes` | Accept subnet routes advertised in the Tailnet. |

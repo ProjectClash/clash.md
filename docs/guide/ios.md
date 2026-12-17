@@ -115,6 +115,28 @@ Clash asks first: **Switch to Global Mode?** Tap **Choose Node** to pick a node
 for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't be
 used at all, you'll see **Global Mode Unavailable** and the reason why.
 
+### Switch modes by network {#mode-by-network}
+
+Direct at home, Rule when you're out? Starting with version 1.0.22, Clash can
+follow your network and switch by itself. Open **More › Mode by Network**, turn it
+on, and choose Rule, Global, or Direct for each network:
+
+- **Cellular** and **Other Wi-Fi** are always there. Any Wi-Fi you haven't listed,
+  and any wired network, counts as Other Wi-Fi.
+- **Your own Wi-Fi**: while you're on it, tap **Add Current Wi-Fi**, or tap
+  **Enter a Name**.
+
+While Clash is connected, joining a network switches to that network's mode, and
+Home shows which network it's following.
+
+- **Need another mode for now?** Switch on Home as usual. The mode you pick lasts
+  until the network changes.
+- **Don't want it anymore?** Turn it off, and the mode stays where it is.
+- **Chose Global, but it says it runs by Rule for now?** This configuration has no
+  usable node for Global. Pick a working node for `GLOBAL`.
+- **Says the setting has no effect here?** Your On Demand settings disconnect on
+  that Wi-Fi.
+
 ## Choose a route
 
 Open **Proxies**, find the policy group that handles the traffic you care about,
@@ -130,6 +152,11 @@ Once connected, tap **Test All** to see which nodes respond fastest right now.
 If you've searched, it tests only the matches. **Jump to Current Node** on a
 group header takes you straight to the node in use. Lower latency doesn't always
 mean faster speeds; your route and network still have the final say.
+
+Not connected yet? Starting with version 1.0.22, you can still check which nodes
+are reachable: tap the latency beside a node. This measures only the trip to the
+server, so test again once you're connected. Nodes that show **N/A**, such as
+Hysteria2, TUIC, and WireGuard, need a connection first, and so does **Test All**.
 
 A node that fails its test gets a red dot. Tap its ⓘ to open **Node Details**,
 and under **Latency Test** you'll see exactly why it failed, like an MTU out of

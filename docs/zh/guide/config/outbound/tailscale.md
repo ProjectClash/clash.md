@@ -15,7 +15,7 @@ proxies:
   - name: ts
     type: tailscale
     hostname: my-iphone
-    auth-key: YOUR_TAILSCALE_AUTH_KEY # 不写时用登录链接加入，见下文
+    auth-key: YOUR_TAILSCALE_AUTH_KEY # 不写时用网页登录，见下文
     udp: true
     # control-url: https://your-control-server # 使用自建控制服务器时填写
 
@@ -41,19 +41,40 @@ rules:
   才去加入 Tailnet。加入要十来秒，这期间头一两次访问可能超时，重试即可。
 - 配好后，先通过它访问一次 Tailnet 里的 100.x 地址，再到后台的设备列表里找它。
 
-### 不填 auth-key {#login-link}
+### 不填 auth-key，用网页登录 {#login-link}
 
-不填 `auth-key` 也能加入。第一次有连接走到这个节点时，日志里会打出一行登录链接：
+不想弄密钥，就不填 `auth-key`，在浏览器里登录一次。iPhone、iPad 和 Mac 上，从 1.0.22 起这样做：
+
+1. 连接 Clash，进入「代理」，给这个 Tailscale 节点测一次延迟。
+2. 停在这一页等一会儿，有时要半分钟左右。节点旁边出现「登录」后，点它，在浏览器里登录。
+3. 回到 Clash，看到「已登录 Tailscale」就好了。登录会记住，平时不用再登。
+
+::: tip 登录好了，延迟还是失败？
+没设 `exit-node` 的节点就是这样，属正常：它只通你的 Tailnet，不通公网，而测延迟要访问公网。
+「登录」按钮没了，就是登录好了，直接访问 Tailnet 里的设备就行。
+:::
+
+**弹出「登录网页可能打不开」**：你的上网流量可能正走着这个还没登录的节点。点「换节点」，先选一个
+能用的节点，再回来点「登录」。登录好以后再换回来。
+
+**一直没有「登录」按钮**：
+
+- 节点要放进策略组。只在规则里写了节点名、没放进任何策略组的，不会出现按钮。
+- 以前登录过、现在过期了：停止 Clash 再启动，重新测一次延迟。
+
+#### Apple TV 和 1.0.21 及以前的版本
+
+没有「登录」按钮，登录链接在日志里。第一次有连接走到这个节点时，日志会多出一行：
 
 ```text
 [Tailscale](ts) To start this tsnet server, restart with TS_AUTHKEY set, or go to: https://login.tailscale.com/a/…
 ```
 
-使用自建控制服务器时，链接是 `<control-url>/register/…`。在浏览器里打开链接登录，十来秒后
-节点会自己连上，不用重启。登录完成前，经它的连接都会超时；登录后身份保存在 `state-dir`
-里，之后不再要求登录。
+在浏览器里打开链接登录，十来秒后节点会自己连上，不用重启。使用自建控制服务器时，链接是
+`<control-url>/register/…`。配置里的 `log-level` 要是 `info` 才看得到这行；设成 `warning` 或
+更高时看不到。
 
-配置里的 `log-level` 要是 `info`，日志里才看得到这行链接；设成 `warning` 或更高时看不到。
+登录完成前，经它的连接都会超时。
 
 ## 设备身份保存在哪里 {#state-dir}
 
@@ -116,7 +137,7 @@ proxies:
 | 字段 | 填写方式 |
 | --- | --- |
 | `hostname` | 这台设备在 Tailnet 中显示的名称。 |
-| `auth-key` | 加入 Tailnet 用的授权密钥，在 Tailscale 后台的 **Settings › Keys** 生成；不填时用[登录链接](#login-link)加入。 |
+| `auth-key` | 加入 Tailnet 用的授权密钥，在 Tailscale 后台的 **Settings › Keys** 生成；不填时[用网页登录](#login-link)。 |
 | `control-url` | 使用自建控制服务器时填写，普通 Tailscale 可省略。 |
 | `udp` | 是否让 UDP 流量也走这个节点。 |
 | `accept-routes` | 是否接受 Tailnet 里发布的子网路由。 |
