@@ -97,11 +97,11 @@ If an old profile still has a `relay` group, Clash asks you to sort it out under
 
 When a subscription runs as **Original**, you can also set a dialer proxy on a node directly:
 
-1. Tap the profile name in the top-left corner of Home to open **Profile Center**, then tap ⓘ next to the profile.
+1. Tap **Profiles** at the bottom, then tap ⓘ next to the profile.
 2. Tap **Proxies**, then the node.
 3. Under **Routing**, tap **Dialer Proxy**, pick a node or group, and tap **Save**.
 
-On iPad, you can also open Profile Center from **Profiles** in the sidebar. On Mac, click **Profiles** in the sidebar, click the profile name, then open **Proxies**.
+On iPad, open **Profiles** in the sidebar. On Mac, click **Profiles** in the sidebar, click the profile name, then open **Proxies**.
 After you change it, the profile stops updating with its subscription.
 
 ## In YAML

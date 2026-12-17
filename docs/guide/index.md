@@ -49,11 +49,11 @@ passwords, or keys, and scrub your logs first.
 
 ### 1. Add a profile
 
-- iPhone: tap the profile name at the top left of Home to open **Profile Center**.
-- iPad and Mac: open **Profiles** in the sidebar.
+- iPhone: with no profile yet, add one right on Home. Later, tap **Profiles** at
+  the bottom, then **Add Profile** at the top right.
+- iPad and Mac: open **Profiles** in the sidebar, then choose **Add Profile**.
 
-Then, under **Add Profile**, paste a Profile URL or configuration text, scan a
-QR code, or import a file. Whatever's easiest. On Apple TV, just enter a Profile
+Paste a Profile URL, scan a QR code, or import a file. Whatever's easiest. On Apple TV, just enter a Profile
 URL that starts with http or https.
 
 <figure class="guide-steps">

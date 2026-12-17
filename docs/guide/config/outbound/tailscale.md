@@ -64,7 +64,7 @@ the public internet, and the latency test needs the internet. Once the **Sign In
 button is gone, you're signed in. Just open a device in your Tailnet.
 :::
 
-**If you see “Sign-In Page May Not Load”**, your traffic may be going through this
+**If you see “Change Node Before Signing In”**, your traffic may be going through this
 very node, which isn't signed in yet. Choose **Change Node**, pick a node that
 works, then come back and choose **Sign In**. Switch back once you're signed in.
 

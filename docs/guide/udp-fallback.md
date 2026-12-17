@@ -46,15 +46,15 @@ Either of these means you're probably leaking:
 
 | Setting | What you get |
 |---|---|
-| **Reject QUIC** | The one most people want. Web pages and apps switch to the proxy on their own; calls, FaceTime, and games keep working. |
+| **Reject QUIC** | The one most people want. Web pages switch to the proxy on their own. Calls, FaceTime, and games keep working, but they still show your real IP. |
 | Reject QUIC on 443 and 80 | Same as above, and also covers a rarely used port. |
-| Reject all fallthrough UDP | Nothing leaks. But when your node can't carry UDP, calls and games won't connect. |
+| Reject all fallthrough UDP | UDP that can't use the proxy no longer leaks. But when your node can't carry UDP, calls and games won't connect. |
 | Off | The default. Your configuration runs as written. |
 
 ## Where to find it
 
 - **iPhone and iPad**: More › Client Settings › UDP Fallback.
-- **Mac**: choose **Settings…** (⌘,) in the menu bar menu to open More, then Client Settings › UDP Fallback.
+- **Mac**: open More in the sidebar (⌘,), then Client Settings › UDP Fallback.
 - **Apple TV**: not available.
 
 Your pick takes effect right away and applies to all your profiles.

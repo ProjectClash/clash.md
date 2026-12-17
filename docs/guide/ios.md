@@ -18,7 +18,7 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: Add a profile
-      text: Under Add Profile, paste a Profile URL, scan a QR code, or import a file. Or use Create Profile to build one from nodes and rules you already have.
+      text: Under Add Profile, paste a Profile URL, scan a QR code, or import a file. Or choose Use Custom Nodes to build one from nodes and rules you already have.
     - "@type": HowToStep
       position: 2
       name: Choose a mode and route
@@ -51,22 +51,21 @@ connections, and making sure a new setting has actually kicked in.
 
 ### Open the profile list
 
-- iPhone: tap the profile name at the top left of Home to open
-  **Profile Center**. Your profiles are listed at the top.
+- iPhone: tap **Profiles** at the bottom. Your profiles are listed at the top.
 - iPad: open **Profiles** in the sidebar. In a narrow Split View window, it works
   like iPhone.
 
 Below the list are **Modules**, **Nodes**, **Rules**, and **Overrides**. Every
 item in the last three shows which profile is using it.
 
-Further down, the **Add Profile** card gives you three ways in:
+To add a profile, tap **Add Profile** at the top right. There are four ways in:
 
-- paste a Profile URL into the link field;
-- tap **Scan QR Code** (you can also pick a QR code from Photos);
-- tap **Import File**.
+- **Paste Link**: paste the Profile URL from your provider;
+- **Scan QR Code**: you can also pick a QR code from Photos;
+- **Import File**;
+- **Use Custom Nodes**: pick your nodes and rules to build a new profile.
 
-To build a new profile from nodes and rules you already have, tap ⊕ at the top
-right, choose **Create Profile**, and pick your nodes and rules.
+With no profile yet, you can add one right on Home.
 
 Tap a row to switch. The active profile gets a checkmark, and the name on Home
 changes to match. Touch and hold a row to update it, copy its link, or delete it.
@@ -115,27 +114,25 @@ Clash asks first: **Switch to Global Mode?** Tap **Choose Node** to pick a node
 for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't be
 used at all, you'll see **Global Mode Unavailable** and the reason why.
 
-### Switch modes by network {#mode-by-network}
+### Mode by Network {#mode-by-network}
 
 Direct at home, Rule when you're out? Starting with version 1.0.22, Clash can
 follow your network and switch by itself. Open **More › Mode by Network**, turn it
 on, and choose Rule, Global, or Direct for each network:
 
-- **Cellular** and **Other Wi-Fi** are always there. Any Wi-Fi you haven't listed,
-  and any wired network, counts as Other Wi-Fi.
-- **Your own Wi-Fi**: while you're on it, tap **Add Current Wi-Fi**, or tap
-  **Enter a Name**.
+- **Cellular** and **Other Networks** are always there. Any Wi-Fi you haven't
+  listed, and any wired network, counts as Other Networks.
+- **Your own Wi-Fi**: while you're on it, tap **Add** with its name, or tap
+  **Enter Wi-Fi Name**.
 
 While Clash is connected, joining a network switches to that network's mode, and
-Home shows which network it's following.
+Home says so, like **Wi-Fi “Home” automatically uses Direct**.
 
 - **Need another mode for now?** Switch on Home as usual. The mode you pick lasts
   until the network changes.
 - **Don't want it anymore?** Turn it off, and the mode stays where it is.
-- **Chose Global, but it says it runs by Rule for now?** This configuration has no
-  usable node for Global. Pick a working node for `GLOBAL`.
-- **Says the setting has no effect here?** Your On Demand settings disconnect on
-  that Wi-Fi.
+- **Says no node is chosen for Global yet?** Pick a working node for `GLOBAL`.
+- **Says Clash disconnects on this Wi-Fi?** Change that in **On Demand**.
 
 ## Choose a route
 
@@ -155,8 +152,9 @@ mean faster speeds; your route and network still have the final say.
 
 Not connected yet? Starting with version 1.0.22, you can still check which nodes
 are reachable: tap the latency beside a node. This measures only the trip to the
-server, so test again once you're connected. Nodes that show **N/A**, such as
-Hysteria2, TUIC, and WireGuard, need a connection first, and so does **Test All**.
+server, so test again once you're connected. Nodes that show **Connect First**,
+such as Hysteria2, TUIC, and WireGuard, need a connection first, and so does
+**Test All**.
 
 A node that fails its test gets a red dot. Tap its ⓘ to open **Node Details**,
 and under **Latency Test** you'll see exactly why it failed, like an MTU out of
@@ -175,7 +173,7 @@ and Clash connects by itself when your conditions are met.
 
 ## Inspect active connections
 
-- iPhone: **Utilities** → **This Connection** → **Activity**.
+- iPhone: **More** → **Activity**.
 - iPad: open **Activity** in the sidebar. In a narrow Split View window, use
   the iPhone path.
 
@@ -219,7 +217,7 @@ pull down.
 - **Change a node manually:** with that setting on, only connections through the
   group you changed are closed; other groups aren't touched. With it off, old
   connections are left alone. The setting is under
-  **More › App Settings › Client Settings**.
+  **More › Client Settings**.
 - **Stop and start again:** every connection closes, and everything that
   reconnects uses your current settings.
 

@@ -17,7 +17,7 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: Open Modules
-      text: In Profile Center, choose Modules.
+      text: In Profiles, choose Modules.
     - "@type": HowToStep
       position: 2
       name: Add a module
@@ -54,8 +54,8 @@ every configuration gets it.
 
 ## Open Modules
 
-- iPhone: on Home, tap the current Profile name at the top left to open
-  **Profile Center**, then tap **Modules** below your Profiles.
+- iPhone: tap **Profiles** at the bottom, then **Modules** below your Profiles.
+  Home has a **Modules** row, too.
 - iPad: open **Profiles** from the sidebar, then tap **Modules** below your
   Profiles.
 - Mac: open **Profiles** from the sidebar, then click the **Modules** row below
@@ -68,7 +68,7 @@ The **Modules** row shows where things stand: **Certificate Needed**,
 
 Three ways in. Pick whichever's handy:
 
-- **⊕ Add Module** at the top right: choose **Link** and paste a module link,
+- **Add Module** at the top right: choose **Link** and paste a module link,
   or **Manual** and write it yourself. **Name** is optional. Tap **Add** and
   you're done.
 - **The Add Module card** at the bottom: tap the paste button next to **Module
@@ -119,8 +119,8 @@ its main job; only those options are ignored.
   right; drag to change the order there. **Update All** at the bottom updates
   every module.
 - Mac: Control-click a module to **Update**, **Copy Link** (again only for
-  modules added from a link), **Move Up**, **Move Down**, or **Delete**; use ＋
-  in the toolbar to add a module and ⟳ to update all.
+  modules added from a link), **Move Up**, **Move Down**, or **Delete**. In
+  the toolbar, use **Add Module** to add one and ⟳ to update all.
 
 Modules work with every configuration, and switching configurations leaves
 each one on or off as it was. If the current configuration can't use modules,

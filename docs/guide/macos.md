@@ -18,7 +18,7 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: Add a profile
-      text: In the Add Profile card, paste a Profile URL or configuration text, scan a QR code, or import a file. Or click ＋ in the toolbar and follow the steps.
+      text: In the Add Profile card, paste a Profile URL or configuration text, scan a QR code, or import a file. Or click Add Profile in the toolbar and follow the steps.
     - "@type": HowToStep
       position: 2
       name: Choose a mode and route
@@ -57,7 +57,7 @@ Two ways to add a profile:
 
 - In the **Add Profile** card, paste a Profile URL or configuration text, scan a
   QR code (even one in an image), or import a file.
-- Click ＋ in the toolbar to open **Add Profile**, which walks you through
+- Click **Add Profile** in the toolbar, which walks you through
   picking node sources and a rule scheme. Or just use the original
   configuration as is.
 
@@ -148,9 +148,8 @@ them. If a node or mode switch fails, or Clash can't connect, you'll get a
 notice even with the main window closed. To dig into profiles, rules, DNS, logs,
 or connection details, click **Open Clash** at the top of the menu.
 
-To have Clash open when you log in, choose **Settings…** (⌘,) in the menu,
-which opens **More**. Go to **App Settings › Client Settings** and, under
-**General**, turn on **Launch Clash at login**. If macOS asks for approval,
+To have Clash open when you log in, open **More** in the sidebar (⌘,). Go to
+**Client Settings** and, under **General**, turn on **Launch Clash at login**. If macOS asks for approval,
 allow it in System Settings › General › Login Items.
 
 ## Inspect active connections
@@ -200,7 +199,7 @@ or press ⌘R.
 - **Change a node manually:** with that setting on, only connections through the
   group you changed are closed; other groups aren't touched. With it off, old
   connections are left alone. The setting is under
-  **More › App Settings › Client Settings**.
+  **More › Client Settings**.
 - **Stop and start again:** every connection closes, and everything that
   reconnects uses your current settings.
 

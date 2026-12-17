@@ -98,7 +98,7 @@ add a subscription URL you chose and trust.
 :::
 
 ::: tip DNS test looks wrong after switching configurations?
-Make sure Clash is connected. Then go to **More › DNS › DNS Query** and tap
+Make sure Clash is connected. Then go to **More › DNS Query** and tap
 **Flush DNS Cache**, then **Flush Fake-IP Cache**. Keep the current
 configuration running and run the DNS leak test again.
 
