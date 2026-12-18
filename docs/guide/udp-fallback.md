@@ -48,7 +48,7 @@ Either of these means you're probably leaking:
 |---|---|
 | **Reject QUIC** | The one most people want. Web pages switch to the proxy on their own. Calls, FaceTime, and games keep working, but they still show your real IP. |
 | Reject QUIC on 443 and 80 | Same as above, and also covers a rarely used port. |
-| Reject all fallthrough UDP | UDP that can't use the proxy no longer leaks. But when your node can't carry UDP, calls and games won't connect. |
+| Reject all UDP that can't use the proxy | UDP that can't use the proxy no longer leaks. But when your node can't carry UDP, calls and games won't connect. |
 | Off | The default. Your configuration runs as written. |
 
 ## Where to find it

@@ -68,13 +68,15 @@ The **Modules** row shows where things stand: **Certificate Needed**,
 
 Three ways in. Pick whichever's handy:
 
-- **Add Module** at the top right: choose **Link** and paste a module link,
-  or **Manual** and write it yourself. **Name** is optional. Tap **Add** and
+- **Add Module** at the top right: choose **Link** and paste a module link
+  or tap **Import File**, or choose **Manual** and write it yourself. You can add
+  several links or files at once. **Name** is optional. Tap **Add** and
   you're done.
 - **The Add Module card** at the bottom: tap the paste button next to **Module
   Link**, and whatever module link or module text is on your clipboard goes
   straight in. Or type a link into **Module Link** and press **done** on the
-  keyboard (Return on Mac). **New Module** starts you off with a template.
+  keyboard (Return on Mac). **Import File** adds module files, and **New Module**
+  starts you off with a template.
 - **Install links on the web**: `clash://install-module?url=<encoded module
   link>`. Opening one just fills in **Add Module** for you; nothing is
   installed until you tap **Add**. To put one on your own site, see
@@ -233,7 +235,7 @@ panel scripts.
 A module is just a plain-text file: `#!` lines at the top give its name,
 description, and settings, and `[sections]` below hold rules, rewrites, and
 scripts. Host it at any http(s) address and paste the link into **Add
-Module**. Only need it on your own devices? Choose **Manual** and paste in the
+Module**. Only need it on your own devices? Import the file, or choose **Manual** and paste in the
 whole text.
 
 ### The smallest module
@@ -346,8 +348,8 @@ keep them from colliding with other modules'.
 
 1. **Check module details first.** Lines with mistakes or unsupported syntax
    go to **Skipped**, each with its reason. A script that couldn't be
-   downloaded says why too, for example "This script couldn't be downloaded:
-   the server couldn't be reached."
+   downloaded says why too, for example "This script couldn't be downloaded.
+   Check your network and try again."
 2. **Turn on log recording.** In Activity, switch to **Logs**, open **Log
    Settings** from ⋯ at the top right, and turn on **Record Logs** (off by
    default). From then on, whatever `console.log` writes is recorded, marked

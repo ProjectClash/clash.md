@@ -27,21 +27,21 @@ Clash 1.0.19 or later on iPhone, iPad, or Mac. You can't create a proxy chain on
 
 If your provider's subscription is already in Clash, you have your entry node. Add the exit node (your residential IP) yourself:
 
-1. Go to **Proxies** and tap ⊕ in the top-right corner.
+1. Go to **Proxies** and tap + in the top-right corner.
 2. If you have a link such as `socks5://` or `vless://`, paste it. If you only have an address, port, username, and password, tap **Manual** and fill them in.
 
 ## Three steps
 
 ### 1. Create a proxy chain
 
-Go to **Proxies**, tap ⊕ in the top-right corner, and choose **New Proxy Chain**.
+Go to **Proxies**, tap + in the top-right corner, and choose **New Proxy Chain**.
 On Mac, click + in the top-right corner of **Proxies** and choose **New Proxy Chain…**.
 
 <figure class="guide-steps">
-  <img src="/screenshots/guide/chain-1a-en.webp" alt="The Proxies page, with ⊕ in the top-right corner" width="681" height="940" loading="lazy">
+  <img src="/screenshots/guide/chain-1a-en.webp" alt="The Proxies page, with + in the top-right corner" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
   <img src="/screenshots/guide/chain-1b-en.webp" alt="New Proxy Chain in Add Nodes" width="681" height="940" loading="lazy">
-  <span>Tap ⊕ on Proxies</span>
+  <span>Tap + on Proxies</span>
   <span>Choose New Proxy Chain</span>
 </figure>
 

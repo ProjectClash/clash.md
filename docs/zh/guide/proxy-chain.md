@@ -27,21 +27,21 @@ iPhone、iPad 和 Mac 上的 Clash 1.0.19 及以后。Apple TV 上不能新建�
 
 机场订阅已经在 Clash 里，前置节点就有了。出口节点（比如住宅 IP）要自己加：
 
-1. 进入「代理」，点右上角的 ⊕。
+1. 进入「代理」，点右上角的 ＋。
 2. 有 `socks5://`、`vless://` 这类链接就直接粘贴；卖家只给了地址、端口、账号密码的，点「手动」填上。
 
 ## 三步配好
 
 ### 1. 新建链式代理
 
-进入「代理」，点右上角的 ⊕，选「新建链式代理」。
+进入「代理」，点右上角的 ＋，选「新建链式代理」。
 Mac 上在「代理」页点右上角的 ＋，选「新建链式代理…」。
 
 <figure class="guide-steps">
-  <img src="/screenshots/guide/chain-1a-zh.webp" alt="“代理”页，右上角的 ⊕" width="681" height="940" loading="lazy">
+  <img src="/screenshots/guide/chain-1a-zh.webp" alt="“代理”页，右上角的 ＋" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
   <img src="/screenshots/guide/chain-1b-zh.webp" alt="“添加节点”里的“新建链式代理”" width="681" height="940" loading="lazy">
-  <span>点“代理”页右上角的 ⊕</span>
+  <span>点“代理”页右上角的 ＋</span>
   <span>选“新建链式代理”</span>
 </figure>
 

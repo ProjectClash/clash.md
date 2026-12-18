@@ -58,7 +58,7 @@ connections, and making sure a new setting has actually kicked in.
 Below the list are **Modules**, **Nodes**, **Rules**, and **Overrides**. Every
 item in the last three shows which profile is using it.
 
-To add a profile, tap **Add Profile** at the top right. There are four ways in:
+To add a profile, tap + at the top right. There are four ways in:
 
 - **Paste Link**: paste the Profile URL from your provider;
 - **Scan QR Code**: you can also pick a QR code from Photos;
@@ -68,7 +68,7 @@ To add a profile, tap **Add Profile** at the top right. There are four ways in:
 With no profile yet, you can add one right on Home.
 
 Tap a row to switch. The active profile gets a checkmark, and the name on Home
-changes to match. Touch and hold a row to update it, copy its link, or delete it.
+changes to match. You can also tap the profile name on Home to switch there. Touch and hold a row to update it, copy its link, or delete it.
 
 Tap a row's ⓘ to open its configuration page:
 
@@ -131,7 +131,8 @@ Home says so, like **Wi-Fi “Home” automatically uses Direct**.
 - **Need another mode for now?** Switch on Home as usual. The mode you pick lasts
   until the network changes.
 - **Don't want it anymore?** Turn it off, and the mode stays where it is.
-- **Says no node is chosen for Global yet?** Pick a working node for `GLOBAL`.
+- **Says no node is chosen for Global yet?** Tap the line and pick a
+  working node for `GLOBAL`. Clash switches to Global right away.
 - **Says Clash disconnects on this Wi-Fi?** Change that in **On Demand**.
 
 ## Choose a route

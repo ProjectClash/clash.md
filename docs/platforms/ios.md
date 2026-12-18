@@ -104,7 +104,7 @@ pageClass: clash-platform-page
             <img src="/screenshots/platforms/ios/gallery/iphone-02.webp" alt="iPhone · Profiles" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-03.webp" alt="iPhone · Proxies and policy groups" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-04.webp" alt="iPhone · Routing rules" loading="lazy">
-            <img src="/screenshots/platforms/ios/gallery/iphone-05.webp" alt="iPhone · Network Tools" loading="lazy">
+            <img src="/screenshots/platforms/ios/gallery/iphone-05.webp" alt="iPhone · More" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-06.webp" alt="iPhone · Modules and HTTPS decryption" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-07.webp" alt="iPhone · Module details with panel and settings" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/iphone-08.webp" alt="iPhone · Viewing the source of a large configuration" loading="lazy">
@@ -116,7 +116,7 @@ pageClass: clash-platform-page
             <img src="/screenshots/platforms/ios/gallery/ipad-02.webp" alt="iPad · Profiles" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/ipad-03.webp" alt="iPad · Proxies and policy groups" loading="lazy">
             <img src="/screenshots/platforms/ios/gallery/ipad-04.webp" alt="iPad · Routing rules" loading="lazy">
-            <img src="/screenshots/platforms/ios/gallery/ipad-05.webp" alt="iPad · Network Tools" loading="lazy">
+            <img src="/screenshots/platforms/ios/gallery/ipad-05.webp" alt="iPad · More" loading="lazy">
           </div>
         </div>
       </div>

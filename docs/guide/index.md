@@ -50,18 +50,19 @@ passwords, or keys, and scrub your logs first.
 ### 1. Add a profile
 
 - iPhone: with no profile yet, add one right on Home. Later, tap **Profiles** at
-  the bottom, then **Add Profile** at the top right.
-- iPad and Mac: open **Profiles** in the sidebar, then choose **Add Profile**.
+  the bottom, then + at the top right.
+- iPad and Mac: open **Profiles** in the sidebar, then + at the top
+  right.
 
 Paste a Profile URL, scan a QR code, or import a file. Whatever's easiest. On Apple TV, just enter a Profile
 URL that starts with http or https.
 
 <figure class="guide-steps">
-  <img src="/screenshots/guide/connect-1a-en.webp" alt="iPhone Home before connecting, with the profile name at the top left" width="681" height="940" loading="lazy">
+  <img src="/screenshots/guide/connect-1a-en.webp" alt="iPhone Home before connecting, with Profiles in the middle of the tab bar" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
-  <img src="/screenshots/guide/connect-1b-en.webp" alt="The Add Profile card in Profile Center" width="681" height="940" loading="lazy">
-  <span>Tap the profile name on Home</span>
-  <span>Paste a link, scan, or import under Add Profile</span>
+  <img src="/screenshots/guide/connect-1b-en.webp" alt="The Profiles page with + open at the top right, showing four ways to add a profile" width="681" height="940" loading="lazy">
+  <span>Tap Profiles at the bottom</span>
+  <span>Tap + to paste a link, scan, or import</span>
 </figure>
 
 ### 2. Choose a route

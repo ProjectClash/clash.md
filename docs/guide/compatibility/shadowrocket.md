@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility/shadowrocket
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the subscription URL from Shadowrocket to Clash. The mihomo format and Base64 node lists both work. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"How do I use ss:// and other Shadowrocket node parameters in Clash?","acceptedAnswer":{"@type":"Answer","text":"Paste node links and Base64 node lists into Add Profile › Use Custom Nodes › File › Paste YAML text (on Mac, skip Use Custom Nodes) to create a profile. To add one to an existing profile, paste it into that profile''s Custom Nodes. A QR code for a subscription URL can be scanned straight in."}},{"@type":"Question","name":"How do I move Shadowrocket rules and modules?","acceptedAnswer":{"@type":"Answer","text":"Modules install into Clash Modules from a pasted link. Rules need to be set up again with Clash rules."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the subscription URL from Shadowrocket to Clash. The mihomo format and Base64 node lists both work. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"How do I use ss:// and other Shadowrocket node parameters in Clash?","acceptedAnswer":{"@type":"Answer","text":"Paste node links and Base64 node lists into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source) to create a profile. To add one to an existing profile, paste it into that profile''s Custom Nodes. A QR code for a subscription URL can be scanned straight in."}},{"@type":"Question","name":"How do I move Shadowrocket rules and modules?","acceptedAnswer":{"@type":"Answer","text":"Modules install into Clash Modules from a pasted link. Rules need to be set up again with Clash rules."}}]}'
 ---
 
 # Is Clash compatible with Shadowrocket?
@@ -37,14 +37,21 @@ match, the same server connects just like before.
   links**: scan them in Clash or paste them into **Add Profile**.
 - **Node links** such as `ss://`, `ssr://`, `vmess://`, `vless://`, `trojan://`,
   `hysteria2://`, `tuic://`, or `anytls://`, **and Base64 node lists**: paste
-  them into **Add Profile › Use Custom Nodes › File › Paste YAML text** (on Mac, skip **Use Custom Nodes**) to create a profile. Nodes Clash
+  them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. Nodes Clash
   can't use are skipped. To add one to an existing profile, paste it into that
   profile's **Custom Nodes**, one at a time.
 
-## Can I import a Shadowrocket export?
+## Can I import a Shadowrocket export? {#conf}
 
-Yes. Import the `.conf` you exported from Shadowrocket under
-**Add Profile › Import File**. Its nodes come in, with Default Rules.
+Yes. The nodes in the `.conf` come in, with Default Rules:
+
+- **iPhone and iPad**: go to **Add Profile (+) › Use Custom Nodes › File ›
+  Choose Clash YAML File** and pick the `.conf`. Skip **Import File**; you may
+  not be able to pick it there.
+- **Mac**: open the `.conf` in TextEdit, select all, and copy. Then go to **Add Profile (+)
+  › Add Source › File** and click **Paste** next to **Paste YAML text**.
+
+Good to know:
 
 - Shadowrocket's groups and rules don't come with it. Set them up again in
   Clash.

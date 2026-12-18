@@ -11,7 +11,7 @@ head:
       href: https://clash.md/guide/compatibility
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash 就行，mihomo 格式和 Base64 节点列表都认。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。"}},{"@type":"Question","name":"服务商提供的配置地址可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"机场给的是 mihomo 格式或 Base64 节点列表，都能直接用。有的机场按 App 名字决定给什么格式，订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"可以继续使用同一台服务器吗？","acceptedAnswer":{"@type":"Answer","text":"能，只要它用的协议 Clash 支持，需要的参数也都对得上。"}},{"@type":"Question","name":"单条 ss:// 链接或 Base64 节点列表怎么用？","acceptedAnswer":{"@type":"Answer","text":"粘贴到添加配置 › 用自建节点 › 文件 › 粘贴配置内容（Mac 上跳过“用自建节点”），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的自建节点里。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash 就行，mihomo 格式和 Base64 节点列表都认。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。"}},{"@type":"Question","name":"服务商提供的配置地址可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"机场给的是 mihomo 格式或 Base64 节点列表，都能直接用。有的机场按 App 名字决定给什么格式，订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"可以继续使用同一台服务器吗？","acceptedAnswer":{"@type":"Answer","text":"能，只要它用的协议 Clash 支持，需要的参数也都对得上。"}},{"@type":"Question","name":"单条 ss:// 链接或 Base64 节点列表怎么用？","acceptedAnswer":{"@type":"Answer","text":"粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的自建节点里。"}}]}'
 ---
 
 # Clash 与常见代理软件的兼容性
@@ -46,8 +46,8 @@ head:
 | mihomo 配置文件 | 直接导入 |
 | 订阅链接（mihomo 格式或 Base64 节点列表） | 点**添加配置**粘贴进去；加不上时换一下[下载身份](#远程请求如何标识-clash) |
 | 订阅链接的二维码 | 扫码添加 |
-| `ss://`、`vmess://` 这类节点链接，或 Base64 节点列表 | 粘贴到**添加配置 › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上跳过**用自建节点**），自动生成一份配置；想加进已有配置，就粘贴到它的**自建节点**里，一次一条 |
-| 小火箭导出的 `.conf` 文件 | 点**添加配置 › 导入文件**，只导入节点 |
+| `ss://`、`vmess://` 这类节点链接，或 Base64 节点列表 | 粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置；想加进已有配置，就粘贴到它的**自建节点**里，一次一条 |
+| 小火箭导出的 `.conf` 文件 | 照[这里的步骤](/zh/guide/compatibility/shadowrocket#conf)导入，只导入节点 |
 | 别家 App 的模块链接 | 粘贴到**添加模块** |
 
 支持哪些协议，见[支持的协议](/zh/guide/protocols)。
@@ -98,7 +98,9 @@ User-Agent: clash.meta/1.19.33 Clash/v1.0.13.152 Darwin/25.0.0 iPhone18,2
 
 ### 单条 `ss://` 链接或 Base64 节点列表怎么用？
 
-粘贴到**添加配置 › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上跳过**用自建节点**），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的**自建节点**里。
+粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的**自建节点**里。
+
+iPhone、iPad 上点了**用自建节点**，要是先看到一列节点，拉到最下面点**创建节点**，再选**文件**。
 
 ### 提到这些品牌是否代表存在合作关系？
 

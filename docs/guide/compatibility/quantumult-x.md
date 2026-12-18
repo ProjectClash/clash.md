@@ -27,7 +27,7 @@ rebuild your routing with Clash rules.
 
 - subscription URLs that serve the mihomo format or a Base64 node list;
 - node links such as `ss://`, `ssr://`, and `vmess://`: paste them into
-  **Add Profile › Use Custom Nodes › File › Paste YAML text** (on Mac, skip **Use Custom Nodes**), or into a profile's **Custom Nodes**;
+  **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**), or into a profile's **Custom Nodes**;
 - any other server you can add again from its settings in the node editor.
 
 ## How to migrate
@@ -35,7 +35,7 @@ rebuild your routing with Clash rules.
 1. Ask your provider for a subscription URL in the mihomo (Clash) format.
 2. Add it in Clash with **Add Profile**. If it won't add, switch your
    **Download Identity** ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
-3. Paste node links and Base64 node lists into **Add Profile › Use Custom Nodes › File › Paste YAML text** (on Mac, skip **Use Custom Nodes**) to
+3. Paste node links and Base64 node lists into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to
    create a profile. To add one to an existing profile, paste it into that
    profile's **Custom Nodes**, one at a time.
 4. Rebuild your routing with Clash rules.

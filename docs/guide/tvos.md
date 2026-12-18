@@ -129,7 +129,7 @@ from the grid on the right. The node in use shows **In use**.
 
 **Test all** in the header tests the current group, and each node shows its
 latest result. If you picked a node by hand in a `url-test` group, choose
-**Unfix** to hand the choice back to the group. `load-balance` and `relay`
+**Choose Automatically** to hand the choice back to the group. `load-balance` and `relay`
 groups don't let you pick by hand, and the screen tells you why.
 
 In Rule mode, different apps and sites can take different routes, so there's no

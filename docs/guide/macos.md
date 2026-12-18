@@ -18,7 +18,7 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: Add a profile
-      text: In the Add Profile card, paste a Profile URL or configuration text, scan a QR code, or import a file. Or click Add Profile in the toolbar and follow the steps.
+      text: In the Add Profile card, paste a Profile URL or configuration text, scan a QR code, or import a file. Or click + in the toolbar and follow the steps.
     - "@type": HowToStep
       position: 2
       name: Choose a mode and route
@@ -57,7 +57,7 @@ Two ways to add a profile:
 
 - In the **Add Profile** card, paste a Profile URL or configuration text, scan a
   QR code (even one in an image), or import a file.
-- Click **Add Profile** in the toolbar, which walks you through
+- Click + in the toolbar, which walks you through
   picking node sources and a rule scheme. Or just use the original
   configuration as is.
 
@@ -143,8 +143,9 @@ it. Once you're connected, Home shows your status, how long you've been
 connected, and live traffic.
 
 You don't need the main window: from the menu bar you can connect, disconnect,
-switch modes, and pick nodes, and even groups with lots of nodes show all of
-them. If a node or mode switch fails, or Clash can't connect, you'll get a
+switch modes and profiles, and pick nodes, and even groups with lots of nodes
+show all of them. The icon tells you the mode: the cat has a small G in Global
+and a D in Direct. If a node or mode switch fails, or Clash can't connect, you'll get a
 notice even with the main window closed. To dig into profiles, rules, DNS, logs,
 or connection details, click **Open Clash** at the top of the menu.
 

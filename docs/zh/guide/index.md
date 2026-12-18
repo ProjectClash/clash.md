@@ -47,18 +47,18 @@ Clash 不送节点。带上你自己的 Clash 或 mihomo 配置，三步就能�
 
 ### 1. 添加配置
 
-- iPhone：还没有配置时，首页就能直接加；以后点底栏的“配置”，再点右上角“添加配置”。
-- iPad、Mac：点侧边栏的“配置”，再点“添加配置”。
+- iPhone：还没有配置时，首页就能直接加；以后点底栏的“配置”，再点右上角的 ＋。
+- iPad、Mac：点侧边栏的“配置”，再点右上角的 ＋。
 
 粘贴配置链接、扫二维码，或者导入文件，哪种顺手用哪种。
 Apple TV 上输入 http 或 https 开头的配置链接就行。
 
 <figure class="guide-steps">
-  <img src="/screenshots/guide/connect-1a-zh.webp" alt="未连接的 iPhone 首页，左上角的配置名" width="681" height="940" loading="lazy">
+  <img src="/screenshots/guide/connect-1a-zh.webp" alt="未连接的 iPhone 首页，底栏中间的“配置”" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
-  <img src="/screenshots/guide/connect-1b-zh.webp" alt="配置中心的“添加配置”卡片" width="681" height="940" loading="lazy">
-  <span>点首页左上角的配置名</span>
-  <span>在“添加配置”里粘贴链接、扫码或导入文件</span>
+  <img src="/screenshots/guide/connect-1b-zh.webp" alt="“配置”页，点开右上角的 ＋，有四种加法" width="681" height="940" loading="lazy">
+  <span>点底栏的“配置”</span>
+  <span>点右上角的 ＋，粘贴链接、扫码或导入文件</span>
 </figure>
 
 ### 2. 选择线路
