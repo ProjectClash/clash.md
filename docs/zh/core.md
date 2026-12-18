@@ -59,15 +59,15 @@ pageClass: core-product-page
     <h1><span>快，是实测。</span><span>信任，是开源。</span></h1>
     <p class="core-hero-lede">Clash Core 是 Clash 客户端里真正干活的内核：每条连接、每次 DNS 查询、每条规则，都由它处理。它基于成熟的 mihomo，专门为 Apple 设备调校过，跑得快，内存占得少。流量就在你自己的设备上处理，速度是真机实测，完整源码公开，谁都能查。</p>
     <div class="product-actions">
-      <a class="product-action product-action--primary" href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.34-clash.3" target="_blank" rel="noopener noreferrer">下载最新 SDK</a>
+      <a class="product-action product-action--primary" href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.35-clash.2" target="_blank" rel="noopener noreferrer">下载最新 SDK</a>
       <a class="product-action product-action--secondary" href="https://github.com/ProjectClash/Clash" target="_blank" rel="noopener noreferrer">查看完整源码</a>
     </div>
   </div>
   <div class="core-release-panel" aria-label="最新 Clash Core SDK 及其上游内核">
     <img class="core-logo" src="/brand/clash-app-icon.svg" alt="Clash Core 标志" width="256" height="256">
     <p>最新 SDK</p>
-    <strong><a href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.34-clash.3" target="_blank" rel="noopener noreferrer">v1.19.34-clash.3</a></strong>
-    <div class="core-public-release"><span>上游内核</span><a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34" target="_blank" rel="noopener noreferrer">mihomo 1.19.34 ↗</a></div>
+    <strong><a href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.35-clash.2" target="_blank" rel="noopener noreferrer">v1.19.35-clash.2</a></strong>
+    <div class="core-public-release"><span>上游内核</span><a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35" target="_blank" rel="noopener noreferrer">mihomo 1.19.35 ↗</a></div>
     <div class="core-platform-chips"><span>iOS</span><span>iPadOS</span><span>macOS</span><span>tvOS</span></div>
   </div>
 </section>
@@ -117,11 +117,11 @@ pageClass: core-product-page
   <div class="core-section-heading">
     <p class="section-kicker">完整开源 · 可独立审阅</p>
     <h2 id="core-trust-title">性能可以测，<br>安全也应该能查。</h2>
-    <p>内核跟着 mihomo 稳定版走，以 GPL-3.0 许可开源。源码、构建信息和 SDK 都公开在 ProjectClash/Clash 仓库，最新的 v1.19.34-clash.3 基于 mihomo 1.19.34。内核版本号和 App Store 上客户端的版本号各算各的，对不上很正常。</p>
+    <p>内核跟着 mihomo 稳定版走，以 GPL-3.0 许可开源。源码、构建信息和 SDK 都公开在 ProjectClash/Clash 仓库，最新的 v1.19.35-clash.2 基于 mihomo 1.19.35。内核版本号和 App Store 上客户端的版本号各算各的，对不上很正常。</p>
   </div>
   <div class="core-release-facts">
-    <article><span>最新 SDK</span><strong>v1.19.34-clash.3</strong><p>完整源码与构建产物均在 GitHub</p></article>
-    <article><span>上游内核</span><strong>mihomo 1.19.34</strong><p>跟随 mihomo 稳定版本</p></article>
+    <article><span>最新 SDK</span><strong>v1.19.35-clash.2</strong><p>完整源码与构建产物均在 GitHub</p></article>
+    <article><span>上游内核</span><strong>mihomo 1.19.35</strong><p>跟随 mihomo 稳定版本</p></article>
     <article><span>Apple 平台</span><strong>5 种运行环境</strong><p>iOS 真机与模拟器、macOS、tvOS 真机与模拟器</p></article>
   </div>
 </section>

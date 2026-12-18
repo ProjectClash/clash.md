@@ -59,15 +59,15 @@ pageClass: core-product-page
     <h1><span>Speed you can measure.</span><span>Code you can read.</span></h1>
     <p class="core-hero-lede">Clash Core is the core that does the real work inside the Clash app: it handles every connection, every DNS lookup, and every rule. Built on the proven mihomo and tuned for Apple devices, it's fast and easy on memory. Your traffic is handled on your own device, the speed numbers come from real hardware, and the complete source code is public for anyone to check.</p>
     <div class="product-actions">
-      <a class="product-action product-action--primary" href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.34-clash.3" target="_blank" rel="noopener noreferrer">Download the latest SDK</a>
+      <a class="product-action product-action--primary" href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.35-clash.2" target="_blank" rel="noopener noreferrer">Download the latest SDK</a>
       <a class="product-action product-action--secondary" href="https://github.com/ProjectClash/Clash" target="_blank" rel="noopener noreferrer">View source code</a>
     </div>
   </div>
   <div class="core-release-panel" aria-label="Latest Clash Core SDK and its upstream core">
     <img class="core-logo" src="/brand/clash-app-icon.svg" alt="Clash Core logo" width="256" height="256">
     <p>Latest SDK</p>
-    <strong><a href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.34-clash.3" target="_blank" rel="noopener noreferrer">v1.19.34-clash.3</a></strong>
-    <div class="core-public-release"><span>Upstream core</span><a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34" target="_blank" rel="noopener noreferrer">mihomo 1.19.34 ↗</a></div>
+    <strong><a href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.35-clash.2" target="_blank" rel="noopener noreferrer">v1.19.35-clash.2</a></strong>
+    <div class="core-public-release"><span>Upstream core</span><a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35" target="_blank" rel="noopener noreferrer">mihomo 1.19.35 ↗</a></div>
     <div class="core-platform-chips"><span>iOS</span><span>iPadOS</span><span>macOS</span><span>tvOS</span></div>
   </div>
 </section>
@@ -117,11 +117,11 @@ pageClass: core-product-page
   <div class="core-section-heading">
     <p class="section-kicker">Open source · independently reviewable</p>
     <h2 id="core-trust-title">You can measure the speed.<br>You should be able to check the security, too.</h2>
-    <p>Clash Core tracks stable mihomo releases and is open source under GPL-3.0. Its source code, build details, and SDK releases are all public at ProjectClash/Clash. The latest, v1.19.34-clash.3, is based on mihomo 1.19.34. The core's version number is separate from the client's App Store version, so don't expect them to match.</p>
+    <p>Clash Core tracks stable mihomo releases and is open source under GPL-3.0. Its source code, build details, and SDK releases are all public at ProjectClash/Clash. The latest, v1.19.35-clash.2, is based on mihomo 1.19.35. The core's version number is separate from the client's App Store version, so don't expect them to match.</p>
   </div>
   <div class="core-release-facts">
-    <article><span>Latest SDK</span><strong>v1.19.34-clash.3</strong><p>Complete source and build artifacts are on GitHub</p></article>
-    <article><span>Upstream core</span><strong>mihomo 1.19.34</strong><p>Follows stable mihomo releases</p></article>
+    <article><span>Latest SDK</span><strong>v1.19.35-clash.2</strong><p>Complete source and build artifacts are on GitHub</p></article>
+    <article><span>Upstream core</span><strong>mihomo 1.19.35</strong><p>Follows stable mihomo releases</p></article>
     <article><span>Apple platforms</span><strong>5 environments</strong><p>iOS device and simulator, macOS, tvOS device and simulator</p></article>
   </div>
 </section>
