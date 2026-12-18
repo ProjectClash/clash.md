@@ -2282,6 +2282,7 @@ button:focus-visible {
 }
 
 .core-hero-copy {
+  container-type: inline-size;
   max-width: 760px;
 }
 
@@ -2294,7 +2295,8 @@ button:focus-visible {
   gap: 0.2em;
   margin: 0;
   border: 0;
-  font-size: clamp(58px, 6.1vw, 86px);
+  /* The longer line is about 9.8em wide: never wider than its column. */
+  font-size: min(9.8cqi, clamp(58px, 6.1vw, 86px));
   line-height: 1.01;
   letter-spacing: -0.045em;
 }
@@ -2919,7 +2921,10 @@ button:focus-visible {
     padding: 48px 16px 68px;
   }
 
-  .core-hero h1,
+  .core-hero h1 {
+    font-size: min(9.8cqi, clamp(36px, 11.3vw, 48px));
+  }
+
   :lang(zh) .core-hero h1 {
     font-size: clamp(36px, 11.3vw, 48px);
   }
