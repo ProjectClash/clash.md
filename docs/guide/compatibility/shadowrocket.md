@@ -45,11 +45,12 @@ match, the same server connects just like before.
 
 Yes. The nodes in the `.conf` come in, with Default Rules:
 
-- **iPhone and iPad**: go to **Add Profile (+) › Use Custom Nodes › File ›
-  Choose Clash YAML File** and pick the `.conf`. Skip **Import File**; you may
-  not be able to pick it there.
-- **Mac**: open the `.conf` in TextEdit, select all, and copy. Then go to **Add Profile (+)
-  › Add Source › File** and click **Paste** next to **Paste YAML text**.
+- **iPhone and iPad**: go to **Add Profile (+) › Import File** and pick the
+  `.conf`.
+- **Mac**: on the **Profiles** page, click **Import File** in the **Add Profile**
+  card and pick the `.conf`.
+
+If you can't pick the file, update Clash to 1.0.22 first.
 
 Good to know:
 
