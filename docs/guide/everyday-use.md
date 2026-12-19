@@ -116,7 +116,7 @@ setting. Here's what each change does:
 |---|---|---|
 | Switch profiles on iPhone, iPad, or Mac | Usually closed | As soon as each app reconnects |
 | Switch profiles on Apple TV | Clash disconnects and reconnects, so every connection drops | As soon as it reconnects |
-| Switch between Rule, Global, and Direct on iPhone, iPad, or Mac | Closed if **Close connections on node or mode switch** is on (the default); with it off, they stay on the old route | As soon as each app reconnects |
+| Switch between Rule, Global, and Direct on iPhone, iPad, or Mac | Closed if **Close Old Connections** is on (the default); with it off, they stay on the old route | As soon as each app reconnects |
 | Change a node manually on iPhone, iPad, or Mac | With that setting on, only connections through the changed group are closed | As soon as each app reconnects |
 | Switch a mode or node on Apple TV | Not closed; they stay on the old route | Once they close or reconnect |
 | Stop and start again | All closed | Everything that reconnects uses current settings |

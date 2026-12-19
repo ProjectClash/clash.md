@@ -138,7 +138,7 @@ Apple TV 上的“连接”只能看：关不了单条连接，也没有“全�
 - **DNS**：看配置里的 DNS 服务器，只能看不能改。
 - **User-Agent**：Clash 下载配置时报的名字，可选 Clash（默认）、FlClash 或 Clash Verge。
   有的配置链接会按这个名字返回不同格式，没特别需要就保持 Clash。
-- **在本网络共享**：让同一网络里的其他设备把这台 Apple TV 当 HTTP / SOCKS5 代理用，
+- **局域网共享**：让同一网络里的其他设备把这台 Apple TV 当 HTTP / SOCKS5 代理用，
   端口、用户名和密码按配置里的来；只在连着时能用。
 - **外部控制器**：“使用配置”或“局域网”。选了局域网，Mac 上的
   [clash-cli](/zh/guide/clash-cli) 就能通过局域网遥控这台 Apple TV；页面上显示地址、
