@@ -37,7 +37,7 @@ Quantumult X 有[自己的配置写法](https://github.com/crossutility/Quantumu
 
 以 `.conf` 或 `.snippet` 结尾，或者含 `[rewrite_local]`、`[mitm]`、`[filter_local]`、`[task_local]` 段的资源，可以直接导入 Clash 的[模块](/zh/guide/modules)：到**模块**页点**添加模块**，粘贴链接就行。
 
-- `[rewrite_local]`：跳转、请求和响应正文改写、请求头改写、脚本都能用；
+- `[rewrite_local]`：跳转、请求和响应正文重写、请求头重写、脚本都能用；
 - `[mitm]`：主机名加进 HTTPS 解密范围；
 - `[filter_local]`：规则能用；
 - `[task_local]`：变成定时运行的脚本。
