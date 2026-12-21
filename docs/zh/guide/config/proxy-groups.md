@@ -4,7 +4,7 @@ title: 策略组
 
 # 策略组
 
-策略组把节点组合成一个出口，路由规则引用组名。下面的 `Proxy` 让你手动选择自动测速组或直连；`Subscription` 需要在[代理集合](./proxy-providers)中定义。
+策略组把节点组合成一个出口，路由规则引用组名。下面的 `Proxy` 让你手动选择自动测速组或直连；`Subscription` 需要在[订阅](./proxy-providers)中定义。
 
 ```yaml
 proxy-groups:
@@ -40,8 +40,8 @@ rules:
 | --- | --- |
 | `name` | 唯一组名；规则和其他组用这个名称引用 |
 | `proxies` | 节点名、其他组名或 `DIRECT` 等内置出口组成的列表；不要形成循环 |
-| `use` | 代理集合名称列表 |
-| `include-all-proxies` / `include-all-providers` | 分别引入全部节点或全部代理集合；`include-all` 同时引入两者 |
+| `use` | 订阅名称列表 |
+| `include-all-proxies` / `include-all-providers` | 分别引入配置里写的全部节点或全部订阅；`include-all` 同时引入两者 |
 | `filter` / `exclude-filter` | 对引入的候选节点按名称筛选或排除；支持正则表达式 |
 | `url` | 测试地址；应能通过被测节点访问 |
 | `interval` / `timeout` | 检查间隔为秒，超时为毫秒 |
@@ -49,7 +49,7 @@ rules:
 | `expected-status` | 期望 HTTP 状态，例如 `204` 或 `200/204` |
 | `disable-udp` | 为 `true` 时禁用这个组的 UDP |
 
-建议在代理集合中明确配置 `health-check`。策略组显式设置 `url` 时，也可为 `use` 引入的集合注册检查；已有的检查地址、间隔及 `lazy` 会影响实际检查安排。
+建议在订阅中明确配置 `health-check`。策略组显式设置 `url` 时，也可为 `use` 引入的订阅注册检查；已有的检查地址、间隔及 `lazy` 会影响实际检查安排。
 
 ## 平台说明与字段状态
 

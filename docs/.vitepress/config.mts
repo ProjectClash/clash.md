@@ -598,7 +598,7 @@ export default defineConfig({
                       { text: 'TrustTunnel', link: '/zh/guide/config/outbound/trusttunnel' },
                       { text: 'OpenVPN', link: '/zh/guide/config/outbound/openvpn' }
                     ] },
-                    { text: '代理集合', link: '/zh/guide/config/proxy-providers' },
+                    { text: '订阅', link: '/zh/guide/config/proxy-providers' },
                     { text: '策略组', link: '/zh/guide/config/proxy-groups' },
                     { text: '路由规则', link: '/zh/guide/config/rules' },
                     { text: '规则集', link: '/zh/guide/config/rule-providers' },
