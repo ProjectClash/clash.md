@@ -55,20 +55,27 @@ git config core.hooksPath scripts/hooks
 ## Product screenshots
 
 Run `node scripts/refresh-store-screenshots.mjs` on macOS to rebuild the
-September 16, 2026 iPhone, iPad, and Mac screenshots, device frames, and homepage
-compositions. This requires Swift/AppKit and `cwebp`, and two environment
+1.0.22 iPhone, iPad, and Mac screenshots (December 2026), device frames, and
+homepage compositions. This requires Swift/AppKit and `cwebp`, and two environment
 variables; the script exits with an error if either is unset:
 
-- `HAKO_RELEASE_CANDIDATES`: the directory containing `store-shots-ios-20260916`,
-  `store-shots-ipad-20260916`, and `store-shots-macos-20260916`.
+- `HAKO_RELEASE_CANDIDATES`: the directory containing `store-shots-ios-20261221`,
+  `store-shots-ipad-20261221`, and `store-shots-macos-20261220`, each with
+  `en-US` and `zh-Hans` folders. The iPhone and Mac folders also hold the
+  website-only shots in `website/<locale>/` (`modules.png`,
+  `06-activity-connections.png`).
 - `HAKO_STORE_ASSETS`: the directory with the Apple product bezels and the
   original tvOS screenshots.
 
 English pages use `en-US` screenshots and Chinese pages use `zh-Hans`.
-The iPhone, iPad, and Mac galleries show Home, Profiles, Proxies, Rules, and Utilities.
+The iPhone, iPad, and Mac galleries show Home, Profiles, Proxies, Rules, and More;
+the iPhone gallery adds Modules, and the Mac gallery adds Activity.
 The tvOS gallery omits the legacy About capture, which contains retired branding.
 WebP outputs are generated at display-appropriate sizes; the original captures
 remain in the release archive.
+
+The three-step images in the guide (`docs/public/screenshots/guide/connect-*`)
+come from `scripts/compose-guide-steps.py`; its header lists the shots it reads.
 
 ## Source repositories
 

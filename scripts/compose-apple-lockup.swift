@@ -557,6 +557,7 @@ let ipadBezel = "\(bezelRoot)/iPad-Pro-M5-13-Space-Black-Portrait.png"
 let iphoneBezel = "\(bezelRoot)/iPhone-17-Black-Portrait.png"
 let tvBezel = "\(bezelRoot)/Apple-TV-4K.png"
 
+// Capture dates of the 1.0.22 screenshots; keep in step with refresh-store-screenshots.mjs.
 let releaseRoot = requiredEnvironment("HAKO_RELEASE_CANDIDATES")
 let tvScreenshot = "\(screenshotRoot)/tvOS/en-US-3840x2160/01-connected-rule-mode.png"
 let trustedHeroDark = "\(outputRoot)/apple-product-lockup-dark.png"
@@ -567,9 +568,9 @@ do {
     let tv = try renderDevice(bezelPath: tvBezel, screenshotPath: tvScreenshot)
     let television = try croppedTelevision(tv)
     for (locale, suffix) in [("en-US", "en"), ("zh-Hans", "zh")] {
-        let ipad = try renderDevice(bezelPath: ipadBezel, screenshotPath: "\(releaseRoot)/store-shots-ipad-20260916/\(locale)/01-home.png")
-        let iphone = try renderDevice(bezelPath: iphoneBezel, screenshotPath: "\(releaseRoot)/store-shots-ios-20260916/\(locale)/01-home.png")
-        let mac = try renderDevice(bezelPath: macBezel, screenshotPath: "\(releaseRoot)/store-shots-macos-20260916/\(locale)/01-home-connected-rule-932mbps.png")
+        let ipad = try renderDevice(bezelPath: ipadBezel, screenshotPath: "\(releaseRoot)/store-shots-ipad-20261221/\(locale)/01-home.png")
+        let iphone = try renderDevice(bezelPath: iphoneBezel, screenshotPath: "\(releaseRoot)/store-shots-ios-20261221/\(locale)/01-home.png")
+        let mac = try renderDevice(bezelPath: macBezel, screenshotPath: "\(releaseRoot)/store-shots-macos-20261220/\(locale)/01-home-connected-rule-932mbps.png")
         try savePNG(ipad.image, to: "\(standaloneRoot)/device-ipad-\(suffix).png")
         try savePNG(iphone.image, to: "\(standaloneRoot)/device-iphone-\(suffix).png")
         try savePNG(mac.image, to: "\(standaloneRoot)/device-mac-\(suffix).png")

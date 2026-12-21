@@ -7,8 +7,9 @@ bottom of the phone, fading in at the top. A gray translucent tap dot marks
 where to tap, like iOS "Show Touches".
 
 Inputs are full-screen iPhone shots (any size with the 645x1398 aspect):
-  RAW/<name>.png, e.g. iphone-zh-02.png (Profile Center), iphone-zh-03.png
-  (proxies page). Names ending in -01 are read from the site gallery webp.
+  RAW/<name>.png, e.g. iphone-zh-01-idle.png (Home before connecting),
+  iphone-zh-02-add.png (Profiles with + open), iphone-zh-03.png (Proxies).
+  A missing name ending in -01 is read from the site gallery webp.
 Usage:
   RAW=<dir of full-screen pngs> python3 scripts/compose-guide-steps.py <out dir> [1b 2b ...]
   SET=chain RAW=<dir> python3 scripts/compose-guide-steps.py <out dir>   (proxy-chain guide)
@@ -113,12 +114,14 @@ for lang, sfx in (('zh', '-zh'), ('en', '')):
     if SET == 'chain':
         shots = {k: (f'chain-{lang}-{k}', dot, end) for k, (dot, end) in CHAIN.items()}
     else:
+        # 1.0.22 shots: idle = website home-idle.png, -02-add = website
+        # profiles-add-menu.png, -03 and -01 = App Store 03 and 01.
         shots = {
-            '1a': (idle, (258, 160), 'top'),
-            '1b': (f'iphone{sfx}-02', (553, 967), 'bottom'),  # 1.0.19: paste button under the three libraries
-            '2a': (idle, (540, 722), 'top'),
-            '2b': (f'iphone{sfx}-03', (450, 471), 'top'),
-            '3a': (idle, (560, 160), 'top'),
+            '1a': (idle, (322, 1307), 'bottom'),                  # the Profiles icon in the tab bar
+            '1b': (f'iphone{sfx}-02-add', (302, 135), 'top'),     # the Paste Link icon in the + menu
+            '2a': (idle, (540, 722), 'top'),                      # the Proxies card
+            '2b': (f'iphone{sfx}-03', (330, 543), 'top'),         # Singapore 01 in PROXY
+            '3a': (idle, (543, 157), 'top'),                      # START
             '3b': (live, None, 'top'),
         }
     out = {}

@@ -69,7 +69,7 @@ Apple TV 上输入 http 或 https 开头的配置链接就行。
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-2a-zh.webp" alt="未连接的 iPhone 首页，“代理”卡片" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
-  <img src="/screenshots/guide/connect-2b-zh.webp" alt="策略组里正在使用的线路" width="681" height="940" loading="lazy">
+  <img src="/screenshots/guide/connect-2b-zh.webp" alt="“代理”页的策略组，点一条线路" width="681" height="940" loading="lazy">
   <span>点首页的“代理”</span>
   <span>在策略组里点一条线路</span>
 </figure>

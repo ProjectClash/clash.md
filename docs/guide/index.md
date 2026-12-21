@@ -74,7 +74,7 @@ leave those alone.
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-2a-en.webp" alt="The Proxies card on iPhone Home before connecting" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
-  <img src="/screenshots/guide/connect-2b-en.webp" alt="The route in use in a policy group" width="681" height="940" loading="lazy">
+  <img src="/screenshots/guide/connect-2b-en.webp" alt="A policy group on Proxies, with a tap on a route" width="681" height="940" loading="lazy">
   <span>Tap Proxies on Home</span>
   <span>Tap a route in a policy group</span>
 </figure>
