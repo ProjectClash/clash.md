@@ -7,7 +7,7 @@ These files are copied unchanged from MetaCubeX/meta-rules-dat, which builds
 them from v2fly/domain-list-community and other public data.
 
 Source:  https://github.com/MetaCubeX/meta-rules-dat (branch meta)
-Commit:  113ba83fab9e7ac20a4ea7608764270ec7baa662 (2026-12-13)
+Commit:  13d3b149e3000c7cc9c63101414ffaf77469b8f9 (2026-12-20)
 License: GNU General Public License v3.0, see COPYING-meta-rules-dat
 Data:    https://github.com/v2fly/domain-list-community, MIT License,
          see LICENSE-domain-list-community
