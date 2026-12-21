@@ -5,6 +5,7 @@ import MrsGuidance from './components/MrsGuidance.vue'
 import ClashMascot from './components/ClashMascot.vue'
 import ClashGuideInvite from './components/ClashGuideInvite.vue'
 import ClashNotFound from './components/ClashNotFound.vue'
+import ClashFilm from './components/ClashFilm.vue'
 import './custom.css'
 
 export default {
@@ -18,6 +19,7 @@ export default {
     app.component('ClashMascot', ClashMascot)
     app.component('ClashGuideInvite', ClashGuideInvite)
     app.component('ClashNotFound', ClashNotFound)
+    app.component('ClashFilm', ClashFilm)
     app.component(
       'ConfigFieldMatrix',
       defineAsyncComponent(() => import('./components/ConfigFieldMatrix.vue'))

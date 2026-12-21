@@ -72,6 +72,7 @@ pageClass: clash-home
     <p class="product-lede"><span class="product-lede-hook">Same profiles. Same rules.</span><span class="product-lede-proof">Fully open source. Completely free.</span></p>
     <div class="product-actions">
       <AppStoreBadge />
+      <ClashFilm mode="link" />
     </div>
     <p class="product-platform-line">iPhone <span>·</span> iPad <span>·</span> Mac <span>·</span> Apple TV</p>
   </div>

@@ -72,6 +72,7 @@ pageClass: clash-home
     <p class="product-lede"><span class="product-lede-hook">还是原来的配置，还是熟悉的规则。</span><span class="product-lede-proof">全开源、全免费。</span></p>
     <div class="product-actions">
       <AppStoreBadge locale="zh" />
+      <ClashFilm mode="link" />
     </div>
     <p class="product-platform-line">iPhone <span>·</span> iPad <span>·</span> Mac <span>·</span> Apple TV</p>
   </div>

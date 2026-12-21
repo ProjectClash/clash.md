@@ -680,6 +680,7 @@ button:focus-visible {
 
 .product-lede-proof {
   margin-top: 4px;
+  text-wrap: balance;
   color: var(--vp-c-text-3);
   font-size: 0.88em;
 }
@@ -1204,6 +1205,10 @@ button:focus-visible {
 
   .open-source-proof h2 {
     font-size: 39px;
+  }
+
+  :lang(zh) .open-source-proof h2 {
+    font-size: min(calc((100vw - 90px) / 10), 39px);
   }
 
   .open-source-proof-copy > p:last-child {

@@ -107,10 +107,15 @@ export default defineConfig({
     const canonicalUrl = `${siteOrigin}${route}`
     const englishUrl = `${siteOrigin}${englishRoute}`
     const chineseUrl = `${siteOrigin}${chineseRoute}`
-    const socialImage = isChinese ? `${siteOrigin}/og-clash-zh.png` : `${siteOrigin}/og-clash-en.png`
-    const socialImageAlt = isChinese
-      ? 'Clash 官方网站：还是原来的配置，还是熟悉的规则。Clash 原生运行在 Apple TV、Mac、iPad 与 iPhone 上'
-      : 'Clash Official Site: Same profiles. Same rules. Clash running natively on Apple TV, Mac, iPad, and iPhone'
+    const isFilm = englishRoute === '/film'
+    const socialImage = isFilm
+      ? `${siteOrigin}/media/film/share.png`
+      : isChinese ? `${siteOrigin}/og-clash-zh.png` : `${siteOrigin}/og-clash-en.png`
+    const socialImageAlt = isFilm
+      ? (isChinese ? 'Clash · 规则，你定。' : 'Clash · Your rules. Your way.')
+      : isChinese
+        ? 'Clash 官方网站：还是原来的配置，还是熟悉的规则。Clash 原生运行在 Apple TV、Mac、iPad 与 iPhone 上'
+        : 'Clash Official Site: Same profiles. Same rules. Clash running natively on Apple TV, Mac, iPad, and iPhone'
     const openGraphType = englishRoute.startsWith('/guide/')
       ? 'article'
       : 'website'
