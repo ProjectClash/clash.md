@@ -72,7 +72,7 @@ head:
   <a href="/zh/guide/config/sniffer"><strong>域名嗅探</strong><span>协议识别与域名获取</span></a>
   <a href="/zh/guide/config/inbounds"><strong>入站</strong><span>代理端口、TUN 与 listeners</span></a>
   <a href="/zh/guide/config/proxies"><strong>出站代理</strong><span>节点类型与协议参数</span></a>
-  <a href="/zh/guide/config/proxy-providers"><strong>订阅</strong><span>加载和更新节点资源</span></a>
+  <a href="/zh/guide/config/proxy-providers"><strong>代理集合</strong><span>加载和更新节点资源</span></a>
   <a href="/zh/guide/config/proxy-groups"><strong>策略组</strong><span>手动选择与自动切换</span></a>
   <a href="/zh/guide/config/rules"><strong>路由规则</strong><span>按条件选择流量出口</span></a>
   <a href="/zh/guide/config/rule-providers"><strong>规则集</strong><span>加载和更新规则资源</span></a>
