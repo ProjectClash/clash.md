@@ -1,6 +1,6 @@
 ---
 title: Clash 支持的代理协议
-description: Clash 支持的 24 种代理与组网协议，以及 DIRECT、REJECT 等内置出站；EasyTier 仅在 Mac 上可用。附各 Apple 设备的添加方式。
+description: Clash 支持的 25 种代理与组网协议，以及 DIRECT、REJECT 等内置出站；EasyTier 仅在 Mac 上可用。附各 Apple 设备的添加方式。
 head:
   - - link
     - rel: canonical
@@ -11,13 +11,13 @@ head:
       href: https://clash.md/guide/protocols
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clash 支持哪些代理协议？","acceptedAnswer":{"@type":"Answer","text":"Clash 支持 24 种代理与组网协议，另有 DIRECT、DNS、REJECT、REMATCH 四种内置出站。EasyTier 只能在 Mac 上用；iPhone、iPad 与 Apple TV 会保留配置里的 EasyTier 节点，但经过它的连接会被拒绝。"}},{"@type":"Question","name":"如何在 Clash 中使用 ss:// 等分享链接？","acceptedAnswer":{"@type":"Answer","text":"先把单节点分享链接或 Base64 节点列表整理成 mihomo YAML；在 iPhone、iPad 与 Mac 上，也可以在节点编辑器里照着服务器、端口、凭据和协议参数填进去。"}},{"@type":"Question","name":"如何迁移其他 App 的配置？","acceptedAnswer":{"@type":"Answer","text":"最省事的是找一个返回 mihomo YAML 的配置链接；来自 sing-box、Surge 或 Quantumult X 的节点，也可以照着原节点的协议参数在 Clash 里重新添加。"}},{"@type":"Question","name":"开始使用 Clash 需要什么？","acceptedAnswer":{"@type":"Answer","text":"准备一份你选择并信任的 mihomo 配置或 HTTPS 配置链接，添加到 Clash 就行。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clash 支持哪些代理协议？","acceptedAnswer":{"@type":"Answer","text":"Clash 支持 25 种代理与组网协议，另有 DIRECT、DNS、REJECT、REMATCH 四种内置出站。EasyTier 只能在 Mac 上用；iPhone、iPad 与 Apple TV 会保留配置里的 EasyTier 节点，但经过它的连接会被拒绝。"}},{"@type":"Question","name":"如何在 Clash 中使用 ss:// 等分享链接？","acceptedAnswer":{"@type":"Answer","text":"在 iPhone、iPad 与 Mac 上，把分享链接或 Base64 节点列表粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），自动生成一份配置；也可以在节点编辑器里手动填。"}},{"@type":"Question","name":"如何迁移其他 App 的配置？","acceptedAnswer":{"@type":"Answer","text":"最省事的是找一个返回 mihomo YAML 的配置链接；sing-box 的出站可以直接粘贴导入；Surge 或 Quantumult X 的节点，可以照着原节点的协议参数在 Clash 里重新添加。"}},{"@type":"Question","name":"开始使用 Clash 需要什么？","acceptedAnswer":{"@type":"Answer","text":"准备一份你选择并信任的 mihomo 配置或 HTTPS 配置链接，添加到 Clash 就行。"}}]}'
 ---
 
 # Clash 支持的代理协议
 
-Clash 支持 **24 种代理与组网协议**，另有 `DIRECT`、`DNS`、`REJECT` 与
-`REMATCH` 四种[内置出站](/zh/guide/config/outbound/built-in)，合计 28 种出站类型。
+Clash 支持 **25 种代理与组网协议**，另有 `DIRECT`、`DNS`、`REJECT` 与
+`REMATCH` 四种[内置出站](/zh/guide/config/outbound/built-in)，合计 29 种出站类型。
 把节点写进 mihomo YAML 配置，直接加进来就能用；也可以加一个返回这种配置的 HTTPS
 配置链接。
 
@@ -27,7 +27,7 @@ Clash 支持 **24 种代理与组网协议**，另有 `DIRECT`、`DNS`、`REJECT
 ## 完整协议清单
 
 - [HTTP](/zh/guide/config/outbound/http) · [SOCKS](/zh/guide/config/outbound/socks5) · [Shadowsocks](/zh/guide/config/outbound/ss) · [ShadowsocksR](/zh/guide/config/outbound/ssr) · [Snell](/zh/guide/config/outbound/snell)
-- [VMess](/zh/guide/config/outbound/vmess) · [VLESS](/zh/guide/config/outbound/vless) · [Trojan](/zh/guide/config/outbound/trojan) · [AnyTLS](/zh/guide/config/outbound/anytls) · [Mieru](/zh/guide/config/outbound/mieru)
+- [VMess](/zh/guide/config/outbound/vmess) · [VLESS](/zh/guide/config/outbound/vless) · [Trojan](/zh/guide/config/outbound/trojan) · [AnyTLS](/zh/guide/config/outbound/anytls) · [NaiveProxy](/zh/guide/config/outbound/naive) · [Mieru](/zh/guide/config/outbound/mieru)
 - [Sudoku](/zh/guide/config/outbound/sudoku) · [Hysteria](/zh/guide/config/outbound/hysteria) · [Hysteria2](/zh/guide/config/outbound/hysteria2) · [TUIC](/zh/guide/config/outbound/tuic) · [ShadowQUIC](/zh/guide/config/outbound/shadowquic)
 - [GOST Relay](/zh/guide/config/outbound/gost-relay) · [WireGuard](/zh/guide/config/outbound/wireguard) · [Tailscale](/zh/guide/config/outbound/tailscale) · [ZeroTier](/zh/guide/config/outbound/zerotier) · [SSH](/zh/guide/config/outbound/ssh)
 - [EasyTier（macOS）](/zh/guide/config/outbound/easytier) · [MASQUE](/zh/guide/config/outbound/masque) · [TrustTunnel](/zh/guide/config/outbound/trusttunnel) · [OpenVPN](/zh/guide/config/outbound/openvpn)
@@ -41,14 +41,15 @@ Clash 支持 **24 种代理与组网协议**，另有 `DIRECT`、`DNS`、`REJECT
 - Mac：YAML 文件、剪贴板和节点编辑器；
 - Apple TV：用配置链接获取配置和里面的节点。
 
-手里是 `ss://`、`ssr://`、`vmess://` 这类单节点分享链接，或者 Base64 节点列表？
-先整理成 mihomo YAML；在 iPhone、iPad 与 Mac 上，也可以在节点编辑器里照着服务器、
-端口、凭据和协议参数填进去。
+手里是 `ss://`、`vmess://`、`naive+https://` 这类分享链接，或者 Base64 节点列表？在
+iPhone、iPad 与 Mac 上，粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），
+自动生成一份配置。也可以在节点编辑器里照着服务器、端口、凭据和协议参数填进去。
 
 ## 从其他 App 迁移节点
 
 Clash 用 mihomo YAML 当配置格式。从 sing-box（JSON）、Surge 或 Quantumult X 搬过来？
-最省事的是找一个返回 mihomo YAML 的配置链接；没有的话，照着原节点的协议参数在 Clash
+最省事的是找一个返回 mihomo YAML 的配置链接。没有的话，sing-box 的出站可以
+[直接粘贴导入](/zh/guide/compatibility/sing-box#json)，其他的照着原节点的协议参数在 Clash
 里重新添加。
 
 各家 App 怎么迁最顺，见[兼容性说明](/zh/guide/compatibility)。
@@ -81,6 +82,11 @@ EasyTier 节点，但经过它的流量会被拒绝。Mac 上怎么配，见
 ### Clash 支持 Hysteria2、TUIC 与 AnyTLS 吗？
 
 支持。三个都能用 mihomo YAML、返回 mihomo YAML 的配置链接，或节点编辑器添加。
+
+### Clash 支持 NaiveProxy 吗？ {#naiveproxy}
+
+支持，1.0.22 起可用。粘贴 `naive+https://` 或 `naive+quic://` 链接、导入 sing-box 的出站，
+或者手动填都行，见 [NaiveProxy](/zh/guide/config/outbound/naive)。
 
 ### Clash 支持 Surge 使用的 Snell 服务器吗？
 

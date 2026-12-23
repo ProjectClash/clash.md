@@ -24,6 +24,7 @@ Clash on iPhone, iPad, and Mac. Apple TV doesn't have this setting.
 It only leaks when the node you picked can't carry UDP:
 
 - HTTP and HTTPS nodes: never can.
+- NaiveProxy nodes: can't unless **UDP over TCP** is turned on.
 - Shadowsocks, VMess, Trojan, and similar nodes: can't unless UDP is turned on. Open the node's details and check the UDP row.
 
 When that happens, the QUIC traffic that web pages and apps use goes straight out instead of through the proxy.

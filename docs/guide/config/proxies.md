@@ -40,7 +40,7 @@ After importing and connecting, select Node in the Proxy group. Append additiona
 
 Each protocol page includes a node example and field explanations. Examples share the name Node; assign unique names when combining them.
 
-Clash supports 24 protocols. EasyTier works on Mac only; on iPhone, iPad, and
+Clash supports 25 protocols. EasyTier works on Mac only; on iPhone, iPad, and
 Apple TV, EasyTier nodes are kept but refuse connections.
 
 | Protocol | YAML `type` |
@@ -54,6 +54,7 @@ Apple TV, EasyTier nodes are kept but refuse connections.
 | [VLESS](./outbound/vless) | `vless` |
 | [Trojan](./outbound/trojan) | `trojan` |
 | [AnyTLS](./outbound/anytls) | `anytls` |
+| [NaiveProxy](./outbound/naive) | `naive` |
 | [Mieru](./outbound/mieru) | `mieru` |
 | [Sudoku](./outbound/sudoku) | `sudoku` |
 | [Hysteria](./outbound/hysteria) | `hysteria` |
@@ -77,7 +78,7 @@ Apple TV, EasyTier nodes are kept but refuse connections.
 | `name` | Unique node name, referenced exactly by groups and rules |
 | `type` | Lowercase value from the table, not the display name |
 | `server` / `port` | Remote endpoint; Tailscale, ZeroTier, and EasyTier use network-specific settings and multi-peer WireGuard has a separate structure |
-| `udp` | Enable UDP where supported; HTTP and SSH do not gain UDP support from this flag |
+| `udp` | Enable UDP where supported; HTTP and SSH do not gain UDP support from this flag, and NaiveProxy uses `udp-over-tcp` |
 | `ip-version` | dual, ipv4, ipv6, ipv4-prefer, or ipv6-prefer for resolved node addresses |
 | `dialer-proxy` | Node or group used to connect to this node; see [chaining](./outbound/dialer-proxy) |
 | `tfo` / `mptcp` | Request TCP Fast Open or multipath TCP, subject to system and connection support |

@@ -24,7 +24,7 @@ head:
 | --- | --- | --- |
 | Clash / mihomo | Import your configuration file, or add the same subscription URL | [mihomo compatibility](/guide/compatibility/mihomo) |
 | Stash | Import your configuration file, or add the same subscription URL; overrides install as modules | [Stash compatibility](/guide/compatibility/stash) |
-| sing-box | Use a subscription URL that serves the mihomo format, or add your nodes by hand | [sing-box compatibility](/guide/compatibility/sing-box) |
+| sing-box | Use a subscription URL that serves the mihomo format, or paste in the `outbounds` part | [sing-box compatibility](/guide/compatibility/sing-box) |
 | Surge | Use a subscription URL that serves the mihomo format (Snell nodes work too); modules install directly | [Surge compatibility](/guide/compatibility/surge) |
 | Quantumult X | Use a subscription URL that serves the mihomo format; rewrites, filters, and tasks install as modules | [Quantumult X compatibility](/guide/compatibility/quantumult-x) |
 | Shadowrocket | Add your subscription URL as is, and import nodes from an exported `.conf`; modules install directly | [Shadowrocket compatibility](/guide/compatibility/shadowrocket) |

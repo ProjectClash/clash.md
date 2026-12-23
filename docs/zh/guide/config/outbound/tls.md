@@ -10,10 +10,10 @@ TLS 参数写在节点中，只使用所选协议支持的字段。服务器地�
 
 | 字段 | 填写方式 |
 | --- | --- |
-| `tls` | HTTP、SOCKS5、VMess、VLESS 等可选 TLS 的类型用它开启 TLS；Trojan、AnyTLS 自带 TLS |
+| `tls` | HTTP、SOCKS5、VMess、VLESS 等可选 TLS 的类型用它开启 TLS；Trojan、AnyTLS、NaiveProxy 自带 TLS |
 | `sni` / `servername` | TLS 握手域名；VMess、VLESS 使用 `servername`，多数其他类型使用 `sni` |
 | `alpn` | 协商协议列表，例如 `[h2, http/1.1]`；与服务端一致，不要随意添加 |
-| `skip-cert-verify` | 通常省略或 `false`，保留证书校验 |
+| `skip-cert-verify` | 通常省略或 `false`，保留证书校验；[NaiveProxy](./naive#unsupported) 节点写了也照样校验 |
 | `name-cert-verify` | 单独指定证书名称校验目标，不改变 SNI |
 | `fingerprint` | 完整证书的 SHA-256 指纹；不是公钥指纹，也不是浏览器指纹 |
 | `client-fingerprint` | 支持该项的协议可设置 TLS 客户端握手特征，例如 `chrome`；不能替代服务器证书 |

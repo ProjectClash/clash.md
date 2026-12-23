@@ -132,7 +132,7 @@ pageClass: core-product-page
     <h2 id="core-capabilities-title">The Clash features you know,<br>now on your Apple devices.</h2>
   </div>
   <div class="core-capability-grid">
-    <article><span>Protocols</span><h3>Works with the protocols you already use</h3><p>Shadowsocks, VMess, VLESS, Trojan, Snell, Hysteria2, TUIC, WireGuard, AnyTLS, SSH, and more. The common ones all connect.</p></article>
+    <article><span>Protocols</span><h3>Works with the protocols you already use</h3><p>Shadowsocks, VMess, VLESS, Trojan, Snell, Hysteria2, TUIC, WireGuard, AnyTLS, NaiveProxy, SSH, and more. The common ones all connect.</p></article>
     <article><span>DNS</span><h3>DNS follows your rules too</h3><p>Encrypted DNS over DoH, DoT, or DoQ, a different DNS server for each domain if you want one, and fake-IP too.</p></article>
     <article><span>Routing</span><h3>Direct when it should be direct</h3><p>Route by domain, IP, region, or rule set, and combine several conditions into one rule.</p></article>
     <article><span>Policy groups</span><h3>Fastest node, automatic failover</h3><p>Automatically use the node with the lowest latency and switch when one goes down, or pick by hand. You can also spread traffic across several nodes and keep node lists updated from a remote source.</p></article>

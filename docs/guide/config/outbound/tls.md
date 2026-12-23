@@ -10,10 +10,10 @@ Put TLS options on the node and use fields supported by that protocol. The serve
 
 | Field | Usage |
 | --- | --- |
-| `tls` | Enables optional TLS on types such as HTTP, SOCKS5, VMess, and VLESS; Trojan and AnyTLS already use TLS |
+| `tls` | Enables optional TLS on types such as HTTP, SOCKS5, VMess, and VLESS; Trojan, AnyTLS, and NaiveProxy already use TLS |
 | `sni` / `servername` | TLS handshake name; VMess and VLESS use servername, most other types use sni |
 | `alpn` | Protocol list such as `[h2, http/1.1]`; match the server |
-| `skip-cert-verify` | Normally omit or keep false to verify certificates |
+| `skip-cert-verify` | Normally omit or keep false to verify certificates; [NaiveProxy](./naive#unsupported) nodes always verify |
 | `name-cert-verify` | Override the name used for certificate verification without changing SNI |
 | `fingerprint` | Complete certificate SHA-256 fingerprint, not a public-key or browser fingerprint |
 | `client-fingerprint` | Client handshake profile such as chrome on supported protocols; does not replace a server certificate |

@@ -24,6 +24,7 @@ iPhone、iPad 和 Mac 上的 Clash。Apple TV 上没有这一项。
 只有你选的节点不支持 UDP 时才会漏：
 
 - HTTP、HTTPS 节点：一律不支持。
+- NaiveProxy 节点：没打开“UDP 走 TCP”的不支持。
 - Shadowsocks、VMess、Trojan 这类节点：没打开 UDP 的不支持。点开节点详情，看 UDP 那一项开没开。
 
 这时网页和 App 用的 QUIC 会绕过代理直连。

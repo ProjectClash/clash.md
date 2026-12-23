@@ -40,7 +40,7 @@ rules:
 
 点击协议查看节点示例和字段说明。示例使用共同的 `Node` 名称，合并多个节点时请分别改名。
 
-Clash 支持 24 种协议。EasyTier 仅在 Mac 上可用；在 iPhone、iPad 与 Apple TV
+Clash 支持 25 种协议。EasyTier 仅在 Mac 上可用；在 iPhone、iPad 与 Apple TV
 上，EasyTier 节点会保留但拒绝连接。
 
 | 协议 | YAML `type` |
@@ -54,6 +54,7 @@ Clash 支持 24 种协议。EasyTier 仅在 Mac 上可用；在 iPhone、iPad �
 | [VLESS](./outbound/vless) | `vless` |
 | [Trojan](./outbound/trojan) | `trojan` |
 | [AnyTLS](./outbound/anytls) | `anytls` |
+| [NaiveProxy](./outbound/naive) | `naive` |
 | [Mieru](./outbound/mieru) | `mieru` |
 | [Sudoku](./outbound/sudoku) | `sudoku` |
 | [Hysteria](./outbound/hysteria) | `hysteria` |
@@ -77,7 +78,7 @@ Clash 支持 24 种协议。EasyTier 仅在 Mac 上可用；在 iPhone、iPad �
 | `name` | 唯一节点名；组与规则必须使用相同名字 |
 | `type` | 上表中的小写类型，不能写协议展示名称 |
 | `server` / `port` | 远程地址与端口；Tailscale、ZeroTier、EasyTier 使用自己的网络配置，WireGuard 多 peer 有独立结构 |
-| `udp` | 支持该选项的协议用它允许 UDP；HTTP、SSH 不会因此获得 UDP 能力 |
+| `udp` | 支持该选项的协议用它允许 UDP；HTTP、SSH 不会因此获得 UDP 能力，NaiveProxy 用 `udp-over-tcp` |
 | `ip-version` | `dual`、`ipv4`、`ipv6`、`ipv4-prefer` 或 `ipv6-prefer`，控制节点域名解析后的地址选择 |
 | `dialer-proxy` | 建立此节点连接时先使用的节点或组，见[链式连接](./outbound/dialer-proxy) |
 | `tfo` / `mptcp` | TCP Fast Open 与多路径 TCP 请求，效果取决于系统和连接条件 |

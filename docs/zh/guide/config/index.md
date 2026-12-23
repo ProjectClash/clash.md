@@ -57,6 +57,8 @@ head:
 - **EasyTier 组网**：[EasyTier](./outbound/easytier) 出站让 Mac 加入 EasyTier 虚拟
   网络，Clash 支持的协议由此增至 24 种。iPhone、iPad 与 Apple TV 会保留 EasyTier
   节点，但拒绝经过它的连接。详见[协议清单](/zh/guide/protocols)。
+- **NaiveProxy 节点**：1.0.22 起支持 `type: naive`，协议增至 25 种。上游 mihomo 没有这种
+  节点，同一份配置拿到别的 mihomo 客户端里用不了。详见 [NaiveProxy](./outbound/naive)。
 - **负载均衡按用户固定出口**：`load-balance` 组可以用 `hash-key: in-user` 让同一个
   入站认证用户始终使用同一个出口。详见[策略组](./proxy-groups)。
 - **终端操控**：Clash Mac 版内置 [clash-cli](/zh/guide/clash-cli)，可以在终端里查看

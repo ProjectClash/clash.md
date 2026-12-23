@@ -132,7 +132,7 @@ pageClass: core-product-page
     <h2 id="core-capabilities-title">你熟悉的 Clash 玩法，<br>在 Apple 设备上照样能用。</h2>
   </div>
   <div class="core-capability-grid">
-    <article><span>协议</span><h3>常见线路都能接</h3><p>Shadowsocks、VMess、VLESS、Trojan、Snell、Hysteria2、TUIC、WireGuard、AnyTLS、SSH 等，常见的都能连。</p></article>
+    <article><span>协议</span><h3>常见线路都能接</h3><p>Shadowsocks、VMess、VLESS、Trojan、Snell、Hysteria2、TUIC、WireGuard、AnyTLS、NaiveProxy、SSH 等，常见的都能连。</p></article>
     <article><span>DNS</span><h3>解析也按规则走</h3><p>DNS 能加密（DoH、DoT、DoQ），不同域名还能交给不同的 DNS 服务器，fake-IP 也支持。</p></article>
     <article><span>路由</span><h3>该直连的直连</h3><p>按域名、IP、地区或规则集分流，还能把几个条件组合成一条规则。</p></article>
     <article><span>策略组</span><h3>自动挑快的，挂了自动换</h3><p>自动挑延迟最低的节点，挂了就换一个；也能手动选，或者让几个节点分摊流量。节点列表还能从远程自动更新。</p></article>

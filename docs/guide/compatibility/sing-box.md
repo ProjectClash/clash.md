@@ -1,6 +1,6 @@
 ---
 title: Is Clash compatible with sing-box?
-description: How to move sing-box JSON configurations and VLESS, Trojan, Hysteria2, TUIC, or AnyTLS nodes to Clash for iOS.
+description: How to move sing-box JSON configurations and VLESS, Trojan, Hysteria2, TUIC, AnyTLS, or NaiveProxy nodes to Clash.
 head:
   - - link
     - rel: canonical
@@ -11,12 +11,12 @@ head:
       href: https://clash.md/zh/guide/compatibility/sing-box
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a sing-box JSON configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"Clash uses mihomo-format configurations. The easiest route is a subscription URL from your provider that serves the mihomo format. Otherwise, add your nodes to Clash again and set up your routing and DNS rules in Clash."}},{"@type":"Question","name":"Can sing-box nodes work in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports the protocol and its settings. Common VLESS, Trojan, Hysteria2, TUIC, and AnyTLS nodes all work."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a sing-box JSON configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"Clash uses mihomo-format configurations. The easiest route is a subscription URL from your provider that serves the mihomo format. Otherwise, paste the outbounds part of your sing-box configuration into Clash to import your nodes, then set up your routing and DNS rules in Clash."}},{"@type":"Question","name":"Can sing-box nodes work in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports the protocol and its settings. Common VLESS, Trojan, Hysteria2, TUIC, AnyTLS, and NaiveProxy nodes all work."}}]}'
 ---
 
 # Is Clash compatible with sing-box?
 
-**Your nodes keep working. Your configuration moves to the mihomo format.**
+**Your nodes import directly. Set up routing and DNS rules again.**
 
 sing-box uses [JSON configurations](https://sing-box.sagernet.org/configuration/),
 while Clash uses mihomo-format configurations. When you move over, your nodes
@@ -32,6 +32,7 @@ As long as their settings match, these common protocols carry over to Clash:
 - Hysteria2;
 - TUIC;
 - AnyTLS;
+- [NaiveProxy](/guide/config/outbound/naive) (from version 1.0.22);
 - WireGuard;
 - SSH.
 
@@ -41,12 +42,29 @@ See the [complete protocol list](/guide/protocols).
 
 1. Ask your provider for a subscription URL in the mihomo (Clash) format, then
    add it in Clash with **Add Profile**.
-2. Only have single share links such as `ss://`, `vless://`, or `trojan://`?
+2. Have a sing-box JSON configuration? Import its nodes [as shown below](#json).
+3. Only have single share links such as `ss://`, `vless://`, or `trojan://`?
    Paste them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. To add one to
    an existing profile, paste it into that profile's **Custom Nodes**, one at a
    time, or add the node by hand in the node editor.
-3. Set up again in Clash any routing and DNS rules that only lived in your
+4. Set up again in Clash any routing and DNS rules that only lived in your
    sing-box configuration.
+
+## Import sing-box JSON {#json}
+
+1. Open your sing-box configuration and keep only the `outbounds` part, wrapped
+   in braces: `{ "outbounds": [ … ] }`. Don't paste the whole file. With sections
+   such as `dns` in it, the nodes may not come in.
+2. Paste it into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text**
+   (on Mac, the second step is **Add Source**) to create a profile.
+
+- **What imports**: Shadowsocks, VMess, VLESS, Trojan, Hysteria, Hysteria2,
+  AnyTLS, NaiveProxy, SOCKS, HTTP, and SSH.
+- **What's skipped**: TUIC, WireGuard, and other types. Use share links or add
+  them by hand.
+- **A node won't connect**: some settings don't come along, such as Hysteria2
+  obfuscation. Check your old configuration and fill them in with the node
+  editor.
 
 ## What to set up again in Clash {#what-to-configure-during-migration}
 

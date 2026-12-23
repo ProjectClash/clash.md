@@ -1,0 +1,130 @@
+---
+title: NaiveProxy
+description: Add NaiveProxy nodes to Clash from a naive+https link, a sing-box outbound, or by hand, and see which options aren't supported.
+---
+
+# NaiveProxy
+
+An HTTPS proxy that connects with Chrome's network stack. Enter the address,
+username, and password, and you're set. Available from version 1.0.22.
+
+## How to add one {#add}
+
+### From a link {#link}
+
+Go to **Proxies**, tap + in the top-right corner, and paste the link. On Mac,
+click + and choose **Add from a Share Link…**. These links work:
+
+```text
+naive+https://user:pass@proxy.example.com:443#Name
+naive+quic://user:pass@proxy.example.com:443#Name
+```
+
+- `naive+quic://` turns on **Use QUIC** for you. `naive://` is read as
+  `naive+https://`.
+- With no port, Clash uses 443.
+- If the username or password contains `@`, `:`, or `/`, write it as `%40`,
+  `%3A`, or `%2F`.
+
+### From a sing-box configuration {#sing-box}
+
+Keep only the `outbounds` part, like this:
+
+```json
+{
+  "outbounds": [
+    {
+      "type": "naive",
+      "tag": "Node",
+      "server": "proxy.example.com",
+      "server_port": 443,
+      "username": "YOUR_USERNAME",
+      "password": "YOUR_PASSWORD",
+      "tls": { "enabled": true, "server_name": "proxy.example.com" }
+    }
+  ]
+}
+```
+
+Paste it into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text**
+(on Mac, the second step is **Add Source**) to create a profile. QUIC, UDP over
+TCP, request headers, the CA certificate, and ECH come along.
+
+Don't paste the whole file. With sections such as `dns` in it, the nodes may not
+come in.
+
+### By hand {#manual}
+
+1. Go to **Proxies**, tap + in the top-right corner, choose **Manual**, then tap
+   **Add Node**. On Mac, click + and choose **New Node…**.
+2. Set **Proxy Type** to **NaiveProxy**.
+3. Enter a name, the server address, username, and password. The port is already
+   443; change it if yours is different.
+4. Tap **Save**.
+
+## Which options to turn on {#options}
+
+- **Use QUIC**: turn it on only if your server offers HTTP/3. Not sure? Leave it
+  off.
+- **UDP over TCP**: works only if the server runs sing-box. While it's off, UDP
+  traffic such as games and calls doesn't use this node. See
+  [UDP Fallback](/guide/udp-fallback) for what that means for web pages.
+- **SNI** (under **TLS**): if the server address is an IP address, enter the
+  domain name on the certificate here.
+- **CA Certificate** (under **TLS**): needed only if your own CA issued the
+  server's certificate. Paste all of it, including the BEGIN and END lines.
+
+## Options that aren't supported {#unsupported}
+
+| Option | What happens if you set it |
+| --- | --- |
+| Skip certificate checks, `skip-cert-verify` | No effect. The certificate is still checked. For your own CA, use `ca` |
+| Certificate fingerprint, `fingerprint` | The node won't connect. Remove it |
+| Client certificate, `certificate` and `private-key` | The node won't connect. Remove them |
+| REALITY, `reality-opts` | The node won't connect. Remove it |
+
+You don't need `tls`, `alpn`, `client-fingerprint`, or `smux`.
+
+## If it won't connect {#troubleshooting}
+
+- **The certificate is valid for too long**: use one valid for 90 days or less.
+  The limit is 200 days now, and 100 days for certificates issued from March 15,
+  2027. Certificates from your own CA have the same limit.
+- **Check its TLS settings**: make sure the name on the certificate matches the
+  SNI and the certificate hasn't expired. If QUIC is on, turn it off and test
+  again for a clearer message.
+- **The server didn't answer as NaiveProxy**: check the address, username, and
+  password. NaiveProxy may also not be set up correctly on the server.
+- **The password is refused**: check that the username isn't blank. Without a
+  username, the password isn't used.
+- **Try another port**: Chrome's network stack refuses ports such as 25, 6000,
+  and 10080. Move the server to a different one.
+
+## Node example
+
+Merge this node into the configuration's `proxies` list. Replace the example address and credentials. If you rename `Node`, update group references too.
+
+```yaml
+proxies:
+  - name: Node
+    type: naive
+    server: proxy.example.com
+    port: 443
+    username: YOUR_USERNAME
+    password: YOUR_PASSWORD
+```
+
+## Protocol fields
+
+| Field | How to configure it |
+| --- | --- |
+| `username` / `password` | The username and password for the server. Set both. |
+| `sni` | The name on the certificate; `server` when omitted. |
+| `quic` | true uses HTTP/3; false, the default, uses HTTP/2. |
+| `congestion-controller` | Congestion control for QUIC: `bbr`, `bbr2`, `cubic`, or `reno`; automatic when omitted. Only applies with `quic: true`. |
+| `udp-over-tcp` | true sends UDP through this node; the server must run sing-box. Default false. |
+| `headers` | Extra request headers. `Host`, `Padding`, `Proxy-Authorization`, and names starting with `-` aren't allowed. In the app, it's under **More Fields**. |
+| `ca` | Your own CA's certificate as PEM text, not a file path; system certificates when omitted. |
+| `ech-opts` | Set it if the server supports ECH. See [TLS](./tls#ech-and-tls-wrappers). |
+
+[Groups and rules](../proxies#complete-configuration) · [Common fields](../proxies#common-fields) · [TLS](./tls)

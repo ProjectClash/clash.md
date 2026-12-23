@@ -73,6 +73,10 @@ and less likely to produce surprising behavior after an update.
   Mac join an EasyTier virtual network, bringing Clash to 24 protocols. iPhone,
   iPad, and Apple TV keep EasyTier nodes but refuse connections through them.
   See the [protocol list](/guide/protocols).
+- **NaiveProxy nodes**: `type: naive` works from version 1.0.22, bringing Clash
+  to 25 protocols. Upstream mihomo has no such node, so a configuration that
+  uses one won't work in other mihomo clients. See
+  [NaiveProxy](./outbound/naive).
 - **Per-user load balancing**: a `load-balance` group can use
   `hash-key: in-user` to keep each authenticated inbound user on the same exit.
   See [Proxy groups](./proxy-groups).

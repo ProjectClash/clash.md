@@ -36,7 +36,7 @@ match, the same server connects just like before.
 - **Subscription QR codes, `sub://` codes, and `shadowrocket://add/` subscription
   links**: scan them in Clash or paste them into **Add Profile**.
 - **Node links** such as `ss://`, `ssr://`, `vmess://`, `vless://`, `trojan://`,
-  `hysteria2://`, `tuic://`, or `anytls://`, **and Base64 node lists**: paste
+  `hysteria2://`, `tuic://`, `anytls://`, or `naive+https://`, **and Base64 node lists**: paste
   them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. Nodes Clash
   can't use are skipped. To add one to an existing profile, paste it into that
   profile's **Custom Nodes**, one at a time.
