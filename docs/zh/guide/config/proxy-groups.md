@@ -21,6 +21,8 @@ rules:
   - MATCH,Proxy
 ```
 
+不想手写，也可以直接在 App 里建组、改组：[iPhone 与 iPad](/zh/guide/ios#policy-groups)、[Mac](/zh/guide/macos#policy-groups)。
+
 ## 类型与选择方式
 
 | `type` | 如何选择 | 需要配置 |

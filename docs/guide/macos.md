@@ -42,10 +42,17 @@ checking connections.
   <a href="#manage-profiles"><strong>Manage profiles</strong><span>Add, switch, edit, and export</span></a>
   <a href="#choose-an-outbound-mode"><strong>Choose an outbound mode</strong><span>Rule, Global, and Direct</span></a>
   <a href="#choose-a-route"><strong>Choose a route</strong><span>Pick a node, test latency</span></a>
+  <a href="#policy-groups"><strong>Manage policy groups</strong><span>Sort, edit, change icons, and delete</span></a>
   <a href="#connect-and-use-the-menu-bar"><strong>Connect and use the menu bar</strong><span>Control it without the main window</span></a>
   <a href="#inspect-active-connections"><strong>Inspect active connections</strong><span>Where each connection went</span></a>
   <a href="#confirm-a-setting"><strong>Confirm a setting</strong><span>Make it apply right away</span></a>
 </nav>
+
+::: tip Doesn't match your screen?
+This page follows version 1.0.22. In 1.0.21 and earlier, the network tools are
+under **Utilities** in the sidebar, and Client Settings is in **More › App
+Settings**.
+:::
 
 ## Manage profiles
 
@@ -73,7 +80,9 @@ Open a profile to change any of its settings. Changes apply right away:
 - **Name** at the top can be edited right there.
 - Below it are the rule scheme, custom rules, override script, and every section
   of the configuration, such as General Configuration, DNS, Inbounds, Proxy
-  Groups, and Route Rules.
+  Groups, and Route Rules. If you change the built-in Lazy Rules or Default
+  Rules, Clash saves your version separately, as **Lazy Rules (Modified)** for
+  example. Starting with 1.0.22 (221), the next one you make gets a number.
 - At the bottom are **Edit Source…**, **Check Configuration**, **Save as Rule
   Scheme…**, **Duplicate**, and **Export…**. If a configuration is too large to
   edit, **Edit Source…** becomes **View Source…**: you can read it, but not
@@ -123,9 +132,8 @@ Open **Proxies**, expand a policy group, and choose a node (a proxy server). The
 selected node is highlighted, with a colored bar on its left. Each card shows
 its latency, or that the test failed or timed out.
 
-If a **Node Sources** row appears at the top, click it to tick which sources
-this profile uses. Click ⓘ on a group header to open **Policy Group Details**;
-changes apply right away. Right-click a node to test it, edit it, copy its YAML,
+To choose which sources this profile uses, click **⋯ › Node Sources** in the
+toolbar. Right-click a node to test it, edit it, copy its YAML,
 or remove it from this profile.
 
 Search and a button to collapse groups sit in the window toolbar, and its ＋
@@ -135,6 +143,24 @@ speeds.
 
 When a test fails, the node row tells you exactly why, like an MTU out of range,
 not just “timed out.”
+
+## Manage policy groups {#policy-groups}
+
+In **Proxies**, click **New** to add a group. Right-click a group to:
+
+- **Sort**: opens the list of groups; drag them into the order you want.
+- **Edit**: same as clicking ⓘ on the group header. Changes apply right away.
+- **Icon** (1.0.22 and later): pick from the icons in your profile or the system
+  icons, or add an icon library.
+- **Delete**: the group is gone right away. Deleted the wrong one? Click **Undo**
+  within 10 seconds, or press ⌘Z.
+
+**Can't delete it?** Something still uses the group. Clash tells you what; change
+that first, then delete.
+
+**Edit and Delete are gray?** If the menu says **Taken over by the override
+script**, your override script added this group. To change it, edit the script.
+You can still change its icon. (1.0.22 (221) and later)
 
 ## Connect and use the menu bar
 

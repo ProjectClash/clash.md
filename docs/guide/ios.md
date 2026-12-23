@@ -42,10 +42,17 @@ connections, and making sure a new setting has actually kicked in.
   <a href="#manage-profiles"><strong>Manage profiles</strong><span>Add, switch, update, and delete</span></a>
   <a href="#choose-an-outbound-mode"><strong>Choose an outbound mode</strong><span>Rule, Global, and Direct</span></a>
   <a href="#choose-a-route"><strong>Choose a route</strong><span>Pick a node, test latency</span></a>
+  <a href="#policy-groups"><strong>Manage policy groups</strong><span>Sort, edit, change icons, and delete</span></a>
   <a href="#connect-and-use-quick-controls"><strong>Connect and use quick controls</strong><span>Home, Control Center, and Shortcuts</span></a>
   <a href="#inspect-active-connections"><strong>Inspect active connections</strong><span>Where each connection went</span></a>
   <a href="#confirm-a-setting"><strong>Confirm a setting</strong><span>Make it apply right away</span></a>
 </nav>
+
+::: tip Doesn't match your screen?
+This page follows version 1.0.22. In 1.0.21 and earlier, tap the profile name at
+the top left of Home to reach your profiles, look for Activity and the network
+tools under **Utilities**, and find Client Settings in **More › App Settings**.
+:::
 
 ## Manage profiles
 
@@ -76,7 +83,11 @@ Tap a row's ⓘ to open its configuration page:
   there. It saves as soon as you tap away.
 - **Configuration Override**:
   - **Rule Scheme** lists schemes by where they came from: built-in, your own,
-    from Profile URLs, and from files. Tap one to switch.
+    from Profile URLs, and from files. Tap one to switch. If you change the built-in Lazy Rules or
+    Default Rules, Clash saves your version separately, as **Lazy Rules
+    (Modified)** for example, and leaves the built-in one alone. Starting with
+    1.0.22 (268), the next one you make gets a number, like **Lazy Rules
+    (Modified) 2**.
   - **Custom Rules** opens this profile's rules. Tap **Edit** to delete rules or
     drag them into a new order.
   - Under **Override Script**, tap a script to turn it on, and tap it again to
@@ -141,10 +152,8 @@ Open **Proxies**, find the policy group that handles the traffic you care about,
 and tap a node (a proxy server). The node in use has a checkmark. Each node
 shows its latency on the right, or that the test failed or timed out.
 
-If **Node Sources** appears at the top, tap it to choose which sources this
-profile uses and which nodes to take from each. Tap ⓘ beside a policy group to
-view and edit it, or scroll to the bottom and tap **New Policy Group** to add
-one.
+To choose which sources this profile uses and which nodes to take from each, tap
+**⋯ › Node Sources** at the top right.
 
 Once connected, tap **Test All** to see which nodes respond fastest right now.
 If you've searched, it tests only the matches. **Jump to Current Node** on a
@@ -162,6 +171,33 @@ and under **Latency Test** you'll see exactly why it failed, like an MTU out of
 range, not just “timed out.”
 
 iPad works the same way.
+
+## Manage policy groups {#policy-groups}
+
+In **Proxies**, tap **New** beside **Policy Groups** to add a group. Starting
+with version 1.0.22, touch and hold a group to:
+
+- **Sort**: drag the ≡ handles, then tap **Done**.
+- **Edit**: same as tapping the group's ⓘ. Tap ✓ at the top right to save, or ✕
+  to discard your changes.
+- **Icon**: pick from the icons in your profile or the system icons, or tap + at
+  the top right to add an icon library.
+- **Delete**: the group is gone right away. Deleted the wrong one? Tap **Undo**
+  within 10 seconds.
+
+Versions before 1.0.22 (268) may ask before sorting or deleting.
+
+**Can't delete it?** Something still uses the group. Clash tells you what; change
+that first, then delete.
+
+**Edit and Delete are gray?** If the menu says **Taken over by the override
+script**, your override script added this group. To change it, edit the script.
+You can still change its icon. (1.0.22 (268) and later)
+
+**Says it no longer follows its link?** This profile came from a URL. Once you
+change it, it stops updating from that URL so your changes aren't overwritten. To
+go back to the version from the URL, turn on **Follow Link Updates** on the
+profile's page. If you just deleted a group, tap **Undo** instead.
 
 ## Connect and use quick controls
 

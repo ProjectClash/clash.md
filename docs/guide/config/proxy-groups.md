@@ -21,6 +21,8 @@ rules:
   - MATCH,Proxy
 ```
 
+Prefer not to write YAML? You can create and edit groups right in the app: [iPhone and iPad](/guide/ios#policy-groups), [Mac](/guide/macos#policy-groups).
+
 ## Selection types
 
 | `type` | Selection | Configuration |

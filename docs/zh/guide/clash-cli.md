@@ -105,7 +105,7 @@ clash-cli 就装在 Clash Mac 版里，跟着 App 一起更新，不用另外下
 | `clash-cli test <节点> [测试网址] [超时毫秒]` | 测一个节点的延迟 |
 | `clash-cli grouptest <策略组> [测试网址] [超时毫秒]` | 逐个测这个策略组里每个成员的延迟 |
 | `clash-cli group test <策略组> [测试网址] [超时毫秒]` | 按策略组自己的方式测速 |
-| `clash-cli provider test <节点集>` | 对一个节点集做一次健康检查 |
+| `clash-cli provider test <代理集合>` | 对一个代理集合做一次健康检查 |
 
 测试网址默认是 `https://www.gstatic.com/generate_204`，超时默认 5000 毫秒。
 `test` 和 `grouptest` 只测速，不动你的任何选择；`group test` 会先取消自动测速组
@@ -160,12 +160,12 @@ clash-cli 会告诉你命中哪条规则、会走哪个策略组和节点。只�
 | `clash-cli flush dns` | 清空 DNS 缓存 |
 | `clash-cli flush fakeip` | 清空 Fake IP 记录；之后部分应用可能需要重新连接 |
 
-### 节点集与规则集 {#providers}
+### 代理集合与规则集 {#providers}
 
 | 命令 | 说明 |
 | --- | --- |
-| `clash-cli provider list` | 列出配置里的节点集和规则集 |
-| `clash-cli provider update proxy <名称>` | 重新下载这个节点集 |
+| `clash-cli provider list` | 列出配置里的代理集合和规则集 |
+| `clash-cli provider update proxy <名称>` | 重新下载这个代理集合 |
 | `clash-cli provider update rule <名称>` | 重新下载这个规则集 |
 
 `provider update` 会告诉你结果：已更新（以及条数变化）、没有变化，或要打开 Clash 后

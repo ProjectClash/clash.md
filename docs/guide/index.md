@@ -57,6 +57,11 @@ passwords, or keys, and scrub your logs first.
 Paste a Profile URL, scan a QR code, or import a file. Whatever's easiest. On Apple TV, just enter a Profile
 URL that starts with http or https.
 
+::: details No Profiles tab on your iPhone?
+You're on version 1.0.21 or earlier. Tap the profile name at the top left of Home
+and add your profile there.
+:::
+
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-1a-en.webp" alt="iPhone Home before connecting, with Profiles in the middle of the tab bar" width="681" height="940" loading="lazy">
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
