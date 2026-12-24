@@ -187,6 +187,12 @@ with version 1.0.22, touch and hold a group to:
 
 Versions before 1.0.22 (268) may ask before sorting or deleting.
 
+**Moving to a new iPhone, iPad, or Mac?** (1.0.22 and later) Your icon libraries
+and the icons you chose for policy groups are part of your backup. Restore with
+**All data** to get both back; **Profiles only** brings back the group icons but
+not the libraries. Older backups don't have them, so back up again after you
+update.
+
 **Can't delete it?** Something still uses the group. Clash tells you what; change
 that first, then delete.
 
