@@ -187,7 +187,7 @@ with version 1.0.22, touch and hold a group to:
 
 Versions before 1.0.22 (268) may ask before sorting or deleting.
 
-**Moving to a new iPhone, iPad, or Mac?** (1.0.22 and later) Your icon libraries
+**Moving to a new iPhone, iPad, or Mac?** (1.0.22 (269) and later) Your icon libraries
 and the icons you chose for policy groups are part of your backup. Restore with
 **All data** to get both back; **Profiles only** brings back the group icons but
 not the libraries. Older backups don't have them, so back up again after you
@@ -196,7 +196,7 @@ update.
 **Can't delete it?** Something still uses the group. Clash tells you what; change
 that first, then delete.
 
-**Can't find a hidden group?** (1.0.22 and later) In **Proxies**, tap **⋯ › Show
+**Can't find a hidden group?** (1.0.22 (269) and later) In **Proxies**, tap **⋯ › Show
 Hidden Groups**. Hidden groups appear with gray names, and you can pick nodes in
 them right away. They're put away again when you leave the page. To keep one
 showing, touch and hold it and tap **Unhide**. If you don't see this

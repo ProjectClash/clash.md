@@ -5,7 +5,9 @@ description: 在 Clash 里添加 NaiveProxy 节点：粘贴 naive+https 链接�
 
 # NaiveProxy
 
-用 Chrome 的网络组件连接的 HTTPS 代理。填上地址、用户名和密码就能用，1.0.22 起支持。
+用 Chrome 的网络组件连接的 HTTPS 代理。填上地址、用户名和密码就能用。
+
+1.0.22 起支持：iPhone 和 iPad 从 1.0.22 (269) 起，Mac 从 1.0.22 (222) 起，Apple TV 从 1.0.22 (90) 起。
 
 ## 怎么加进来 {#add}
 

@@ -6,7 +6,10 @@ description: Add NaiveProxy nodes to Clash from a naive+https link, a subscripti
 # NaiveProxy
 
 An HTTPS proxy that connects with Chrome's network stack. Enter the address,
-username, and password, and you're set. Available from version 1.0.22.
+username, and password, and you're set.
+
+Available from version 1.0.22: 1.0.22 (269) on iPhone and iPad, 1.0.22 (222) on
+Mac, and 1.0.22 (90) on Apple TV.
 
 ## How to add one {#add}
 

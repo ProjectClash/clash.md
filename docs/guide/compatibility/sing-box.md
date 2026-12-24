@@ -59,8 +59,8 @@ See the [complete protocol list](/guide/protocols).
    (on Mac, the second step is **Add Source**) to create a profile. You can also
    choose the file on the same page.
 
-On versions before 1.0.22, keep only the `outbounds` part first, wrapped in
-braces: `{ "outbounds": [ … ] }`.
+On versions before 1.0.22 (269) on iPhone and iPad, or 1.0.22 (222) on Mac, keep
+only the `outbounds` part first, wrapped in braces: `{ "outbounds": [ … ] }`.
 
 Does your provider's URL serve a sing-box configuration? Add that URL with
 **Add Profile**. On Apple TV, set **Rules** to Default Rules or Lazy Rules. With

@@ -155,7 +155,7 @@ In **Proxies**, click **New** to add a group. Right-click a group to:
 - **Delete**: the group is gone right away. Deleted the wrong one? Click **Undo**
   within 10 seconds, or press ⌘Z.
 
-**Moving to a new iPhone, iPad, or Mac?** (1.0.22 and later) Your icon libraries
+**Moving to a new iPhone, iPad, or Mac?** (1.0.22 (222) and later) Your icon libraries
 and the icons you chose for policy groups are part of your backup. Restore with
 **All data** to get both back; **Profiles only** brings back the group icons but
 not the libraries. Older backups don't have them, so back up again after you
@@ -164,7 +164,7 @@ update.
 **Can't delete it?** Something still uses the group. Clash tells you what; change
 that first, then delete.
 
-**Can't find a hidden group?** (1.0.22 and later) In **Proxies**, click **⋯ › Show
+**Can't find a hidden group?** (1.0.22 (222) and later) In **Proxies**, click **⋯ › Show
 Hidden Groups**. Hidden groups appear with gray names, and you can pick nodes in
 them right away. They're put away again when you leave the page. To keep one
 showing, right-click it and choose **Unhide**. If you don't see this
