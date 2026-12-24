@@ -158,6 +158,12 @@ In **Proxies**, click **New** to add a group. Right-click a group to:
 **Can't delete it?** Something still uses the group. Clash tells you what; change
 that first, then delete.
 
+**Can't find a hidden group?** (1.0.22 and later) In **Proxies**, click **⋯ › Show
+Hidden Groups**. Hidden groups appear with gray names, and you can pick nodes in
+them right away. They're put away again when you leave the page. To keep one
+showing, right-click it and choose **Unhide**. If you don't see this
+item, your profile has no hidden groups.
+
 **Edit and Delete are gray?** If the menu says **Taken over by the override
 script**, your override script added this group. To change it, edit the script.
 You can still change its icon. (1.0.22 (221) and later)

@@ -190,6 +190,12 @@ Versions before 1.0.22 (268) may ask before sorting or deleting.
 **Can't delete it?** Something still uses the group. Clash tells you what; change
 that first, then delete.
 
+**Can't find a hidden group?** (1.0.22 and later) In **Proxies**, tap **⋯ › Show
+Hidden Groups**. Hidden groups appear with gray names, and you can pick nodes in
+them right away. They're put away again when you leave the page. To keep one
+showing, touch and hold it and tap **Unhide**. If you don't see this
+item, your profile has no hidden groups.
+
 **Edit and Delete are gray?** If the menu says **Taken over by the override
 script**, your override script added this group. To change it, edit the script.
 You can still change its icon. (1.0.22 (268) and later)
