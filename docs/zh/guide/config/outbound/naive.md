@@ -1,6 +1,6 @@
 ---
 title: NaiveProxy
-description: 在 Clash 里添加 NaiveProxy 节点：粘贴 naive+https 链接、导入 sing-box 出站或手动填写，以及哪些选项不支持。
+description: 在 Clash 里添加 NaiveProxy 节点：粘贴 naive+https 链接、添加订阅、导入 sing-box 配置或手动填写，以及哪些选项不支持。
 ---
 
 # NaiveProxy
@@ -22,9 +22,21 @@ naive+quic://用户名:密码@proxy.example.com:443#名字
 - 没写端口，就用 443。
 - 用户名或密码里有 `@`、`:`、`/` 这类符号，要先转成 `%40`、`%3A`、`%2F`。
 
-### 有 sing-box 配置：导入出站 {#sing-box}
+### 有订阅链接：照常添加 {#subscription}
 
-把 `outbounds` 这一段单独留下来，像这样：
+订阅里有 NaiveProxy 节点，和别的订阅一样加就行，放进
+[代理集合](/zh/guide/config/proxy-providers)也能用。有一条 NaiveProxy 链接写错了，只跳过那一条，
+别的节点照常用。
+
+### 有 sing-box 配置：整份导入 {#sing-box}
+
+把整份配置粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），
+就会生成一份配置。QUIC、UDP over TCP、请求头、CA 证书和 ECH 都会带过来。
+
+- 不用删 `dns`、`route` 这些段。有注释（`//` 或 `#`）的话，先删掉，带着注释导不进来。
+- Apple TV 上用链接添加时，“规则”选“默认规则”或“懒人规则”；选“配置自带规则”，里面会没有节点。
+
+手里只有 NaiveProxy 那一段，就套成这样再粘贴：
 
 ```json
 {
@@ -41,11 +53,6 @@ naive+quic://用户名:密码@proxy.example.com:443#名字
   ]
 }
 ```
-
-粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），
-就会生成一份配置。QUIC、UDP over TCP、请求头、CA 证书和 ECH 都会带过来。
-
-别整份粘贴：带着 `dns` 这些段，节点可能导不进来。
 
 ### 只有地址和密码：手动填 {#manual}
 

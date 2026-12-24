@@ -11,7 +11,7 @@ head:
       href: https://clash.md/guide/protocols
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clash 支持哪些代理协议？","acceptedAnswer":{"@type":"Answer","text":"Clash 支持 25 种代理与组网协议，另有 DIRECT、DNS、REJECT、REMATCH 四种内置出站。EasyTier 只能在 Mac 上用；iPhone、iPad 与 Apple TV 会保留配置里的 EasyTier 节点，但经过它的连接会被拒绝。"}},{"@type":"Question","name":"如何在 Clash 中使用 ss:// 等分享链接？","acceptedAnswer":{"@type":"Answer","text":"在 iPhone、iPad 与 Mac 上，把分享链接或 Base64 节点列表粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），自动生成一份配置；也可以在节点编辑器里手动填。"}},{"@type":"Question","name":"如何迁移其他 App 的配置？","acceptedAnswer":{"@type":"Answer","text":"最省事的是找一个返回 mihomo YAML 的配置链接；sing-box 的出站可以直接粘贴导入；Surge 或 Quantumult X 的节点，可以照着原节点的协议参数在 Clash 里重新添加。"}},{"@type":"Question","name":"开始使用 Clash 需要什么？","acceptedAnswer":{"@type":"Answer","text":"准备一份你选择并信任的 mihomo 配置或 HTTPS 配置链接，添加到 Clash 就行。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clash 支持哪些代理协议？","acceptedAnswer":{"@type":"Answer","text":"Clash 支持 25 种代理与组网协议，另有 DIRECT、DNS、REJECT、REMATCH 四种内置出站。EasyTier 只能在 Mac 上用；iPhone、iPad 与 Apple TV 会保留配置里的 EasyTier 节点，但经过它的连接会被拒绝。"}},{"@type":"Question","name":"如何在 Clash 中使用 ss:// 等分享链接？","acceptedAnswer":{"@type":"Answer","text":"在 iPhone、iPad 与 Mac 上，把分享链接或 Base64 节点列表粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），自动生成一份配置；也可以在节点编辑器里手动填。"}},{"@type":"Question","name":"如何迁移其他 App 的配置？","acceptedAnswer":{"@type":"Answer","text":"最省事的是找一个返回 mihomo YAML 的配置链接；sing-box 的配置可以整份粘贴，导入里面的节点；Surge 或 Quantumult X 的节点，可以照着原节点的协议参数在 Clash 里重新添加。"}},{"@type":"Question","name":"开始使用 Clash 需要什么？","acceptedAnswer":{"@type":"Answer","text":"准备一份你选择并信任的 mihomo 配置或 HTTPS 配置链接，添加到 Clash 就行。"}}]}'
 ---
 
 # Clash 支持的代理协议
@@ -48,8 +48,8 @@ iPhone、iPad 与 Mac 上，粘贴到**添加配置（＋） › 用自建节点
 ## 从其他 App 迁移节点
 
 Clash 用 mihomo YAML 当配置格式。从 sing-box（JSON）、Surge 或 Quantumult X 搬过来？
-最省事的是找一个返回 mihomo YAML 的配置链接。没有的话，sing-box 的出站可以
-[直接粘贴导入](/zh/guide/compatibility/sing-box#json)，其他的照着原节点的协议参数在 Clash
+最省事的是找一个返回 mihomo YAML 的配置链接。没有的话，sing-box 的配置可以
+[整份粘贴，导入里面的节点](/zh/guide/compatibility/sing-box#json)，其他的照着原节点的协议参数在 Clash
 里重新添加。
 
 各家 App 怎么迁最顺，见[兼容性说明](/zh/guide/compatibility)。
@@ -85,7 +85,7 @@ EasyTier 节点，但经过它的流量会被拒绝。Mac 上怎么配，见
 
 ### Clash 支持 NaiveProxy 吗？ {#naiveproxy}
 
-支持，1.0.22 起可用。粘贴 `naive+https://` 或 `naive+quic://` 链接、导入 sing-box 的出站，
+支持，1.0.22 起可用。粘贴 `naive+https://` 或 `naive+quic://` 链接、导入 sing-box 配置，
 或者手动填都行，见 [NaiveProxy](/zh/guide/config/outbound/naive)。
 
 ### Clash 支持 Surge 使用的 Snell 服务器吗？

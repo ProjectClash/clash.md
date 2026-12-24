@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/protocols
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which proxy protocols does Clash support?","acceptedAnswer":{"@type":"Answer","text":"Clash supports 25 proxy and networking protocols, plus four built-in outbounds: DIRECT, DNS, REJECT, and REMATCH. EasyTier works on Mac only; iPhone, iPad, and Apple TV keep EasyTier nodes in your configuration but won''t send traffic through them."}},{"@type":"Question","name":"How do I use ss:// and other share links with Clash?","acceptedAnswer":{"@type":"Answer","text":"On iPhone, iPad, and Mac, paste share links or a Base64 node list into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source) and Clash creates a profile from them. You can also enter a node by hand in the node editor."}},{"@type":"Question","name":"How do I move a configuration from another app?","acceptedAnswer":{"@type":"Answer","text":"Your best bet is a Profile URL that serves mihomo YAML. You can paste sing-box outbounds straight in. Nodes from Surge or Quantumult X can be re-entered in Clash using their protocol settings."}},{"@type":"Question","name":"What do I need to start using Clash?","acceptedAnswer":{"@type":"Answer","text":"Bring a mihomo configuration or HTTPS Profile URL that you choose and trust, then add it to Clash."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which proxy protocols does Clash support?","acceptedAnswer":{"@type":"Answer","text":"Clash supports 25 proxy and networking protocols, plus four built-in outbounds: DIRECT, DNS, REJECT, and REMATCH. EasyTier works on Mac only; iPhone, iPad, and Apple TV keep EasyTier nodes in your configuration but won''t send traffic through them."}},{"@type":"Question","name":"How do I use ss:// and other share links with Clash?","acceptedAnswer":{"@type":"Answer","text":"On iPhone, iPad, and Mac, paste share links or a Base64 node list into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source) and Clash creates a profile from them. You can also enter a node by hand in the node editor."}},{"@type":"Question","name":"How do I move a configuration from another app?","acceptedAnswer":{"@type":"Answer","text":"Your best bet is a Profile URL that serves mihomo YAML. You can paste in a whole sing-box configuration to import its nodes. Nodes from Surge or Quantumult X can be re-entered in Clash using their protocol settings."}},{"@type":"Question","name":"What do I need to start using Clash?","acceptedAnswer":{"@type":"Answer","text":"Bring a mihomo configuration or HTTPS Profile URL that you choose and trust, then add it to Clash."}}]}'
 ---
 
 # Supported proxy protocols in Clash
@@ -53,9 +53,9 @@ server, port, credentials, and protocol settings into the node editor.
 ## Move nodes from another app
 
 Clash speaks mihomo YAML. Coming from sing-box (JSON), Surge, or Quantumult X?
-Your best bet is a Profile URL that serves mihomo YAML. No such URL? sing-box
-outbounds [paste straight in](/guide/compatibility/sing-box#json). For the
-others, re-enter each node in Clash using its protocol settings.
+Your best bet is a Profile URL that serves mihomo YAML. No such URL? Paste in
+[your whole sing-box configuration](/guide/compatibility/sing-box#json) to import
+its nodes. For the others, re-enter each node in Clash using its protocol settings.
 
 For the smoothest route from each app, see the
 [compatibility guide](/guide/compatibility).
@@ -95,7 +95,7 @@ YAML, or by entering the node by hand.
 ### Does Clash support NaiveProxy? {#naiveproxy}
 
 Yes, from version 1.0.22. Paste a `naive+https://` or `naive+quic://` link,
-import a sing-box outbound, or enter the node by hand. See
+import a sing-box configuration, or enter the node by hand. See
 [NaiveProxy](/guide/config/outbound/naive).
 
 ### Can Clash connect to Snell servers set up for Surge? {#does-clash-support-snell-for-surge-servers}

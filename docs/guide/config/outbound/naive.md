@@ -1,6 +1,6 @@
 ---
 title: NaiveProxy
-description: Add NaiveProxy nodes to Clash from a naive+https link, a sing-box outbound, or by hand, and see which options aren't supported.
+description: Add NaiveProxy nodes to Clash from a naive+https link, a subscription, a sing-box configuration, or by hand, and see which options aren't supported.
 ---
 
 # NaiveProxy
@@ -26,9 +26,25 @@ naive+quic://user:pass@proxy.example.com:443#Name
 - If the username or password contains `@`, `:`, or `/`, write it as `%40`,
   `%3A`, or `%2F`.
 
+### From a subscription {#subscription}
+
+If your subscription has NaiveProxy nodes, add it like any other. It also works
+as a [proxy provider](/guide/config/proxy-providers). If one NaiveProxy link in
+it is wrong, only that link is skipped and the other nodes still work.
+
 ### From a sing-box configuration {#sing-box}
 
-Keep only the `outbounds` part, like this:
+Paste the whole configuration into
+**Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the
+second step is **Add Source**) to create a profile. QUIC, UDP over TCP, request
+headers, the CA certificate, and ECH come along.
+
+- Sections such as `dns` and `route` can stay. If the file has comments (`//` or
+  `#`), delete them first; a file with comments won't import.
+- When you add it by URL on Apple TV, set **Rules** to Default Rules or Lazy
+  Rules. With Profile's own rules, the profile has no nodes.
+
+Only have the NaiveProxy part? Wrap it like this, then paste it:
 
 ```json
 {
@@ -45,13 +61,6 @@ Keep only the `outbounds` part, like this:
   ]
 }
 ```
-
-Paste it into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text**
-(on Mac, the second step is **Add Source**) to create a profile. QUIC, UDP over
-TCP, request headers, the CA certificate, and ECH come along.
-
-Don't paste the whole file. With sections such as `dns` in it, the nodes may not
-come in.
 
 ### By hand {#manual}
 

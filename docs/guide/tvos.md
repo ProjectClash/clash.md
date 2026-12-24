@@ -84,8 +84,10 @@ What each one does:
   right away; whatever came from the old URL is no longer used.
 - **Rules** picks Default Rules, Lazy Rules, or Profile's own rules. The first
   two take only the nodes from this URL; Profile's own rules runs the whole
-  configuration as written. The profile in use is downloaded again right away;
-  other profiles pick up the change the next time they're used.
+  configuration as written. If the URL serves a sing-box configuration, pick one
+  of the first two; with Profile's own rules, the profile has no nodes. The
+  profile in use is downloaded again right away; other profiles pick up the
+  change the next time they're used.
 - **Script** takes the URL of an override script, which reworks the profile
   every time it's updated. Leave it empty to run the configuration as is.
 - **Auto update** is **Manually** or every few hours. Once that time has passed,

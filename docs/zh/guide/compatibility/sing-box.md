@@ -11,7 +11,7 @@ head:
       href: https://clash.md/guide/compatibility/sing-box
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 sing-box JSON 配置迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"Clash 用 mihomo 格式的配置。最省事的是找机场要 mihomo 格式的订阅链接；没有的话，把 sing-box 配置里的 outbounds 这一段粘贴进 Clash，节点就会导入；原来的分流和 DNS 规则在 Clash 里重新设。"}},{"@type":"Question","name":"sing-box 节点可以在 Clash 中使用吗？","acceptedAnswer":{"@type":"Answer","text":"可以，只要协议和参数 Clash 都支持。常见的 VLESS、Trojan、Hysteria2、TUIC、AnyTLS 和 NaiveProxy 都能用。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 sing-box JSON 配置迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"Clash 用 mihomo 格式的配置。最省事的是找机场要 mihomo 格式的订阅链接；没有的话，把整份 sing-box 配置粘贴进 Clash，节点就会导入；原来的分流和 DNS 规则在 Clash 里重新设。"}},{"@type":"Question","name":"sing-box 节点可以在 Clash 中使用吗？","acceptedAnswer":{"@type":"Answer","text":"可以，只要协议和参数 Clash 都支持。常见的 VLESS、Trojan、Hysteria2、TUIC、AnyTLS 和 NaiveProxy 都能用。"}}]}'
 ---
 
 # Clash 与 sing-box 兼容吗？
@@ -45,15 +45,22 @@ sing-box 用 [JSON 配置](https://sing-box.sagernet.org/configuration/)，Clash
 
 ## 导入 sing-box 的 JSON {#json}
 
-1. 打开 sing-box 配置，把 `outbounds` 这一段单独留下来，外面套一层大括号：
-   `{ "outbounds": [ … ] }`。别整份粘贴，带着 `dns` 这些段，节点可能导不进来。
+1. 打开 sing-box 配置，整份复制，不用删 `dns`、`route` 这些段。里面有注释（`//` 或 `#`）的话，
+   先删掉，带着注释导不进来。
 2. 粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），
-   自动生成一份配置。
+   自动生成一份配置。也可以在同一页直接选文件。
+
+1.0.22 之前的版本，要先只留 `outbounds` 这一段，外面套一层大括号：`{ "outbounds": [ … ] }`。
+
+机场的链接给的就是 sing-box 配置？在**添加配置**里直接加这条链接。Apple TV 上，“规则”要选
+“默认规则”或“懒人规则”；选“配置自带规则”，里面会没有节点。
 
 - **能导入**：Shadowsocks、VMess、VLESS、Trojan、Hysteria、Hysteria2、AnyTLS、NaiveProxy、SOCKS、
   HTTP 和 SSH。
 - **会跳过**：TUIC、WireGuard 和其他类型。改用分享链接，或者手动加。
 - **连不上**：有些参数带不过来，比如 Hysteria2 的混淆。对照原来的配置，在节点编辑器里补上。
+
+V2Ray 的 JSON 配置也能这样整份导入。
 
 ## 要在 Clash 里重新设的 {#迁移时需要重新配置}
 

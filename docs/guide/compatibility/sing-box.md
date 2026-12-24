@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility/sing-box
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a sing-box JSON configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"Clash uses mihomo-format configurations. The easiest route is a subscription URL from your provider that serves the mihomo format. Otherwise, paste the outbounds part of your sing-box configuration into Clash to import your nodes, then set up your routing and DNS rules in Clash."}},{"@type":"Question","name":"Can sing-box nodes work in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports the protocol and its settings. Common VLESS, Trojan, Hysteria2, TUIC, AnyTLS, and NaiveProxy nodes all work."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a sing-box JSON configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"Clash uses mihomo-format configurations. The easiest route is a subscription URL from your provider that serves the mihomo format. Otherwise, paste your whole sing-box configuration into Clash to import your nodes, then set up your routing and DNS rules in Clash."}},{"@type":"Question","name":"Can sing-box nodes work in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports the protocol and its settings. Common VLESS, Trojan, Hysteria2, TUIC, AnyTLS, and NaiveProxy nodes all work."}}]}'
 ---
 
 # Is Clash compatible with sing-box?
@@ -52,11 +52,19 @@ See the [complete protocol list](/guide/protocols).
 
 ## Import sing-box JSON {#json}
 
-1. Open your sing-box configuration and keep only the `outbounds` part, wrapped
-   in braces: `{ "outbounds": [ … ] }`. Don't paste the whole file. With sections
-   such as `dns` in it, the nodes may not come in.
+1. Open your sing-box configuration and copy all of it. Sections such as `dns`
+   and `route` can stay. If it has comments (`//` or `#`), delete them first; a
+   file with comments won't import.
 2. Paste it into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text**
-   (on Mac, the second step is **Add Source**) to create a profile.
+   (on Mac, the second step is **Add Source**) to create a profile. You can also
+   choose the file on the same page.
+
+On versions before 1.0.22, keep only the `outbounds` part first, wrapped in
+braces: `{ "outbounds": [ … ] }`.
+
+Does your provider's URL serve a sing-box configuration? Add that URL with
+**Add Profile**. On Apple TV, set **Rules** to Default Rules or Lazy Rules. With
+Profile's own rules, the profile has no nodes.
 
 - **What imports**: Shadowsocks, VMess, VLESS, Trojan, Hysteria, Hysteria2,
   AnyTLS, NaiveProxy, SOCKS, HTTP, and SSH.
@@ -65,6 +73,8 @@ See the [complete protocol list](/guide/protocols).
 - **A node won't connect**: some settings don't come along, such as Hysteria2
   obfuscation. Check your old configuration and fill them in with the node
   editor.
+
+A whole V2Ray JSON configuration imports the same way.
 
 ## What to set up again in Clash {#what-to-configure-during-migration}
 

@@ -24,7 +24,7 @@ head:
 | --- | --- | --- |
 | Clash / mihomo | 配置文件直接导入，订阅链接直接加 | [mihomo 兼容说明](/zh/guide/compatibility/mihomo) |
 | Stash | 配置文件直接导入，订阅链接直接加；覆写当模块装 | [Stash 兼容说明](/zh/guide/compatibility/stash) |
-| sing-box | 用 mihomo 格式的订阅链接，或者把 `outbounds` 这一段粘贴进来 | [sing-box 兼容说明](/zh/guide/compatibility/sing-box) |
+| sing-box | 用 mihomo 格式的订阅链接，或者把整份配置粘贴进来 | [sing-box 兼容说明](/zh/guide/compatibility/sing-box) |
 | Surge | 用 mihomo 格式的订阅链接，Snell 节点也能用；模块直接装 | [Surge 兼容说明](/zh/guide/compatibility/surge) |
 | Quantumult X | 用 mihomo 格式的订阅链接；重写、过滤和定时任务当模块装 | [Quantumult X 兼容说明](/zh/guide/compatibility/quantumult-x) |
 | Shadowrocket（小火箭） | 订阅链接直接加，导出的 `.conf` 能导入节点；模块直接装 | [Shadowrocket 兼容说明](/zh/guide/compatibility/shadowrocket) |
