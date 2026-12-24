@@ -113,6 +113,8 @@ You don't need `tls`, `alpn`, `client-fingerprint`, or `smux`.
 
 Merge this node into the configuration's `proxies` list. Replace the example address and credentials. If you rename `Node`, update group references too.
 
+`naive+https://` and `naive+quic://` nodes differ only in the `quic` line:
+
 ```yaml
 proxies:
   - name: Node
@@ -121,6 +123,7 @@ proxies:
     port: 443
     username: YOUR_USERNAME
     password: YOUR_PASSWORD
+    # quic: true # Remove the leading # for a naive+quic:// node; leave it for naive+https://
 ```
 
 ## Protocol fields

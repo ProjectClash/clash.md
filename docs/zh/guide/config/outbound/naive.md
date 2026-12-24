@@ -94,6 +94,8 @@ naive+quic://用户名:密码@proxy.example.com:443#名字
 
 将以下节点合并到配置的 `proxies` 列表。替换示例地址和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
+`naive+https://` 和 `naive+quic://` 只差 `quic` 这一行：
+
 ```yaml
 proxies:
   - name: Node
@@ -102,6 +104,7 @@ proxies:
     port: 443
     username: YOUR_USERNAME
     password: YOUR_PASSWORD
+    # quic: true # naive+quic:// 的节点去掉行首的 #；naive+https:// 的不用管
 ```
 
 ## 协议字段
