@@ -74,8 +74,8 @@ and less likely to produce surprising behavior after an update.
   iPad, and Apple TV keep EasyTier nodes but refuse connections through them.
   See the [protocol list](/guide/protocols).
 - **NaiveProxy nodes**: `type: naive` works from version 1.0.22, bringing Clash
-  to 25 protocols. Upstream mihomo has no such node, so a configuration that
-  uses one won't work in other mihomo clients. See
+  to 25 protocols. The fields are the same as in mihomo 1.19.36, except
+  `congestion-controller`, which only Clash has. See
   [NaiveProxy](./outbound/naive).
 - **Per-user load balancing**: a `load-balance` group can use
   `hash-key: in-user` to keep each authenticated inbound user on the same exit.

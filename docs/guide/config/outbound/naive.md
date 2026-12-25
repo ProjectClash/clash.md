@@ -23,7 +23,7 @@ naive+https://user:pass@proxy.example.com:443#Name
 naive+quic://user:pass@proxy.example.com:443#Name
 ```
 
-- `naive+quic://` turns on **Use QUIC** for you. `naive://` is read as
+- `naive+quic://` sets **Protocol** to **QUIC** for you. `naive://` is read as
   `naive+https://`.
 - With no port, Clash uses 443.
 - If the username or password contains `@`, `:`, or `/`, write it as `%40`,
@@ -76,10 +76,10 @@ Only have the NaiveProxy part? Wrap it like this, then paste it:
 
 ## Which options to turn on {#options}
 
-- **Use QUIC**: turn it on only if your server offers HTTP/3. Not sure? Leave it
-  off.
-- **UDP over TCP**: works only if the server runs sing-box. While it's off, UDP
-  traffic such as games and calls doesn't use this node. See
+- **Protocol**: choose **QUIC** only if your server offers HTTP/3. Not sure? Leave
+  it at **HTTPS**.
+- **UDP over TCP**: works only if the server runs sing-box or mihomo. While it's
+  off, UDP traffic such as games and calls doesn't use this node. See
   [UDP Fallback](/guide/udp-fallback) for what that means for web pages.
 - **SNI** (under **TLS**): if the server address is an IP address, enter the
   domain name on the certificate here.
@@ -94,6 +94,8 @@ Only have the NaiveProxy part? Wrap it like this, then paste it:
 | Certificate fingerprint, `fingerprint` | The node won't connect. Remove it |
 | Client certificate, `certificate` and `private-key` | The node won't connect. Remove them |
 | REALITY, `reality-opts` | The node won't connect. Remove it |
+| Plain HTTP, `protocol: http` | The node won't connect. Use `https` or `quic` |
+| `insecure-concurrency`, `idle-timeout`, `tunnel-timeout` | No effect. The node still connects |
 
 You don't need `tls`, `alpn`, `client-fingerprint`, or `smux`.
 
@@ -103,8 +105,8 @@ You don't need `tls`, `alpn`, `client-fingerprint`, or `smux`.
   The limit is 200 days now, and 100 days for certificates issued from March 15,
   2027. Certificates from your own CA have the same limit.
 - **Check its TLS settings**: make sure the name on the certificate matches the
-  SNI and the certificate hasn't expired. If QUIC is on, turn it off and test
-  again for a clearer message.
+  SNI and the certificate hasn't expired. If the node uses QUIC, switch to HTTPS and
+  test again for a clearer message.
 - **The server didn't answer as NaiveProxy**: check the address, username, and
   password. NaiveProxy may also not be set up correctly on the server.
 - **The password is refused**: check that the username isn't blank. Without a
@@ -116,7 +118,9 @@ You don't need `tls`, `alpn`, `client-fingerprint`, or `smux`.
 
 Merge this node into the configuration's `proxies` list. Replace the example address and credentials. If you rename `Node`, update group references too.
 
-`naive+https://` and `naive+quic://` nodes differ only in the `quic` line:
+The fields are the same as in mihomo 1.19.36, so a NaiveProxy node from a mihomo
+guide works here as it is. You need 1.0.22 (272) or later on iPhone and iPad,
+1.0.22 (225) or later on Mac, or 1.0.22 (92) or later on Apple TV.
 
 ```yaml
 proxies:
@@ -126,7 +130,12 @@ proxies:
     port: 443
     username: YOUR_USERNAME
     password: YOUR_PASSWORD
-    # quic: true # Remove the leading # for a naive+quic:// node; leave it for naive+https://
+    # Optional: remove the leading # from the lines you need
+    #protocol: quic # for a naive+quic:// node
+    #udp: true # UDP over TCP takes these three lines
+    #udp-over-tcp: true
+    #udp-over-tcp-version: 2
+    #extra-headers: "X-Name: value\r\nX-Other: value" # extra request headers
 ```
 
 ## Protocol fields
@@ -135,11 +144,17 @@ proxies:
 | --- | --- |
 | `username` / `password` | The username and password for the server. Set both. |
 | `sni` | The name on the certificate; `server` when omitted. |
-| `quic` | true uses HTTP/3; false, the default, uses HTTP/2. |
-| `congestion-controller` | Congestion control for QUIC: `bbr`, `bbr2`, `cubic`, or `reno`; automatic when omitted. Only applies with `quic: true`. |
-| `udp-over-tcp` | true sends UDP through this node; the server must run sing-box. Default false. |
-| `headers` | Extra request headers. `Host`, `Padding`, `Proxy-Authorization`, and names starting with `-` aren't allowed. In the app, it's under **More Fields**. |
+| `protocol` | `https`, the default, uses HTTP/2; `quic` uses HTTP/3. |
+| `congestion-controller` | Congestion control for QUIC: `bbr`, `bbr2`, `cubic`, or `reno`; automatic when omitted. Only applies with `protocol: quic`. Only Clash has this field; other mihomo clients ignore it. |
+| `udp` / `udp-over-tcp` | Set both to true to send UDP through this node; the server must run sing-box or mihomo. |
+| `udp-over-tcp-version` | `1` or `2`. When omitted, Clash uses 2 and mihomo uses 1. |
+| `extra-headers` | Extra request headers, each as `Name: value`, with `\r\n` between them. `Host`, `Padding`, `Proxy-Authorization`, and names starting with `-` aren't allowed. In the app, it's under **More Fields**. |
 | `ca` | Your own CA's certificate as PEM text, not a file path; system certificates when omitted. |
 | `ech-opts` | Set it if the server supports ECH. See [TLS](./tls#ech-and-tls-wrappers). |
+
+### Older spelling {#older-spelling}
+
+Nodes that use `quic: true` or a `headers` list still work, so you don't have to
+change them. If a node has both spellings, `protocol` and `extra-headers` win.
 
 [Groups and rules](../proxies#complete-configuration) · [Common fields](../proxies#common-fields) · [TLS](./tls)

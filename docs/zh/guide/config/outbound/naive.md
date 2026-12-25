@@ -20,7 +20,7 @@ naive+https://用户名:密码@proxy.example.com:443#名字
 naive+quic://用户名:密码@proxy.example.com:443#名字
 ```
 
-- `naive+quic://` 会自动打开“使用 QUIC”；`naive://` 当成 `naive+https://`。
+- `naive+quic://` 会自动把“协议”选成 QUIC；`naive://` 当成 `naive+https://`。
 - 没写端口，就用 443。
 - 用户名或密码里有 `@`、`:`、`/` 这类符号，要先转成 `%40`、`%3A`、`%2F`。
 
@@ -65,8 +65,8 @@ naive+quic://用户名:密码@proxy.example.com:443#名字
 
 ## 要不要打开这些 {#options}
 
-- **使用 QUIC**：服务器开了 HTTP/3 才打开，不确定就关着。
-- **UDP 走 TCP**：服务器用 sing-box 搭建才能用。关着时，游戏、通话这类 UDP 流量不走这个节点，
+- **协议**：服务器开了 HTTP/3 才选 QUIC，不确定就用 HTTPS。
+- **UDP 走 TCP**：服务器用 sing-box 或 mihomo 搭建才能用。关着时，游戏、通话这类 UDP 流量不走这个节点，
   网页会不会漏出去，见 [UDP 兜底](/zh/guide/udp-fallback)。
 - **SNI**（在“TLS”里）：服务器地址填的是 IP 时，这里填证书上的域名。
 - **CA 证书**（在“TLS”里）：服务器证书是自建 CA 签发的才要填，连同 BEGIN 和 END 两行一起粘贴。
@@ -79,6 +79,8 @@ naive+quic://用户名:密码@proxy.example.com:443#名字
 | 证书指纹 `fingerprint` | 这个节点连不上，删掉就好 |
 | 客户端证书 `certificate`、`private-key` | 这个节点连不上，删掉就好 |
 | REALITY `reality-opts` | 这个节点连不上，删掉就好 |
+| 明文 HTTP `protocol: http` | 这个节点连不上，改成 `https` 或 `quic` |
+| `insecure-concurrency`、`idle-timeout`、`tunnel-timeout` | 不起作用，节点照常连 |
 
 `tls`、`alpn`、`client-fingerprint` 和 `smux` 都不用写。
 
@@ -86,8 +88,8 @@ naive+quic://用户名:密码@proxy.example.com:443#名字
 
 - **提示证书有效期太长**：换一张 90 天以内的。现在最长能用 200 天的，2027 年 3 月 15 日起签发的
   最长 100 天，自建 CA 签发的也一样。
-- **提示检查 TLS 设置**：看证书上的域名和 SNI 是不是一样、证书过没过期。打开了 QUIC 就先关掉
-  再测，提示会更具体。
+- **提示检查 TLS 设置**：看证书上的域名和 SNI 是不是一样、证书过没过期。用的是 QUIC 就先换成
+  HTTPS 再测，提示会更具体。
 - **提示没有按 NaiveProxy 应答**：检查地址、用户名和密码，也可能是服务器没装好 NaiveProxy。
 - **填了密码还是被拒**：看看用户名是不是空着。没有用户名，密码不会用上。
 - **换个端口试试**：25、6000、10080 这类端口，Chrome 的网络组件不让连，服务器要换一个端口。
@@ -96,7 +98,8 @@ naive+quic://用户名:密码@proxy.example.com:443#名字
 
 将以下节点合并到配置的 `proxies` 列表。替换示例地址和凭据；`Node` 可改名，但策略组中的引用必须同步。
 
-`naive+https://` 和 `naive+quic://` 只差 `quic` 这一行：
+写法和 mihomo 1.19.36 一样，照 mihomo 教程写的 NaiveProxy 节点，拿过来就能用。需要 iPhone 和
+iPad 1.0.22 (272)、Mac 1.0.22 (225)、Apple TV 1.0.22 (92) 或更新的版本。
 
 ```yaml
 proxies:
@@ -106,7 +109,12 @@ proxies:
     port: 443
     username: YOUR_USERNAME
     password: YOUR_PASSWORD
-    # quic: true # naive+quic:// 的节点去掉行首的 #；naive+https:// 的不用管
+    # 下面几行按需要用，去掉行首的 # 就生效
+    #protocol: quic # naive+quic:// 的节点
+    #udp: true # UDP 走 TCP，这三行一起写
+    #udp-over-tcp: true
+    #udp-over-tcp-version: 2
+    #extra-headers: "X-Name: value\r\nX-Other: value" # 额外的请求头
 ```
 
 ## 协议字段
@@ -115,11 +123,17 @@ proxies:
 | --- | --- |
 | `username` / `password` | 服务器提供的用户名和密码，要一起填。 |
 | `sni` | 证书上的域名；不写就用 `server`。 |
-| `quic` | 设为 true 走 HTTP/3，默认 false 走 HTTP/2。 |
-| `congestion-controller` | QUIC 的拥塞控制：`bbr`、`bbr2`、`cubic` 或 `reno`；不写就自动选。只在 `quic: true` 时有用。 |
-| `udp-over-tcp` | 设为 true 让 UDP 走这个节点，服务器要用 sing-box 搭建；默认 false。 |
-| `headers` | 额外的请求头。不能写 `Host`、`Padding`、`Proxy-Authorization`，名字也不能以 `-` 开头。App 里在“更多字段”。 |
+| `protocol` | 默认 `https`，走 HTTP/2；`quic` 走 HTTP/3。 |
+| `congestion-controller` | QUIC 的拥塞控制：`bbr`、`bbr2`、`cubic` 或 `reno`；不写就自动选。只在 `protocol: quic` 时有用。这一项只有 Clash 有，别的 mihomo 客户端不认。 |
+| `udp` / `udp-over-tcp` | 都设为 true，UDP 才走这个节点；服务器要用 sing-box 或 mihomo 搭建。 |
+| `udp-over-tcp-version` | `1` 或 `2`。不写时 Clash 用 2，mihomo 用 1。 |
+| `extra-headers` | 额外的请求头，每条写成 `Name: value`，中间用 `\r\n` 隔开。不能写 `Host`、`Padding`、`Proxy-Authorization`，名字也不能以 `-` 开头。App 里在“更多字段”。 |
 | `ca` | 自建 CA 的证书正文（PEM），不能填文件路径；不写就用系统证书。 |
 | `ech-opts` | 服务器支持 ECH 时填，写法见 [TLS 配置](./tls#ech-与其他-tls-包装)。 |
+
+### 以前的写法 {#older-spelling}
+
+用 `quic: true` 或 `headers` 列表写的节点照样能用，不用改。两种写法都有时，以 `protocol` 和
+`extra-headers` 为准。
 
 [如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls)

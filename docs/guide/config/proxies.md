@@ -78,7 +78,7 @@ Apple TV, EasyTier nodes are kept but refuse connections.
 | `name` | Unique node name, referenced exactly by groups and rules |
 | `type` | Lowercase value from the table, not the display name |
 | `server` / `port` | Remote endpoint; Tailscale, ZeroTier, and EasyTier use network-specific settings and multi-peer WireGuard has a separate structure |
-| `udp` | Enable UDP where supported; HTTP and SSH do not gain UDP support from this flag, and NaiveProxy uses `udp-over-tcp` |
+| `udp` | Enable UDP where supported; HTTP and SSH do not gain UDP support from this flag, and NaiveProxy also needs `udp-over-tcp` |
 | `ip-version` | dual, ipv4, ipv6, ipv4-prefer, or ipv6-prefer for resolved node addresses |
 | `dialer-proxy` | Node or group used to connect to this node; see [chaining](./outbound/dialer-proxy) |
 | `tfo` / `mptcp` | Request TCP Fast Open or multipath TCP, subject to system and connection support |

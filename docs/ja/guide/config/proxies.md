@@ -77,7 +77,7 @@ Clashは25種類のプロトコルに対応しています。EasyTierを使え�
 | `name` | 重複しないノード名。グループとルールからは同じ表記で参照 |
 | `type` | 上の表にある小文字の値。表示用の名前ではない |
 | `server` / `port` | リモートの接続先。Tailscale、ZeroTier、EasyTierはそれぞれのネットワークの設定を使い、ピアが複数のWireGuardは別の書き方になる |
-| `udp` | 対応するプロトコルでUDPを有効にする。HTTPとSSHは有効にしてもUDPに対応せず、NaiveProxyは`udp-over-tcp`を使う |
+| `udp` | 対応するプロトコルでUDPを有効にする。HTTPとSSHは有効にしてもUDPに対応せず、NaiveProxyでは`udp-over-tcp`も必要 |
 | `ip-version` | 解決したノードのアドレスの使い方。dual、ipv4、ipv6、ipv4-prefer、ipv6-preferのいずれか |
 | `dialer-proxy` | このノードへの接続に使うノードまたはグループ。[プロキシチェーン](./outbound/dialer-proxy)を参照 |
 | `tfo` / `mptcp` | TCP Fast OpenまたはマルチパスTCPの使用を求める。使えるかどうかはシステムと接続先の対応による |

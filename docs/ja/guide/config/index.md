@@ -35,7 +35,7 @@ mihomoのYAMLを調べたいときに使うリファレンスです。最初の�
 - **大きなプロファイルを軽く**：Clash Coreは大きなプロファイルをセクションごとに読み込み、ノードの一覧は必要になってから読み込みます。大きなルールセットは、ファイルから直接読める小さな索引にコンパイルします。WireGuard、MASQUE、TUIC、ZeroTierノードは、最初に使うときにトンネルを準備し、使わなくなると解放します。
 - **TUNの`dns-mode`**：mihomo 1.19.33で追加されたこのフィールドも書けます。ただし、AppleのデバイスではVPNのネットワーク設定がシステムのDNSを決めるため、Clashは未設定として扱います。[TUN](./inbound#fields)をご覧ください。
 - **EasyTierネットワーク**：[EasyTier](./outbound/easytier)アウトバウンドでMacをEasyTierの仮想ネットワークに参加させられます。これで対応プロトコルは24種類になりました。iPhone、iPad、Apple TVではEasyTierノードは残りますが、それを経由する接続は拒否されます。[プロトコル一覧](/ja/guide/protocols)をご覧ください。
-- **NaiveProxyノード**：バージョン1.0.22から`type: naive`を使えます。これで対応プロトコルは25種類になりました。上流のmihomoにはこのノードがないため、これを使う構成はほかのmihomoクライアントでは動きません。[NaiveProxy](./outbound/naive)をご覧ください。
+- **NaiveProxyノード**：バージョン1.0.22から`type: naive`を使えます。これで対応プロトコルは25種類になりました。書き方はmihomo 1.19.36と同じで、`congestion-controller`だけはClash独自のものです。[NaiveProxy](./outbound/naive)をご覧ください。
 - **ユーザーごとの負荷分散**：`load-balance`グループで`hash-key: in-user`を使うと、認証済みのインバウンドユーザーごとに同じ出口を使い続けられます。[プロキシグループ](./proxy-groups)をご覧ください。
 - **ターミナルから操作**：Mac版Clashには[clash-cli](/ja/guide/clash-cli)が付属し、ターミナルからClashの状態を確認して操作できます。
 
