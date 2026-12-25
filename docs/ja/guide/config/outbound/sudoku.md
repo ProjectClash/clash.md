@@ -18,13 +18,28 @@ proxies:
     port: 443
     key: YOUR_CLIENT_KEY
     aead-method: chacha20-poly1305
-    padding-min: 2
-    padding-max: 7
     table-type: prefer_ascii
     httpmask:
       disable: true
     enable-pure-downlink: false
 ```
+
+## パディング {#padding}
+
+バージョン1.0.23から、Sudokuノードは指定がなければパディングを加えません。以前は、何も書かなくても10〜30%のパディングが加わっていました。これからもパディングを使う場合は、ノードに`padding-rate`を加えます。
+
+```yaml
+proxies:
+  - name: Node
+    type: sudoku
+    # ...
+    padding-rate: 0.3 # 最大30%のパディング
+```
+
+- 0から1までの数を書いてください。範囲を外れると、構成を読み込めません。
+- `padding-min`と`padding-max`は、もう効果がありません。ノードに残っていても、これまでどおり接続できます。削除してかまいません。
+- iPhone、iPad、Macでは、ノードエディタの「パディングの割合」でも設定できます。
+- バージョン1.0.22以前では`padding-rate`は無視されます。代わりに`padding-min`と`padding-max`を0〜100の整数で指定します。
 
 ## プロトコルのフィールド {#protocol-fields}
 
@@ -32,7 +47,7 @@ proxies:
 | --- | --- |
 | `key` | サービスから渡された共有鍵、またはプロトコル専用の16進数の鍵を使います。一般的なPEM形式の秘密鍵ではありません。 |
 | `aead-method` | chacha20-poly1305、aes-128-gcm、noneのいずれかです。サーバに合わせます。 |
-| `padding-min` / `padding-max` | パディングの割合（0〜100）です。最大値は最小値以上にします。 |
+| `padding-rate` | 加えるパディングの上限です。0〜1で指定し、既定の0ではパディングを加えません。バージョン1.0.23から使えます。[上の説明](#padding)をご覧ください。 |
 | `table-type` | prefer_ascii、prefer_entropy、up_ascii_down_entropy、up_entropy_down_asciiのいずれかです。 |
 | `httpmask` | HTTPで包む場合に有効にします。mode、tls、host、path-rootをサーバに合わせます。 |
 | `enable-pure-downlink` | 下りのモードです。サーバに合わせる必要があります。 |

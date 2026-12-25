@@ -26,7 +26,7 @@ sniffer:
 | 字段 | 如何使用 |
 | --- | --- |
 | `enable` | 开启嗅探 |
-| `sniff` | 按 `HTTP`、`TLS`、`QUIC` 分别配置 `ports`；列表可包含端口或 `8000-9000` 形式的范围 |
+| `sniff` | 按 `HTTP`、`TLS`、`QUIC` 分别配置 `ports`；列表可包含端口或 `8000-9000` 形式的范围，最大 65535；从 1.0.23 起，写超了整份配置会加载不了 |
 | `parse-pure-ip` | 对缺少域名的流量尝试嗅探 |
 | `force-dns-mapping` | 对 DNS 映射得到的 redir-host 流量强制尝试嗅探 |
 | `override-destination` | 为 `true` 时允许用识别到的域名替换实际连接目标；单协议同名项可覆盖全局值 |

@@ -38,6 +38,11 @@ Rules run from top to bottom, so the domain rule precedes the UDP 443 rule. Put 
 
 Append `no-resolve` to a destination-IP rule to avoid resolving a domain solely for that rule. Already available IP information can still match; this does not disable DNS.
 
+The highest port is 65535. Starting with version 1.0.23, a port rule that goes past it,
+such as `DST-PORT,20000-70000,Proxy`, keeps the whole configuration from loading;
+before, it gave no error but matched other ports. In a rule provider, only that line
+is skipped.
+
 ## Combined conditions and source metadata
 
 `AND` requires all conditions, `OR` any condition, and `NOT` inverts one. Put the outbound after the nested conditions, as in `AND,((NETWORK,UDP),(DST-PORT,443)),REJECT`.

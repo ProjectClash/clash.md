@@ -44,6 +44,13 @@ listeners:
 
 `name` 为入口名称，`type` 为监听协议，`listen` 是本地地址，`port` 是监听端口。`users` 是这个入口的认证信息。日常设备接管无需创建 listeners；自定义服务还需满足协议的证书、认证和系统监听条件。
 
+### Mieru 监听 {#mieru}
+
+从 1.0.23 起，`type: mieru` 的监听只接受带用户提示的客户端。mieru 3.30.1 及更早、
+mihomo 1.19.23 及更早的客户端不带，会连不上，把它们更新一下就好。
+
+`user-hint-is-mandatory` 开不开都一样了，可以删掉。你在 Clash 里用的 Mieru 节点不受影响。
+
 ## 平台说明与字段状态
 
 `redir-port`、`tproxy-port` 与 Linux iptables 设置不在 Apple 版本生效。代理入口的 `authentication` 和 `allow-lan` 不统一保护 DNS 或控制器；详见[安全说明](./security)。

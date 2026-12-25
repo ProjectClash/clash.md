@@ -26,7 +26,7 @@ sniffer:
 | Field | Usage |
 | --- | --- |
 | `enable` | Enable sniffing |
-| `sniff` | Configure `ports` for `HTTP`, `TLS`, and `QUIC`; lists accept ports or ranges such as `8000-9000` |
+| `sniff` | Configure `ports` for `HTTP`, `TLS`, and `QUIC`; lists accept ports or ranges such as `8000-9000`, up to 65535; from version 1.0.23, a higher number keeps the configuration from loading |
 | `parse-pure-ip` | Try sniffing traffic with no known domain |
 | `force-dns-mapping` | Force attempts for redir-host DNS-mapped traffic |
 | `override-destination` | Allow the detected domain to replace the connection target; a protocol-level value overrides the global setting |

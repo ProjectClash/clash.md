@@ -18,13 +18,32 @@ proxies:
     port: 443
     key: YOUR_CLIENT_KEY
     aead-method: chacha20-poly1305
-    padding-min: 2
-    padding-max: 7
     table-type: prefer_ascii
     httpmask:
       disable: true
     enable-pure-downlink: false
 ```
+
+## Заполнение {#padding}
+
+Начиная с версии 1.0.23 узлы Sudoku по умолчанию не добавляют заполнение. Раньше,
+даже если ничего не указать, добавлялось 10–30 %. Чтобы заполнение осталось, добавьте
+к узлу `padding-rate`:
+
+```yaml
+proxies:
+  - name: Node
+    type: sudoku
+    # ...
+    padding-rate: 0.3 # до 30 % заполнения
+```
+
+- Укажите число от 0 до 1. Со значением вне этого диапазона конфигурация не загрузится.
+- `padding-min` и `padding-max` больше не действуют. Узел, в котором они остались,
+  подключается как обычно; эти поля можно удалить.
+- На iPhone, iPad и Mac можно также задать «Доля заполнения» в редакторе узлов.
+- Версия 1.0.22 и более ранние не учитывают `padding-rate`. В них используются
+  `padding-min` и `padding-max`, целые числа от 0 до 100.
 
 ## Поля протокола {#protocol-fields}
 
@@ -32,7 +51,7 @@ proxies:
 | --- | --- |
 | `key` | Общий ключ или шестнадцатеричный ключ этого протокола, выданный сервисом; обычный закрытый ключ PEM не подойдет. |
 | `aead-method` | chacha20-poly1305, aes-128-gcm или none, как на сервере. |
-| `padding-min` / `padding-max` | Доля заполнения в процентах, 0–100; максимум не может быть меньше минимума. |
+| `padding-rate` | Сколько заполнения добавлять самое большее, от 0 до 1; по умолчанию 0, без заполнения. С версии 1.0.23. См. [выше](#padding). |
 | `table-type` | prefer_ascii, prefer_entropy, up_ascii_down_entropy или up_entropy_down_ascii. |
 | `httpmask` | Включите, если нужна обертка HTTP; mode, tls, host и path-root должны совпадать с сервером. |
 | `enable-pure-downlink` | Режим нисходящего потока; должен совпадать с сервером. |

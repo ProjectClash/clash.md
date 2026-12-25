@@ -44,6 +44,15 @@ listeners:
 
 `name` identifies the entry, `type` selects its protocol, `listen` is the local address, and `port` is the listening port. `users` configures this entry's credentials. Normal device capture does not require listeners. Custom services must also meet protocol certificate, authentication, and system listening requirements.
 
+### Mieru listeners {#mieru}
+
+Starting with version 1.0.23, a listener with `type: mieru` only accepts clients that
+send a user hint. Clients using mieru 3.30.1 or earlier, or mihomo 1.19.23 or
+earlier, don't send one and can no longer connect; update them.
+
+`user-hint-is-mandatory` makes no difference now, on or off, and you can delete it.
+Mieru nodes you connect to from Clash are not affected.
+
 ## Platform behavior and field status
 
 redir-port, tproxy-port, and Linux iptables settings do not operate on Apple platforms. Proxy authentication and allow-lan do not uniformly protect DNS or controllers; see [Security](./security).

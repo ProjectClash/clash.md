@@ -122,8 +122,8 @@ reconnects by itself as the same device, at the same address.
 
 - The shortest time is 60 seconds; anything lower counts as 60. Write a plain
   number: with `5m`, the configuration won't load.
-- Leave it out and the node stays connected, as before. There is no switch for it
-  in the app.
+- Leave it out and the node stays connected, as before.
+- On iPhone, iPad, and Mac, you can also set **Idle Disconnect** in the node editor.
 - The first request after a break is a little slower, by about three seconds on
   networks that block UDP.
 - While it is disconnected, other devices in your Tailnet can't reach this one.

@@ -30,6 +30,10 @@ proxies:
 | `obfs` / `obfs-password` | Set salamander or gecko with its password only if enabled on the server. |
 | `sni` / `alpn` | Match TLS name and application protocol negotiation to the service. |
 
+Ports in `ports` go up to 65535. Starting with version 1.0.23, a higher number, as in
+`20000-70000`, keeps the whole configuration from loading. If the node comes from a
+[proxy provider](../proxy-providers), the provider ends up with no nodes instead.
+
 [Groups and rules](../proxies#complete-configuration) · [Common fields](../proxies#common-fields) · [TLS](./tls) · [Transports](./transport)
 
 Reference: [mihomo](https://wiki.metacubex.one/config/proxies/hysteria2/).

@@ -30,6 +30,9 @@ proxies:
 | `obfs` / `obfs-password` | 按服务端要求选择 salamander 或 gecko 及混淆密码；未启用则省略。 |
 | `sni` / `alpn` | TLS 域名和应用协议协商值，与服务端相符。 |
 
+`ports` 里的端口最大是 65535。从 1.0.23 起，写超了，比如 `20000-70000`，整份配置会加载不了；
+节点来自[代理集合](../proxy-providers)的，那个集合会一个节点都没有。
+
 [如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/hysteria2/).

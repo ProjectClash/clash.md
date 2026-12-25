@@ -30,6 +30,8 @@ proxies:
 | `obfs` / `obfs-password` | サーバで有効な場合だけ、salamanderまたはgeckoとそのパスワードを設定します。 |
 | `sni` / `alpn` | TLS名とアプリケーションプロトコルのネゴシエーションをサービスに合わせます。 |
 
+`ports`のポートは65535までです。バージョン1.0.23から、`20000-70000`のように超えた値があると、構成全体を読み込めません。そのノードが[プロキシプロバイダ](../proxy-providers)にある場合は、プロバイダのノードが1つも読み込まれません。
+
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
 参考：[mihomo](https://wiki.metacubex.one/config/proxies/hysteria2/)
