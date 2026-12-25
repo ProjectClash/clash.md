@@ -55,7 +55,23 @@ Hysteria2、TUICのノードと、UDPをオンにしたノードでは漏れま�
 - **Mac**：サイドバーの「その他」（⌘,）を開き、クライアント設定 › UDPフォールバック。
 - **Apple TV**：ありません。
 
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-1a-ja.webp" alt="「その他」ページにある「クライアント設定」" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-1b-ja.webp" alt="「クライアント設定」にある「UDPフォールバック」。今は「オフ」" width="681" height="940" loading="lazy">
+  <span>「その他」で「クライアント設定」をタップ</span>
+  <span>「UDPフォールバック」をタップ</span>
+</figure>
+
 選んだ設定はすぐに反映され、すべてのプロファイルに適用されます。
+
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-2a-ja.webp" alt="「UDPフォールバック」ページで「QUICを拒否」にチェックが付いたところ" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-2b-ja.webp" alt="「クライアント設定」の「UDPフォールバック」に「QUICを拒否」と表示されている" width="681" height="940" loading="lazy">
+  <span>「QUICを拒否」をタップ</span>
+  <span>「QUICを拒否」と表示されれば完了</span>
+</figure>
 
 ## いちばん簡単な解決法 {#the-easiest-fix}
 

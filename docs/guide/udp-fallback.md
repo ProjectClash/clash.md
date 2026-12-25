@@ -58,7 +58,23 @@ Either of these means you're probably leaking:
 - **Mac**: open More in the sidebar (⌘,), then Client Settings › UDP Fallback.
 - **Apple TV**: not available.
 
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-1a-en.webp" alt="Client Settings on the More page" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-1b-en.webp" alt="UDP Fallback in Client Settings, currently Off" width="681" height="940" loading="lazy">
+  <span>Tap Client Settings in More</span>
+  <span>Tap UDP Fallback</span>
+</figure>
+
 Your pick takes effect right away and applies to all your profiles.
+
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-2a-en.webp" alt="The UDP Fallback page with Reject QUIC checked" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-2b-en.webp" alt="Client Settings, with UDP Fallback showing Reject QUIC" width="681" height="940" loading="lazy">
+  <span>Tap Reject QUIC</span>
+  <span>It shows Reject QUIC. Done.</span>
+</figure>
 
 ## The easiest fix
 

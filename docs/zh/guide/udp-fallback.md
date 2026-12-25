@@ -58,7 +58,23 @@ Hysteria2、TUIC 和打开了 UDP 的节点不会漏，UDP 兜底对它们也不
 - **Mac**：点侧栏的「更多」（⌘,），再点客户端设置 › UDP 兜底。
 - **Apple TV**：没有这一项。
 
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-1a-zh.webp" alt="“更多”页里的“客户端设置”" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-1b-zh.webp" alt="“客户端设置”页里的“UDP 兜底”，现在是“关闭”" width="681" height="940" loading="lazy">
+  <span>在“更多”里点“客户端设置”</span>
+  <span>点“UDP 兜底”</span>
+</figure>
+
 选好就生效，所有配置都会用这一档。
+
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-2a-zh.webp" alt="“UDP 兜底”页，“拒绝 QUIC”已打勾" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-2b-zh.webp" alt="“客户端设置”页，“UDP 兜底”右边显示“拒绝 QUIC”" width="681" height="940" loading="lazy">
+  <span>点“拒绝 QUIC”</span>
+  <span>右边显示“拒绝 QUIC”就成了</span>
+</figure>
 
 ## 最省事的办法
 

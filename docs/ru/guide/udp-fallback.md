@@ -58,7 +58,23 @@ Clash на iPhone, iPad или Mac. На Apple TV этой настройки н
 - **Mac**: откройте «Еще» в боковом меню (⌘,), затем «Настройки клиента» › «Защита от утечки UDP».
 - **Apple TV**: недоступно.
 
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-1a-ru.webp" alt="«Настройки клиента» в разделе «Еще»" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-1b-ru.webp" alt="«Защита от утечки UDP» в настройках клиента, сейчас «Выкл.»" width="681" height="940" loading="lazy">
+  <span>В разделе «Еще» нажмите «Настройки клиента»</span>
+  <span>Нажмите «Защита от утечки UDP»</span>
+</figure>
+
 Выбранный вариант начинает действовать сразу и применяется ко всем профилям.
+
+<figure class="guide-steps">
+  <img src="/screenshots/guide/udp-2a-ru.webp" alt="Страница «Защита от утечки UDP», отмечен вариант «Отклонять QUIC»" width="681" height="940" loading="lazy">
+  <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
+  <img src="/screenshots/guide/udp-2b-ru.webp" alt="Настройки клиента: у пункта «Защита от утечки UDP» указано «Отклонять QUIC»" width="681" height="940" loading="lazy">
+  <span>Нажмите «Отклонять QUIC»</span>
+  <span>Справа указано «Отклонять QUIC»: все готово</span>
+</figure>
 
 ## Самый простой способ {#the-easiest-fix}
 

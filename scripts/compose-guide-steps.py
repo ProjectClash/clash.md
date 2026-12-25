@@ -13,6 +13,7 @@ Inputs are full-screen iPhone shots (any size with the 645x1398 aspect):
 Usage:
   RAW=<dir of full-screen pngs> python3 scripts/compose-guide-steps.py <out dir> [1b 2b ...]
   SET=chain RAW=<dir> python3 scripts/compose-guide-steps.py <out dir>   (proxy-chain guide)
+  SET=udp RAW=<dir> python3 scripts/compose-guide-steps.py <out dir>     (UDP Fallback guide, four languages)
 Tap-dot positions are in 645x1398 screen points; check them against each new
 shot before replacing the images. Requires Pillow.
 """
@@ -107,12 +108,26 @@ CHAIN = {
     '3a': ((74, 812), 'top'),    # the chain in PROXY (its check)
     '3b': (None, 326),           # Rules down to External IP; ends in the gap above the traffic card
 }
+# SET=udp composes the UDP Fallback guide (docs/guide/udp-fallback.md) from
+# RAW/udp-<lang>-<step>.png. Rows sit lower where the text above them wraps, so
+# each language has its own heights: Client Settings on More (its icon), the
+# UDP Fallback row, and Reject QUIC, the last two between label and value.
+UDP = {'zh': (1162, 410, 434), 'en': (1162, 434, 458), 'ja': (1162, 434, 458), 'ru': (1190, 458, 458)}
 SET = os.environ.get('SET', 'connect')
+LANGS = [('zh', '-zh'), ('en', '')] + ([('ja', '-ja'), ('ru', '-ru')] if SET == 'udp' else [])
 
-for lang, sfx in (('zh', '-zh'), ('en', '')):
+for lang, sfx in LANGS:
     idle, live = f'iphone{sfx}-01-idle', f'iphone{sfx}-01'
     if SET == 'chain':
         shots = {k: (f'chain-{lang}-{k}', dot, end) for k, (dot, end) in CHAIN.items()}
+    elif SET == 'udp':
+        more, row, quic = UDP[lang]
+        shots = {
+            '1a': (f'udp-{lang}-1a', (76, more), 'bottom'),   # Client Settings on More
+            '1b': (f'udp-{lang}-1b', (400, row), 'top'),      # UDP Fallback, still Off
+            '2a': (f'udp-{lang}-2a', (400, quic), 'top'),     # Reject QUIC, checked
+            '2b': (f'udp-{lang}-2b', None, 'top'),            # UDP Fallback shows Reject QUIC
+        }
     else:
         # 1.0.22 shots: idle = website home-idle.png, -02-add = website
         # profiles-add-menu.png, -03 and -01 = App Store 03 and 01.

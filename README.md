@@ -95,15 +95,16 @@ variables; the script exits with an error if either is unset:
 English pages use `en-US` screenshots, Chinese pages `zh-Hans`, Japanese pages
 `ja`, and Russian pages `ru`. Set `LOCALES=ja,ru` to rebuild only some languages.
 Japanese and Russian pages show the English image where no translated shot
-exists: Apple TV, the guide steps, and the website-only shots.
+exists: Apple TV, the guide steps except UDP Fallback, and the website-only shots.
 The iPhone, iPad, and Mac galleries show Home, Profiles, Proxies, Rules, and More;
 the iPhone gallery adds Modules, and the Mac gallery adds Activity.
 The tvOS gallery omits the legacy About capture, which contains retired branding.
 WebP outputs are generated at display-appropriate sizes; the original captures
 remain in the release archive.
 
-The three-step images in the guide (`docs/public/screenshots/guide/connect-*`)
-come from `scripts/compose-guide-steps.py`; its header lists the shots it reads.
+The step images in the guide (`connect-*`, `chain-*`, and `udp-*` in
+`docs/public/screenshots/guide/`) come from `scripts/compose-guide-steps.py`; its
+header lists the shots it reads.
 
 ## Source repositories
 
