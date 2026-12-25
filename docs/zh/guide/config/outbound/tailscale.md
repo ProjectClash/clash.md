@@ -83,6 +83,35 @@ rules:
 
 开启 `ephemeral` 时，这台设备以临时设备加入，离线后由 Tailscale 自动从 Tailnet 移除。
 
+## 闲置时自动断开 {#idle}
+
+只是偶尔连一下 Tailnet？从 1.0.23 起，可以让节点用完自己断开，不用一直连到你停止 Clash。
+在节点上加一行 `idle-session-timeout`，单位是秒：
+
+```yaml
+proxies:
+  - name: ts
+    type: tailscale
+    hostname: my-iphone
+    auth-key: YOUR_TAILSCALE_AUTH_KEY
+    udp: true
+    idle-session-timeout: 300 # 闲置 5 分钟就断开
+```
+
+登录会保留。下次访问 Tailnet 时，节点自己连上，还是同一台设备、同一个地址。
+
+- 最短 60 秒，写得更小也按 60 算。只写数字，写成 `5m` 整份配置会加载不了。
+- 不写就和以前一样，一直连着。App 里没有这个开关，只能写在配置里。
+- 断开后的第一次访问会慢一点；在 UDP 不通的网络上，大约多等 3 秒。
+- 断开期间，Tailnet 里的其他设备连不到这台。
+
+**这两种情况别写：**
+
+- 节点在 `url-test`、`fallback` 这类自动测速的组里。每次测速都算在用，结果要么一直断不开，
+  要么每测一次就重连一次。
+- 这台是临时设备。写了 `ephemeral: true`，这一项就不起作用；用临时设备的 `auth-key` 加入的，
+  断开期间可能被 Tailscale 移除，得重新登录。
+
 ## 用 Tailscale 解析域名 {#dns}
 
 DNS 服务器可以写成 `tailscale://节点名`，或简写为 `ts://节点名`，表示通过这个
@@ -145,6 +174,7 @@ proxies:
 | `exit-node-allow-lan-access` | 使用出口节点时，是否仍允许直接访问本地局域网。 |
 | `state-dir` | 设备身份的保存目录，不写时为配置目录下的 `tailscale` 文件夹，见[上文](#state-dir)。 |
 | `ephemeral` | 以临时设备加入，离线后由 Tailscale 自动移除。 |
+| `idle-session-timeout` | 闲置多少秒后断开，最少 60；不写就一直连着。1.0.23 起支持，见[上文](#idle)。 |
 
 [如何加入策略组与规则](../proxies#完整配置示例) · [通用字段](../proxies#通用字段) · [TLS 配置](./tls) · [传输层配置](./transport)
 

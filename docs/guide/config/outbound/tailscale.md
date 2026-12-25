@@ -101,6 +101,42 @@ the configuration directory.
 With `ephemeral` on, the device joins as an ephemeral node, and Tailscale removes
 it from the Tailnet after it goes offline.
 
+## Disconnect when idle {#idle}
+
+Only visit your Tailnet now and then? Starting with version 1.0.23, the node can
+disconnect by itself once you're done, instead of staying connected until you stop
+Clash. Add `idle-session-timeout` to the node, in seconds:
+
+```yaml
+proxies:
+  - name: ts
+    type: tailscale
+    hostname: my-iphone
+    auth-key: YOUR_TAILSCALE_AUTH_KEY
+    udp: true
+    idle-session-timeout: 300 # disconnect after 5 idle minutes
+```
+
+Your sign-in is kept. The next time you open something in your Tailnet, the node
+reconnects by itself as the same device, at the same address.
+
+- The shortest time is 60 seconds; anything lower counts as 60. Write a plain
+  number: with `5m`, the configuration won't load.
+- Leave it out and the node stays connected, as before. There is no switch for it
+  in the app.
+- The first request after a break is a little slower, by about three seconds on
+  networks that block UDP.
+- While it is disconnected, other devices in your Tailnet can't reach this one.
+
+**When to leave it out:**
+
+- The node is in a group that tests by itself, such as `url-test` or `fallback`.
+  Every test counts as use, so the node either never disconnects or reconnects for
+  each test.
+- The device is ephemeral. With `ephemeral: true` the setting does nothing. With an
+  ephemeral `auth-key`, Tailscale may remove the device while it is disconnected,
+  and you would have to sign in again.
+
 ## Resolve names through Tailscale {#dns}
 
 A DNS server can be written as `tailscale://node-name`, or `ts://node-name` for
@@ -172,6 +208,7 @@ proxies:
 | `exit-node-allow-lan-access` | Whether the local network stays directly reachable while an exit node is in use. |
 | `state-dir` | Folder that keeps the device identity; defaults to a `tailscale` folder in the configuration directory. See [above](#state-dir). |
 | `ephemeral` | Join as an ephemeral device, which Tailscale removes after it goes offline. |
+| `idle-session-timeout` | Seconds without use before the node disconnects, at least 60; omit to stay connected. From version 1.0.23. See [above](#idle). |
 
 [Groups and rules](../proxies#complete-configuration) · [Common fields](../proxies#common-fields) · [TLS](./tls) · [Transports](./transport)
 
