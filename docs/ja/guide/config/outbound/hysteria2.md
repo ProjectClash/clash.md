@@ -25,11 +25,11 @@ proxies:
 | フィールド | 設定方法 |
 | --- | --- |
 | `password` | サーバの認証パスワードです。 |
-| `ports` / `hop-interval` | ポートホッピングは、サーバが開いているポートの範囲でだけ有効にします（例：ports: "443,8443"）。間隔の単位は秒です。 |
+| `ports` / `hop-interval` | ポートホッピングは、サーバが開いているポートだけを対象に有効にします（例：ports: "443,8443"）。間隔の単位は秒です。 |
 | `up` / `down` | 必要な場合に、帯域幅に基づくレート制御を設定します（例："20 Mbps"）。実際に近い帯域幅を指定します。 |
 | `obfs` / `obfs-password` | サーバで有効な場合だけ、salamanderまたはgeckoとそのパスワードを設定します。 |
 | `sni` / `alpn` | TLS名とアプリケーションプロトコルのネゴシエーションをサービスに合わせます。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/hysteria2/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/hysteria2/)

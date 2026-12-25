@@ -29,7 +29,7 @@ proxies:
     udp: true
 ```
 
-この例はノードの部分だけで、完全なプロファイルではありません。選択用のグループに加えるか、ルールから直接参照してください。[構成全体の書き方](../proxies#complete-configuration)も参照してください。
+この例はノードの部分だけで、完全なプロファイルではありません。選択用のグループに加えるか、ルールから直接参照してください。[構成全体の書き方](../proxies#complete-configuration)もご覧ください。
 
 ## プロトコルのフィールド {#protocol-fields}
 
@@ -46,11 +46,11 @@ proxies:
 | `exit-nodes` | 出口ノードの、仮想ネットワーク内のIPv4アドレスです。リモートのノード側で、必要な出口の経路を提供するよう設定しておく必要があります。 |
 | `proxy-networks` | 仮想ネットワークに広告する、ローカルのIPv4サブネットのCIDRです。Clashのルーティングルールの代わりにはなりません。 |
 | `instance-name` / `state-dir` | インスタンス名の既定はノード名です。保存先の既定は、コアのデータディレクトリにある`easytier/<name>`で、`instance_id`を保存します。アプリに許可された、書き込み可能なパスでなければなりません。 |
-| `tld-dns-zone` | 仮想ネットワークのDNSサフィックスです。既定は`et.net.`です。下のDNSの例を参照してください。 |
+| `tld-dns-zone` | 仮想ネットワークのDNSサフィックスです。既定は`et.net.`です。下のDNSの例をご覧ください。 |
 | `secure-mode` | Noiseによるエンドツーエンド暗号化を有効にします。ローカルの鍵、またはピアのURIで`peer-public-key`を指定すると自動で有効になります。これらのフィールドは`secure-mode: false`と併用できません。 |
 | `local-private-key` / `local-public-key` | 識別用のX25519鍵をBase64で指定します。任意です。公開鍵を指定する場合は秘密鍵も必要です。通常、公開鍵は秘密鍵から導き出せます。`instance_id`を保存するだけでは、この鍵ペアは固定されません。 |
 
-ほかにも、任意の設定として`accept-dns`、`enable-exit-node`、`enable-encryption`、`encryption-algorithm`、`private-mode`、`latency-first`、`disable-p2p`、`enable-kcp-proxy`、`disable-kcp-input`、`enable-quic-proxy`、`disable-quic-input`、`mtu`があります。ネットワークの設計に合う場合だけ設定してください。ローカルを出口にしたり、サブネットを広告したりできるかどうかは、プラットフォームのルーティングと権限にも左右されます。
+ほかにも、任意の設定として`accept-dns`、`enable-exit-node`、`enable-encryption`、`encryption-algorithm`、`private-mode`、`latency-first`、`disable-p2p`、`enable-kcp-proxy`、`disable-kcp-input`、`enable-quic-proxy`、`disable-quic-input`、`mtu`があります。ネットワークの設計に合う場合だけ設定してください。このデバイスを出口にしたり、サブネットを広告したりできるかどうかは、プラットフォームのルーティングと権限にも左右されます。
 
 ## 仮想ネットワークのDNSとルーティング {#overlay-dns-and-routing}
 
@@ -67,9 +67,9 @@ rules:
 
 このリゾルバが答えるのは、仮想ネットワークのIPv4のAレコードとIPv4のPTRの問い合わせです。一般的なパブリックDNSリゾルバではありません。`tld-dns-zone`を変える場合は、DNSポリシーとドメインのルールも一緒に変更します。PTRを引くには、該当する`in-addr.arpa`の逆引きゾーンもこのリゾルバに向けてください。上の例が対象とするのは`et.net`です。
 
-iOS、iPadOS、tvOSでは、Appleのトンネル設定によって、DNSリゾルバのリストから`easytier://`とその別名`et://`が取り除かれます。リゾルバが1つも残らないドメインポリシーは名前エラーを返し、ほかのリゾルバも入っているリストでは残りがそのまま使われます。EasyTierのプレースホルダでは、仮想ネットワークのDNSを使えません。
+iOS、iPadOS、tvOSでは、Appleのトンネル設定によって、DNSリゾルバのリストから`easytier://`とその別名`et://`が取り除かれます。リゾルバが1つも残らないドメインポリシーは「名前が存在しない」というエラーを返し、ほかのリゾルバも入っているリストでは残りがそのまま使われます。EasyTierのプレースホルダでは、仮想ネットワークのDNSを使えません。
 
-仮想ネットワークが現在運べるのは**IPv4だけ**です。`ip-version`は、土台となるピア接続でどちらのIPを優先するかを決めるもので、仮想ネットワークのIPv6を有効にするものではありません。Clash CoreはEasyTierを動かすときに2つ目のシステムTUNデバイスを作らず、通信は引き続きClashのグループとルールに従います。設定したら、仮想ネットワーク内の実際に到達できるサービスにつないで確かめてください。ノードが読み込めたことや、公開インターネットへのレイテンシ計測だけでは、経路が使えることの確認になりません。
+仮想ネットワークが現在運べるのは**IPv4だけ**です。`ip-version`は、土台となるピア接続でIPv4とIPv6のどちらを優先するかを決めるもので、仮想ネットワークのIPv6を有効にするものではありません。Clash CoreはEasyTierを動かすときに2つ目のシステムTUNデバイスを作らず、通信は引き続きClashのグループとルールに従います。設定したら、仮想ネットワーク内の実際に到達できるサービスにつないで確かめてください。ノードが読み込めたことや、公開インターネットへのレイテンシのテストだけでは、経路が使えることの確認になりません。
 
 ## 参照したバージョン {#reference-version}
 

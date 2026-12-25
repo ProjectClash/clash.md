@@ -27,7 +27,7 @@ dns:
 | フィールド | 解決するもの | 使う場面 |
 | --- | --- | --- |
 | `default-nameserver` | DNSサービス自体のホスト名 | DoH／DoTのアドレスをドメイン名で書くとき、IPで指定するブートストラップ用リゾルバ |
-| `nameserver` | 通常の宛先 | 既定のリゾルバの一覧 |
+| `nameserver` | 通常の宛先 | 既定のリゾルバのリスト |
 | `nameserver-policy` | 条件に一致するドメイン | 社内ドメインや特定のサイトだけ別のDNSを使うとき |
 | `proxy-server-nameserver` | プロキシサーバのホスト名 | DNSとプロキシが互いを待つ循環を防ぐ。DNSもルールに従わせる場合は特に重要 |
 | `proxy-server-nameserver-policy` | 特定のプロキシのホスト名 | `proxy-server-nameserver`が空でないことが条件 |
@@ -50,7 +50,7 @@ dns:
 
 この内容を既存の構成に統合します。`hosts`は最上位に置き、`nameserver-policy`は既存の`dns`セクションの中に入れます。同じセクションを重ねて作らないでください。LANのアドレスは、実際の機器とリゾルバのアドレスに置き換えます。
 
-`enhanced-mode: fake-ip`は対応づけたアドレスを返し、`redir-host`は実際の応答を使います。`fake-ip-filter-mode: blacklist`では、一致したドメインに実IPを返します。`whitelist`では、一致したドメインだけにFake-IPを返します。範囲とTTLは、通常は変更不要です。
+`enhanced-mode: fake-ip`はマッピングされたアドレスを返し、`redir-host`は実際の応答を使います。`fake-ip-filter-mode: blacklist`では、一致したドメインに実IPを返します。`whitelist`では、一致したドメインだけにFake-IPを返します。範囲とTTLは、通常は変更不要です。
 
 ## macOSでのEasyTier仮想ネットワークのDNS {#easytier-overlay-dns-on-macos}
 
@@ -58,7 +58,7 @@ Macでは、`easytier://<node-name>`でEasyTier仮想ネットワークのホス
 
 ## DNSもルーティングルールに従わせる {#follow-routing-rules-for-dns}
 
-既存のDNSセクションに`respect-rules: true`を追加し、単独で接続できる`proxy-server-nameserver`を残しておきます。選ばれるプロキシが先に接続できる必要があります。`prefer-h3`との安易な併用は避けてください。
+既存のDNSセクションに`respect-rules: true`を追加し、ほかに頼らず接続できる`proxy-server-nameserver`を残しておきます。選ばれたプロキシに先に接続できる必要があります。`prefer-h3`との安易な併用は避けてください。
 
 `cache-algorithm`には`lru`か`arc`を指定できます。`ipv6: false`はAAAAの応答に影響します。Apple TVでは、アプリの「IPスタック」の設定も適用されます。
 
@@ -68,7 +68,7 @@ Macでは、`easytier://<node-name>`でEasyTier仮想ネットワークのホス
 
 iPhone、iPad、Apple TVでは、`cache-max-size`を省略するか0にすると、リゾルバごとに最大1024件の応答をキャッシュします。macOSと上流のmihomoでは4096件です。それ以外の値は、書いたとおりに使われます。
 
-DNSのlistenは、TCP／UDPのDNSサービスを追加で開くもので、普段の利用では不要です。プロキシの認証、allow-lan、コントローラのシークレットでまとめて保護されるわけではありません。
+DNSのlistenは、TCP／UDPのDNSサービスを追加で開くもので、ふだんの利用では不要です。プロキシの認証、allow-lan、コントローラのシークレットでまとめて保護されるわけではありません。
 
 <ConfigFieldMatrix lang="ja" category="dns" />
 

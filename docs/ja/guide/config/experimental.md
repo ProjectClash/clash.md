@@ -18,7 +18,7 @@ experimental:
 | `quic-go-disable-gso` | `true`にすると、QUICの実装にGSOのパケット分割を使わないよう求める |
 | `quic-go-disable-ecn` | `true`にすると、QUICでECNの輻輳通知を使わないよう求める |
 | `dialer-ip4p-convert` | IP4Pで表されたアドレスの変換を有効にする。サーバがIP4Pを使う場合だけ設定 |
-| `fingerprints` | 効果のない古いフィールド。証明書のフィンガープリントは該当するノードで設定 |
+| `fingerprints` | 効果のない以前のフィールド。証明書のフィンガープリントは該当するノードで設定 |
 
 問題に関係するオプションだけを変更し、新しい接続で確認してください。
 

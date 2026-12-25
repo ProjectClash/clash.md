@@ -16,7 +16,7 @@ head:
 
 # Clashが対応するプロキシプロトコル {#supported-proxy-protocols-in-clash}
 
-Clashは**25種類のプロキシ・ネットワークプロトコル**に対応しています。これに`DIRECT`、`DNS`、`REJECT`、`REMATCH`の4つの[内蔵アウトバウンド](/ja/guide/config/outbound/built-in)を加えると、アウトバウンドは全部で29種類です。ノード（1台ごとのプロキシサーバ）をmihomo形式のYAML構成に書いてファイルを追加するか、その構成を返すHTTPSのプロファイルURLを追加します。
+Clashは**25種類のプロキシ・ネットワークプロトコル**に対応しています。これに`DIRECT`、`DNS`、`REJECT`、`REMATCH`の4つの[内蔵アウトバウンド](/ja/guide/config/outbound/built-in)を加えると、アウトバウンドは全部で29種類です。ノード（個々のプロキシサーバ）をmihomo形式のYAML構成に書いてファイルを追加するか、その構成を返すHTTPSのプロファイルURLを追加します。
 
 [EasyTier](/ja/guide/config/outbound/easytier)が使えるのはMacだけです。iPhone、iPad、Apple TVでは、EasyTierのノードは構成に残りますが、そのノードに通信は流れません。
 
@@ -36,7 +36,7 @@ Clashは**25種類のプロキシ・ネットワークプロトコル**に対応
 - Mac：YAMLファイル、クリップボード、ノードエディタ
 - Apple TV：プロファイルURL（ノードも一緒に追加されます）
 
-`ss://`、`vmess://`、`naive+https://`などの共有リンクや、Base64のノードリストをお持ちですか？iPhone、iPad、Macでは、**プロファイルを追加（＋）› カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けると、プロファイルが作成されます。サーバ、ポート、認証情報、プロトコルの設定を、ノードエディタに入力することもできます。
+`ss://`、`vmess://`、`naive+https://`などの共有リンクやBase64のノードリストがあれば、iPhone、iPad、Macで**プロファイルを追加（＋）› カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けると、プロファイルが作成されます。サーバ、ポート、認証情報、プロトコルの設定を、ノードエディタに入力することもできます。
 
 ## ほかのアプリからノードを移す {#move-nodes-from-another-app}
 

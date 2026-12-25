@@ -4,7 +4,7 @@ title: アウトバウンドプロキシ
 
 # アウトバウンドプロキシ {#outbound-proxies}
 
-proxiesの一覧でノードを定義します。各項目にプロトコルとサーバの情報を書き、グループやルールから名前で参照します。
+proxiesリストでノードを定義します。各項目にプロトコルとサーバの情報を書き、グループやルールから名前で参照します。
 
 ## 構成の全体例 {#complete-configuration}
 
@@ -34,7 +34,7 @@ rules:
   - MATCH,Proxy
 ```
 
-読み込んで接続したら、ProxyグループでNodeを選びます。ノードを増やすときは、同じproxiesの一覧に追加し、その名前をグループにも加えます。最上位のproxiesキーを重ねて作らないでください。
+読み込んで接続したら、ProxyグループでNodeを選びます。ノードを増やすときは、同じproxiesリストに追加し、その名前をグループにも加えます。最上位のproxiesキーを重ねて作らないでください。
 
 ## プロトコル別の設定 {#configure-by-protocol}
 
@@ -70,7 +70,7 @@ Clashは25種類のプロトコルに対応しています。EasyTierを使え�
 | [TrustTunnel](./outbound/trusttunnel) | `trusttunnel` |
 | [OpenVPN](./outbound/openvpn) | `openvpn` |
 
-## 共通のフィールド {#common-fields}
+## 共通フィールド {#common-fields}
 
 | フィールド | 使い方 |
 | --- | --- |

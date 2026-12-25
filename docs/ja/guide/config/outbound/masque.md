@@ -33,8 +33,8 @@ proxies:
 | `network` | IPトンネルにはh3またはh2を使います。h3-l4proxyは別の転送モードです。 |
 | `sni` / `mtu` | サービスのTLS名とトンネルのMTUです。 |
 | `remote-dns-resolve` / `dns` | このアウトバウンドの中で宛先を解決するときに使うDNSサーバです。 |
-| `ip-stack` | このノードの中で使うネットワークスタックです。iOS・iPadOS版Clash 1.0.14、macOS版1.0.16、tvOS版1.0.17以降、ネットワークスタックは1種類だけです。`mode`を`auto`、`gvisor`、`mips`のどれにしても通常どおり接続でき、そのスタックで動作します。アプリには、この設定が効かないことが表示されます。`congestion-controller`では、TCPの輻輳制御をcubic（既定）、reno、bbrから選びます。bbr3はbbrとして動作します。 |
+| `ip-stack` | このノードの中で使うネットワークスタックです。iOS／iPadOS版1.0.14、macOS版1.0.16、tvOS版1.0.17以降のClashでは、ネットワークスタックは1種類だけです。`mode`を`auto`、`gvisor`、`mips`のどれにしても通常どおり接続でき、そのスタックで動作します。この設定に効果がないことはアプリに表示されます。`congestion-controller`では、TCPの輻輳制御をcubic（既定）、reno、bbrから選びます。bbr3はbbrとして動作します。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/masque/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/masque/)

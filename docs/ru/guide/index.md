@@ -103,7 +103,7 @@ jsonLd:
 
 ::: tip Нужно ли отдельно включать режим TUN?
 Нет, достаточно подключиться. Даже если в конфигурации указано `tun.enable: false`,
-подключение сохранится; чтобы остановить его, отключитесь в Clash.
+подключение сохранится; чтобы его прервать, отключитесь в Clash.
 [Подробнее](/ru/guide/config/inbound#tun-mode)
 :::
 
@@ -139,7 +139,7 @@ jsonLd:
 <nav class="config-topic-grid" aria-label="Другие руководства по Clash">
   <a href="/ru/guide/everyday-use"><strong>Повседневное использование</strong><span>Смена профилей и узлов, просмотр соединений</span></a>
   <a href="/ru/guide/config/best-practice"><strong>Рекомендации по конфигурации</strong><span>Начните с минимального шаблона</span></a>
-  <a href="/ru/guide/config/"><strong>Справочник по конфигурации</strong><span>Как записать каждый параметр</span></a>
+  <a href="/ru/guide/config/"><strong>Справочник по конфигурации</strong><span>Как задать каждый параметр</span></a>
   <a href="/ru/guide/compatibility"><strong>Совместимость</strong><span>Перенесите свои конфигурации и узлы</span></a>
   <a href="/ru/guide/protocols"><strong>Поддерживаемые протоколы</strong><span>Поддерживается ли протокол вашего узла?</span></a>
   <a href="/ru/guide/privacy-model"><strong>Модель конфиденциальности</strong><span>Что остается на вашем устройстве</span></a>

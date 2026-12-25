@@ -26,7 +26,7 @@ proxies:
 
 | フィールド | 設定方法 |
 | --- | --- |
-| `port` / `port-range` | 単一のポートか、ポートの範囲を選びます。port-rangeを使う場合はportを削除します（例："4000-4010"）。 |
+| `port` / `port-range` | 単一のポートか、ポートの範囲を選びます。port-range: "4000-4010"のように範囲を使う場合は、portを削除します。 |
 | `transport` | TCPまたはUDPです。サーバに合わせます。 |
 | `username` / `password` | Mieruのユーザー名とパスワードです。 |
 | `multiplexing` | MULTIPLEXING_OFF、MULTIPLEXING_LOW、MULTIPLEXING_MIDDLE、MULTIPLEXING_HIGHのいずれかです。 |
@@ -35,4 +35,4 @@ proxies:
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/mieru/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/mieru/)

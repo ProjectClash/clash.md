@@ -32,4 +32,4 @@ proxies:
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/ss/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/ss/)

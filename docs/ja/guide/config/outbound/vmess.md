@@ -4,7 +4,7 @@ title: VMess
 
 # VMess {#vmess}
 
-この例では、WebSocketとTLS上のVMessを使います。素のTCPトランスポートでは、`network: tcp`にして`ws-opts`を削除します。TLSは、サーバが使っている場合だけ残してください。ほかの形式は[トランスポート](./transport)を参照してください。
+この例では、WebSocketとTLS上のVMessを使います。素のTCPトランスポートでは、`network: tcp`にして`ws-opts`を削除します。TLSは、サーバが使っている場合だけ残してください。ほかの形式は[トランスポート](./transport)をご覧ください。
 
 ## ノードの例 {#node-example}
 
@@ -43,4 +43,4 @@ proxies:
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/vmess/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/vmess/)

@@ -88,7 +88,7 @@ pageClass: clash-home
   <div class="open-source-proof-copy">
     <p class="section-kicker">Верны открытому коду</p>
     <h2 id="open-source-proof-title"><span>Защита приватности</span><span>не строится на слепой вере.</span></h2>
-    <p>Через Clash проходят ваши профили, DNS-запросы и каждое соединение. Черным ящиком он быть не должен. Код клиента и ядра полностью открыт. Не верьте нам на слово, что они делают и чего не делают. Прочитайте код.</p>
+    <p>Через Clash проходят ваши профили, DNS-запросы и каждое соединение. Черным ящиком он быть не должен. Код клиента и ядра полностью открыт. Не верьте на слово, что они делают и чего не делают. Прочитайте код.</p>
   </div>
   <div class="open-source-proof-links">
     <a href="https://github.com/ProjectClash/Clash-Client" target="_blank" rel="noopener noreferrer"><span>Нативный клиент</span><strong>ProjectClash/Clash-Client ↗</strong></a>
@@ -101,7 +101,7 @@ pageClass: clash-home
   <div class="platform-stage-heading">
     <p class="section-kicker">Те же профили · Те же правила</p>
     <h2 id="platform-stage-title">Экран другой. Привычки те же.</h2>
-    <p>На iPhone, iPad, Mac и Apple TV работает одно и то же ядро, и профили оно читает одни и те же. Меняется только управление, и везде это нативное приложение.</p>
+    <p>На iPhone, iPad, Mac и Apple TV работает одно и то же ядро, и профили оно читает одни и те же. Меняется только управление, а приложение везде нативное.</p>
   </div>
   <div class="platform-stage-grid">
     <article class="platform-preview platform-preview--mobile">
@@ -120,7 +120,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Mac</span>
         <h3>За столом</h3>
-        <p>Подключение, режимы и узлы — прямо в строке меню, от дел отвлекаться не нужно. Браузер и загрузчик могут идти каждый своим маршрутом.</p>
+        <p>Подключение, режимы и узлы — прямо в строке меню, от дел отвлекаться не нужно. Браузер и менеджер загрузок могут идти каждый своим маршрутом.</p>
         <a class="platform-preview-link" href="/ru/platforms/macos">Clash для Mac →</a>
       </div>
       <div class="platform-preview-media">
@@ -131,7 +131,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Apple TV</span>
         <h3>В гостиной</h3>
-        <p>Работает прямо на Apple TV, роутер перенастраивать не нужно. Маршрут меняется с пульта Siri Remote, не вставая с дивана.</p>
+        <p>Работает прямо на Apple TV, роутер перенастраивать не нужно. Менять маршрут можно пультом Siri Remote, не вставая с дивана.</p>
         <a class="platform-preview-link" href="/ru/platforms/tvos">Clash для Apple TV →</a>
       </div>
       <div class="platform-preview-media">

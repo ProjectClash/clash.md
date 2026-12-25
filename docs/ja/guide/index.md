@@ -20,7 +20,7 @@ jsonLd:
     - "@type": HowToStep
       position: 1
       name: プロファイルを追加
-      text: iPhone、iPad、Macでは、プロファイルURLや構成のテキストをペーストするか、QRコードをスキャンするか、ファイルを読み込みます。Apple TVでは、プロファイルURLを入力します。
+      text: iPhone、iPad、Macでは、プロファイルURLや構成のテキストを貼り付けるか、QRコードをスキャンするか、ファイルを読み込みます。Apple TVでは、プロファイルURLを入力します。
       url: https://clash.md/ja/guide/#_1-add-a-profile
     - "@type": HowToStep
       position: 2
@@ -49,7 +49,7 @@ Clashにサーバは付属しません。自分のClashまたはmihomoの構成�
 - iPhone：プロファイルがまだないときは、ホームからそのまま追加できます。それ以降は、下の**プロファイル**をタップし、右上の＋をタップします。
 - iPadとMac：サイドバーの**プロファイル**を開き、右上の＋を選びます。
 
-プロファイルURLをペーストする、QRコードをスキャンする、ファイルを読み込む。いちばん楽な方法でどうぞ。Apple TVでは、httpまたはhttpsで始まるプロファイルURLを入力するだけです。
+プロファイルURLを貼り付ける、QRコードをスキャンする、ファイルを読み込む。いちばん楽な方法でどうぞ。Apple TVでは、httpまたはhttpsで始まるプロファイルURLを入力するだけです。
 
 ::: details iPhoneに「プロファイル」タブがない？
 バージョン1.0.21以前をお使いです。ホーム左上のプロファイル名をタップし、そこから追加してください。
@@ -60,12 +60,12 @@ Clashにサーバは付属しません。自分のClashまたはmihomoの構成�
   <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>
   <img src="/screenshots/guide/connect-1b-en.webp" alt="「プロファイル」ページで右上の＋を開き、4つの追加方法が表示されている" width="681" height="940" loading="lazy">
   <span>下の「プロファイル」をタップ</span>
-  <span>＋をタップし、リンクのペースト、スキャン、ファイルの読み込みから選ぶ</span>
+  <span>＋をタップし、リンクの貼り付け、スキャン、ファイルの読み込みから選ぶ</span>
 </figure>
 
 ### 2. 経路を選択 {#_2-choose-a-route}
 
-**プロキシ**（Apple TVでは**ノード**）を開き、プロキシグループの中の経路をタップします。レイテンシが低いほど、反応が速くなります。自動選択のグループは自分で選んでくれるので、そのままでかまいません。
+**プロキシ**（Apple TVでは**ノード**）を開き、プロキシグループの中の経路をタップします。レイテンシが低いほど、反応が速くなります。自動選択のグループはClashがノードを選ぶので、そのままでかまいません。
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-2a-en.webp" alt="接続前のiPhoneのホームにある「プロキシ」カード" width="681" height="940" loading="lazy">
@@ -79,7 +79,7 @@ Clashにサーバは付属しません。自分のClashまたはmihomoの構成�
 
 ホームに戻り、**開始**をタップします。初回は、VPN構成の追加を求められるので、許可してください。Macでは、初回のボタンが**設定**または**有効にする**になっていることがあります。クリックして、システムの案内に従ってください。
 
-ふだんは**ルール**モードのままで大丈夫です。何をプロキシに通し、何を直接つなぐかは、すべて構成が決めます。
+ふだんは**ルール**モードのままで大丈夫です。何をプロキシに通し、何を直接つなぐかは、すべて構成で決まります。
 
 <figure class="guide-steps">
   <img src="/screenshots/guide/connect-3a-en.webp" alt="接続前のホーム。右上に「開始」ボタンがある" width="681" height="940" loading="lazy">

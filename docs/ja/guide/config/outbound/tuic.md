@@ -32,10 +32,10 @@ proxies:
 | `udp-relay-mode` | nativeまたはquicです。サービスとネットワークに合わせて選びます。 |
 | `congestion-controller` | cubic、new_reno、bbr、bbr_meta_v1のいずれかです。省略するとnew_renoになります。 |
 | `heartbeat-interval` / `request-timeout` | ハートビートの間隔とリクエストのタイムアウト（ミリ秒）です。 |
-| `reduce-rtt` / `disable-sni` | reduce-rttは早期のハンドシェイクを制御します。disable-sniは通常のTLSの検証も無効にするため、普段はfalseのままにします。 |
+| `reduce-rtt` / `disable-sni` | reduce-rttは早期のハンドシェイクを制御します。disable-sniは通常のTLSの検証も無効にするため、ふだんはfalseのままにします。 |
 | `ip` | 実際に接続するIPアドレスです。TLS名には引き続き`server`を使います。 |
 | `udp-over-stream` | UDPをストリームで運びます。mihomoのサーバによる拡張で、公式のTUICサーバは対応していません。サーバで有効な場合だけオンにします。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/tuic/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/tuic/)

@@ -52,7 +52,7 @@ pageClass: clash-platform-page
   <div class="platform-feature-grid">
     <article><span>01</span><h3>いつもメニューバーに</h3><p>接続、切断、モードの切り替え、ノード選び、リアルタイムの速度。すべてメニューバーで済むので、作業から離れる必要はありません。</p></article>
     <article><span>02</span><h3>ツールごとに、別の経路</h3><p>アプリごとにルールを書けば、ブラウザ、ダウンロードツール、開発環境が、それぞれの経路を使えます。</p></article>
-    <article><span>03</span><h3>すべての接続が見える</h3><p>いまの接続、さっきの接続、一致したルール、ログの内容。すべて1か所にあるので、もう推測はいりません。</p></article>
+    <article><span>03</span><h3>すべての接続が見える</h3><p>いまの接続、さっきの接続、一致したルール、ログの内容。すべて1か所にあるので、もう勘に頼る必要はありません。</p></article>
     <article><span>04</span><h3>いつもの操作を、もっと手軽に</h3><p>ショートカットで開始、停止、モードの切り替え、状態の確認、プロファイルの読み込みができます。ウィジェットを使えば、接続の状態やよく使うプロキシグループをデスクトップに置いておけます。</p></article>
     <article><span>05</span><h3>ネットワークの状態を、ひとまとめに</h3><p>ノードのレイテンシ、DNSの名前解決、ネットワーク品質、NATの状態。Clashだけで調べられます。ほかのアプリはいりません。</p></article>
     <article><span>06</span><h3>ちゃんとMacのアプリ</h3><p>ウィンドウも、キーボードも、ポインタも、メニューバーも、Macのいつもの使い心地。スマホアプリを引き伸ばしたものではありません。</p></article>
@@ -60,7 +60,7 @@ pageClass: clash-platform-page
 </section>
 
 <section class="platform-gallery-section">
-  <div class="platform-detail-heading"><p class="section-kicker">もっと近くで</p><h2>必要なときは、はっきりと。ふだんは、静かに。</h2></div>
+  <div class="platform-detail-heading"><p class="section-kicker">画面をじっくり見る</p><h2>必要なときは、はっきりと。ふだんは、静かに。</h2></div>
   <div class="platform-screenshot-rail platform-screenshot-rail--wide" aria-label="Mac版Clashのスクリーンショット">
     <img src="/screenshots/platforms/macos/gallery/ja-01.webp" alt="Macのホーム" loading="lazy">
     <img src="/screenshots/platforms/macos/gallery/ja-02.webp" alt="Macのプロファイル" loading="lazy">

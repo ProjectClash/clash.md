@@ -10,11 +10,11 @@ TLSのオプションはノードに書き、そのプロトコルが対応し�
 
 | フィールド | 使い方 |
 | --- | --- |
-| `tls` | HTTP、SOCKS5、VMess、VLESSなど、TLSが任意のタイプで有効にします。Trojan、AnyTLS、NaiveProxyは最初からTLSを使います |
+| `tls` | TLSを使うかどうかを選べるタイプ（HTTP、SOCKS5、VMess、VLESSなど）で、TLSを有効にします。Trojan、AnyTLS、NaiveProxyは最初からTLSを使います |
 | `sni` / `servername` | TLSハンドシェイクの名前です。VMessとVLESSはservername、ほかのほとんどのタイプはsniを使います |
 | `alpn` | `[h2, http/1.1]`のようなプロトコルのリストです。サーバに合わせます |
-| `skip-cert-verify` | 通常は省略するかfalseのままにして、証明書を確認します。[NaiveProxy](./naive#unsupported)のノードは常に確認します |
-| `name-cert-verify` | SNIを変えずに、証明書の確認に使う名前だけを変更します |
+| `skip-cert-verify` | 通常は省略するかfalseのままにして、証明書を検証します。[NaiveProxy](./naive#unsupported)のノードは常に検証します |
+| `name-cert-verify` | SNIを変えずに、証明書の検証に使う名前だけを変更します |
 | `fingerprint` | 証明書全体のSHA-256フィンガープリントです。公開鍵やブラウザのフィンガープリントではありません |
 | `client-fingerprint` | 対応するプロトコルで使う、chromeなどのクライアントのハンドシェイクの特徴です。サーバ証明書の代わりにはなりません |
 | `certificate` / `private-key` | サーバがmTLSを求める場合に、クライアントのPEM証明書と鍵、または読み取れるパスを対で指定します |
@@ -57,4 +57,4 @@ shadow-tls-opts:
 
 証明書のエラーが出たら、設定を変える前に、ホスト名、デバイスの時刻、証明書チェーン、古くなったフィンガープリントを確認してください。
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/tls/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/tls/)

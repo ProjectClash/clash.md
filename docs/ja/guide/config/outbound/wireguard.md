@@ -37,8 +37,8 @@ proxies:
 | `reserved` | 一部のサービス（Cloudflare WARPなど）が必要とする3バイトの予約値です。Base64の文字列か、`[1, 2, 3]`のような3つの数字のリストで指定します。サービスから渡されていない場合は省略します。 |
 | `amnezia-wg-option` | AmneziaWGサーバでは、`jc`、`jmin`、`jmax`、`s1`、`s2`、`h1`–`h4`など、サーバから渡された値を入力します。この項目があるとノードはAmneziaWGとして接続するため、通常のWireGuardでは書かないでください。 |
 | `refresh-server-ip-interval` | サーバがダイナミックDNSの名前を使う場合に、アドレスを解決し直す間隔（秒）です。指定しないと、解決は一度だけです。 |
-| `ip-stack` | このノードの中で使うネットワークスタックです。iOS・iPadOS版Clash 1.0.14、macOS版1.0.16、tvOS版1.0.17以降、ネットワークスタックは1種類だけです。`mode`を`auto`、`gvisor`、`mips`のどれにしても通常どおり接続でき、そのスタックで動作します。アプリには、この設定が効かないことが表示されます。`congestion-controller`では、TCPの輻輳制御をcubic（既定）、reno、bbrから選びます。bbr3はbbrとして動作します。 |
+| `ip-stack` | このノードの中で使うネットワークスタックです。iOS／iPadOS版1.0.14、macOS版1.0.16、tvOS版1.0.17以降のClashでは、ネットワークスタックは1種類だけです。`mode`を`auto`、`gvisor`、`mips`のどれにしても通常どおり接続でき、そのスタックで動作します。この設定に効果がないことはアプリに表示されます。`congestion-controller`では、TCPの輻輳制御をcubic（既定）、reno、bbrから選びます。bbr3はbbrとして動作します。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/wg/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/wg/)

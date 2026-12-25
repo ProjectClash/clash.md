@@ -21,9 +21,9 @@ bind-address: 127.0.0.1
 | `port` | HTTPプロキシのポート |
 | `socks-port` | SOCKSプロキシのポート |
 | `mixed-port` | HTTPとSOCKSを1つのポートで受け付ける |
-| `allow-lan` | LANからのアクセスを求める。アプリ側でも共有の許可が必要 |
+| `allow-lan` | LANからのアクセスの許可を求める。アプリ側でも共有の許可が必要 |
 | `bind-address` | 待ち受けアドレス。このデバイスだけで使うなら`127.0.0.1` |
-| `authentication` | 認証情報の一覧。例：`["user:YOUR_PASSWORD"]` |
+| `authentication` | 認証情報のリスト。例：`["user:YOUR_PASSWORD"]` |
 | `skip-auth-prefixes` | 認証なしで使える接続元の範囲。必要な場合だけ設定 |
 | `lan-allowed-ips` / `lan-disallowed-ips` | 許可または拒否する接続元IPの範囲 |
 

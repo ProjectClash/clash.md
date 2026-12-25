@@ -13,8 +13,8 @@
         "macos": "supported",
         "tvos": "supported"
       },
-      "zh": "设置 DNS 缓存算法或容量，请使用有效的算法名和数值。",
-      "en": "Sets the DNS cache algorithm or size; use a valid algorithm name and value."
+      "zh": "DNS 缓存算法，可选 lru 或 arc。",
+      "en": "DNS cache algorithm: lru or arc."
     },
     {
       "path": "dns.cache-max-size",

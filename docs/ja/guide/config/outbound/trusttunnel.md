@@ -28,10 +28,10 @@ proxies:
 | --- | --- |
 | `username` / `password` | サーバの認証情報です。 |
 | `sni` | TLSのサーバ名です。 |
-| `quic` | trueにするとQUICを有効にします。既定はfalseです。サーバが対応している必要があります。 |
+| `quic` | trueにするとQUICが有効になります。既定はfalseです。サーバが対応している必要があります。 |
 | `health-check` | プロトコルのヘルスチェックを有効にします。 |
 | `max-connections` / `min-streams` / `max-streams` | 接続の再利用に関する制限です。max-streamsは、ほかの2つと併用しないでください。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/trusttunnel/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/trusttunnel/)

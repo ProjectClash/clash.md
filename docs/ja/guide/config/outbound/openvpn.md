@@ -4,7 +4,7 @@ title: OpenVPN
 
 # OpenVPN {#openvpn}
 
-例のCAは仮の内容で、有効な証明書ではありません。必ず置き換えてください。パスワードとクライアント証明書のどちらが必要かはサーバが決めます。有効な認証情報を指定してください。両方を併用でき、certとkeyは必ず対で指定します。対応しているのはdev: tunだけで、TAPは使えません。証明書と静的鍵のフィールドには、パスではなく中身を書きます。.ovpnファイル全体をproxiesに貼り付けるのではなく、必要な項目をYAMLに書き移してください。
+例のCAは仮の内容で、有効な証明書ではありません。必ず置き換えてください。パスワードやクライアント証明書が必要かどうかは、サーバの設定で決まります。有効な認証情報を指定してください。両方を併用することもでき、certとkeyは必ず対で指定します。対応しているのはdev: tunだけで、TAPは使えません。証明書と静的鍵のフィールドには、パスではなく中身を書きます。.ovpnファイル全体をproxiesに貼り付けるのではなく、必要な項目をYAMLに書き移してください。
 
 ## ノードの例 {#node-example}
 
@@ -40,10 +40,10 @@ proxies:
 | `data-ciphers-fallback` | サーバとの間で共通の暗号が決まらなかったときに使う暗号です。.ovpnファイルにある同じ名前の設定をコピーします。 |
 | `comp-lzo` | サーバが圧縮を使う場合に、.ovpnファイルから`"no"`、`"yes"`、`"adaptive"`のいずれかをコピーします。引用符で囲んで文字列にします。 |
 | `ping` / `ping-restart` / `handshake-timeout` | ping、再起動、ハンドシェイクのタイムアウト（秒）です。 |
-| `ip-stack` | このノードの中で使うネットワークスタックです。iOS・iPadOS版Clash 1.0.14、macOS版1.0.16、tvOS版1.0.17以降、ネットワークスタックは1種類だけです。`mode`を`auto`、`gvisor`、`mips`のどれにしても通常どおり接続でき、そのスタックで動作します。アプリには、この設定が効かないことが表示されます。`congestion-controller`では、TCPの輻輳制御をcubic（既定）、reno、bbrから選びます。bbr3はbbrとして動作します。 |
+| `ip-stack` | このノードの中で使うネットワークスタックです。iOS／iPadOS版1.0.14、macOS版1.0.16、tvOS版1.0.17以降のClashでは、ネットワークスタックは1種類だけです。`mode`を`auto`、`gvisor`、`mips`のどれにしても通常どおり接続でき、そのスタックで動作します。この設定に効果がないことはアプリに表示されます。`congestion-controller`では、TCPの輻輳制御をcubic（既定）、reno、bbrから選びます。bbr3はbbrとして動作します。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/openvpn/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/openvpn/)
 
 `tls-auth`のダイジェストの動作は、[Clash Coreスナップショット7ea70d1](https://github.com/ProjectClash/Clash)と照合しました。

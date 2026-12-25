@@ -2,7 +2,7 @@
 layout: doc
 title: Clash公式アプリ｜iPhone、iPad、Mac、Apple TV対応
 titleTemplate: Clash公式アプリ｜iPhone、iPad、Mac、Apple TV対応
-description: App StoreのClash公式アプリ。iPhone、iPad、Mac、Apple TVのためにネイティブで作った、ルールベースのプロキシです。完全オープンソース、完全無料。
+description: App Storeで手に入るClash公式アプリ。iPhone、iPad、Mac、Apple TVでネイティブに動く、ルールベースのプロキシです。完全オープンソース、完全無料。
 keywords:
   - Clash 公式アプリ
   - Clash App Store
@@ -41,7 +41,7 @@ jsonLd:
     - "@type": SoftwareApplication
       "@id": https://clash.md/#app
       name: Clash
-      description: App StoreのClash公式アプリ。iPhone、iPad、Mac、Apple TVのためにネイティブで作った、ルールベースのプロキシです。完全オープンソース、完全無料。
+      description: App Storeで手に入るClash公式アプリ。iPhone、iPad、Mac、Apple TVでネイティブに動く、ルールベースのプロキシです。完全オープンソース、完全無料。
       applicationCategory: UtilitiesApplication
       operatingSystem:
         - iOS
@@ -108,7 +108,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>iPhone + iPad</span>
         <h3>モバイル</h3>
-        <p>コントロールセンター、ショートカット、Siriから接続。Wi-Fiとモバイル通信を行き来しても、Clashが自動で接続・切断できます。</p>
+        <p>コントロールセンター、ショートカット、Siriから接続。Wi-Fiとモバイル通信を行き来するときの接続・切断は、Clashに任せられます。</p>
         <a class="platform-preview-link" href="/ja/platforms/ios">iPhone + iPad版を見る →</a>
       </div>
       <div class="platform-preview-media platform-preview-media--mobile">
@@ -131,7 +131,7 @@ pageClass: clash-home
       <div class="platform-preview-copy">
         <span>Apple TV</span>
         <h3>リビング</h3>
-        <p>Apple TVの中で直接動くので、ルーターの設定変更は不要。ソファに座ったまま、Siri Remoteで経路を切り替えられます。</p>
+        <p>Apple TV本体で動くので、ルーターの設定変更は不要。ソファに座ったまま、Siri Remoteで経路を切り替えられます。</p>
         <a class="platform-preview-link" href="/ja/platforms/tvos">Apple TV版を見る →</a>
       </div>
       <div class="platform-preview-media">

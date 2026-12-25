@@ -4,7 +4,7 @@ title: 全般の設定
 
 # 全般の設定 {#general-configuration}
 
-全体に関わる設定は、YAMLの最上位に書きます。次の例では、ルールで通信を振り分け、グループでの選択とFake-IPの対応を保存します。ノード、グループ、DNS、ルールと組み合わせて使います。
+全体に関わる設定は、YAMLの最上位に書きます。次の例では、ルールで通信を振り分け、グループでの選択とFake-IPのマッピングを保存します。ノード、グループ、DNS、ルールと組み合わせて使います。
 
 ```yaml
 mode: rule
@@ -24,7 +24,7 @@ profile:
 | `mode` | `rule`、`global`、`direct` | ルールで振り分ける、グローバルのアウトバウンドを使う、直接接続する、の3つ。通常は`rule` |
 | `log-level` | `silent`、`error`、`warning`、`info`、`debug` | 通常は`info`。問題を調べるときだけ一時的に`debug` |
 | `ipv6` | 真偽値 | IPv6を使うかどうか。省略すると`true`。Apple TVではアプリの「IPスタック」の設定も適用 |
-| `unified-delay` | 真偽値 | レイテンシを統一した方法で測定。このクライアントでは既定で有効 |
+| `unified-delay` | 真偽値 | 統合レイテンシでテストする。このクライアントでは既定で有効 |
 | `tcp-concurrent` | 真偽値 | 解決した複数のアドレスへ同時にTCP接続を試みる |
 | `find-process-mode` | `strict`、`always`、`off` | 必要なときに調べる、常に試みる、無効にする。プロセスのルールは主にmacOS向け |
 | `keep-alive-idle` / `keep-alive-interval` | 秒 | TCP Keep-Aliveを始めるまでのアイドル時間と確認の間隔。特に必要がなければ既定のまま |
@@ -35,10 +35,10 @@ profile:
 ## プラットフォーム別の動作と対応状況 {#platform-behavior-and-field-status}
 
 - **IPv6**：iPhone、iPad、Macには「IPスタック」の設定がなくなり、以前保存した選択も適用されません。`ipv6`と`dns.ipv6`は書いたとおりに動作します。Apple TVには「IPスタック」のページが残っており、その設定も適用されます。`dns.ipv6`の既定値はfalseなので、既定ではアプリにIPv6アドレスは返りません。トンネルがIPv6を引き受けるかどうかは[TUN](./inbound#which-ipv6-settings-are-separate)をご覧ください。
-- **レイテンシの測定**：`unified-delay`は省略すると有効です。`false`と明記すると無効になります。
+- **レイテンシのテスト**：`unified-delay`は省略すると有効です。`false`と明記すると無効になります。
 - **プロセスによる振り分け**：macOSではプロセスの名前、パス、UIDを調べられます。iOS／tvOSでは、宛先のドメイン、IP、ポート、またはネットワークの種類を使ってください。[ルーティングルール](/ja/guide/config/rules)をご覧ください。
-- **Geoデータ**：リソースはClashが管理します。`geo-auto-update`は常にオフで、`geo-update-interval`を書いても定期更新は有効になりません。iOS／tvOSではコンパイル済みのリソースを使うため、ローダーや照合方式の一部は書いたとおりには適用されません。
-- **フィンガープリント**：以前の`global-client-fingerprint`は、全体には効果がなくなりました。対応するアウトバウンドプロトコルで`client-fingerprint`を使ってください。
+- **ジオデータ**：リソースはClashが管理します。`geo-auto-update`は常にオフで、`geo-update-interval`を書いても定期更新は有効になりません。iOS／tvOSではコンパイル済みのリソースを使うため、ローダーや照合方式の一部は書いたとおりには適用されません。
+- **フィンガープリント**：以前からある`global-client-fingerprint`は、全体に対する効果がありません。対応するアウトバウンドプロトコルで`client-fingerprint`を使ってください。
 
 外部コントローラとダッシュボードは上級者向けの設定で、通常の接続には必要ありません。使う前に[アクセス保護の説明](/ja/guide/config/security)をお読みください。
 
@@ -46,9 +46,9 @@ profile:
 
 ## 実行状態の保存 {#saving-runtime-state}
 
-`profile.store-selected`はコアのグループでの選択を、`profile.store-fake-ip`はFake-IPの対応を保存します。どちらも省略すると有効で、`false`と明記すると該当するキャッシュが無効になります。プロファイルの構成ファイルを保存する設定ではありません。
+`profile.store-selected`はコアのグループでの選択を、`profile.store-fake-ip`はFake-IPのマッピングを保存します。どちらも省略すると有効で、`false`と明記すると該当するキャッシュが無効になります。プロファイルの構成ファイルを保存する設定ではありません。
 
-保存には、消えない保存領域も必要です。tvOSはキャッシュを消去することがあり、以前の選択や対応が失われる場合があります。
+保存には、消えない保存領域も必要です。tvOSはキャッシュを消去することがあり、以前の選択やマッピングが失われる場合があります。
 
 <ConfigFieldMatrix lang="ja" category="profile" />
 

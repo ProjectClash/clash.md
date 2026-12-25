@@ -46,8 +46,8 @@ proxies:
 | `reuse` | v4、v5、v6で接続を再利用します。任意です。 |
 | `mode` | v6専用です。サーバに合わせる必要があります。`default`（省略時）は暗号化と通信の整形を行い、`unshaped`は整形せずに暗号化だけを行います。`unsafe-raw`は暗号化しないため、別の層で接続が保護されている場合だけ使ってください。v1〜v5のノードに書くと、SDK v1.19.34-clash.1以降ではエラーになります。それより前のバージョンでは無視されるだけです。このフィールドは削除してください。 |
 | `user-key` | v6専用です。サーバからユーザーキーを割り当てられた場合に、255バイト以内で入力します。v1〜v5のノードでは無視されます。 |
-| `obfs-opts` | サーバ側で難読化を使っている場合だけ加え、mode、hostなどのオプションもサーバに合わせます。v6では`mode`に置き換わったため、簡易的なHTTP/TLSの難読化は使えません。ShadowTLS、Restls、JLSで包む方法は引き続き使えます。 |
+| `obfs-opts` | サーバ側で難読化を使っている場合だけ加え、mode、hostなどのオプションもサーバに合わせます。v6では`mode`に置き換わったため、簡易的なHTTP／TLSの難読化は使えません。ShadowTLS、Restls、JLSで包む方法は引き続き使えます。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/snell/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/snell/)

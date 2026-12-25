@@ -57,7 +57,7 @@ pageClass: core-product-page
   <div class="core-hero-copy">
     <p class="product-eyebrow">Clash Core · mihomoベース</p>
     <h1><span>速さは、測れる。</span><span>コードは、読める。</span></h1>
-    <p class="core-hero-lede">Clash Coreは、Clashアプリの中で実際の仕事をこなすコアです。すべての接続、すべてのDNSの名前解決、すべてのルールを処理します。実績あるmihomoをベースにAppleデバイス向けに調整し、高速でメモリも控えめ。通信の処理は、お使いのデバイスの中で。速度は実機で測った数字。ソースコードはすべて公開しているので、誰でも確かめられます。</p>
+    <p class="core-hero-lede">Clash Coreは、Clashアプリの中で実際に働くコアです。接続も、DNSの名前解決も、ルールも、すべてここで処理します。実績あるmihomoをベースにAppleデバイス向けに調整し、高速でメモリも控えめ。通信の処理は、お使いのデバイスの中で。速度は実機で測った数字。ソースコードはすべて公開しているので、誰でも確かめられます。</p>
     <div class="product-actions">
       <a class="product-action product-action--primary" href="https://github.com/ProjectClash/Clash/releases/tag/v1.19.35-clash.2" target="_blank" rel="noopener noreferrer">最新のSDKをダウンロード</a>
       <a class="product-action product-action--secondary" href="https://github.com/ProjectClash/Clash" target="_blank" rel="noopener noreferrer">ソースコードを見る</a>
@@ -116,7 +116,7 @@ pageClass: core-product-page
 <section class="core-section core-trust" aria-labelledby="core-trust-title">
   <div class="core-section-heading">
     <p class="section-kicker">オープンソース · 誰でも検証可能</p>
-    <h2 id="core-trust-title">速さは、測れる。<br>安全も、確かめられるべきだ。</h2>
+    <h2 id="core-trust-title">速さは、測れる。<br>安全も、確かめられてこそ。</h2>
     <p>Clash Coreはmihomoの安定版に追従し、GPL-3.0のもとでオープンソースとして公開しています。ソースコード、ビルド情報、SDKのリリースは、すべてProjectClash/Clashで公開中。最新のv1.19.35-clash.2は、mihomo 1.19.35がベースです。コアのバージョン番号はApp Storeのクライアントとは別なので、一致しなくても問題ありません。</p>
   </div>
   <div class="core-release-facts">
@@ -143,7 +143,7 @@ pageClass: core-product-page
 
 <section class="core-cta" aria-labelledby="core-cta-title">
   <p class="section-kicker">言葉より、コードで</p>
-  <h2 id="core-cta-title">コードが見たい？どうぞ。</h2>
+  <h2 id="core-cta-title">コードが見たい？ どうぞ。</h2>
   <p>コードも、SDKのリリースも、セキュリティ情報も、すべてGitHubで公開しています。どこでも好きなだけ確かめてください。許可はいりません。</p>
   <div class="core-cta-links">
     <a href="https://github.com/ProjectClash/Clash" target="_blank" rel="noopener noreferrer">ソースコードを見る ↗</a>

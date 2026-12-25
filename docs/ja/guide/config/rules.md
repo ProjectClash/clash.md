@@ -36,7 +36,7 @@ rules:
 | `RULE-SET` | `Work` | [ルールプロバイダ](./rule-providers)を参照 |
 | `SUB-RULE` | `(NETWORK,UDP),UDP-Traffic` | [サブルール](./sub-rules)に進む |
 
-宛先IPのルールの末尾に`no-resolve`を付けると、そのルールのためだけにドメインを解決することを避けられます。すでに分かっているIPの情報は、引き続き照合に使われます。DNSを無効にするものではありません。
+宛先IPのルールの末尾に`no-resolve`を付けると、そのルールのためだけにドメインを解決することを避けられます。すでにわかっているIPの情報は、引き続き照合に使われます。DNSを無効にするものではありません。
 
 ## 条件の組み合わせと接続元の情報 {#combined-conditions-and-source-metadata}
 

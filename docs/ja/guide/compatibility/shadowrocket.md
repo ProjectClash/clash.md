@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility/shadowrocket
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ShadowrocketのリモートプロファイルをClashで使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ShadowrocketのサブスクリプションURLをClashに追加してください。mihomo形式もBase64のノードリストも使えます。追加できないときは、ダウンロード識別子をFlClashまたはClash Vergeに切り替えて、もう一度お試しください。"}},{"@type":"Question","name":"ss://などのShadowrocketのノードをClashで使うには？","acceptedAnswer":{"@type":"Answer","text":"ノードリンクとBase64のノードリストは、プロファイルを追加（+） › カスタムノードを使う › ファイル › YAMLのテキストを貼り付け（Macでは2番目がソースを追加）に貼り付けて、プロファイルを作成します。既存のプロファイルに追加するには、そのプロファイルのカスタムノードに貼り付けてください。サブスクリプションURLのQRコードは、そのまま読み取れます。"}},{"@type":"Question","name":"Shadowrocketのルールとモジュールはどう移しますか？","acceptedAnswer":{"@type":"Answer","text":"モジュールは、リンクを貼り付ければClashのモジュールにインストールできます。ルールはClashのルールで設定し直す必要があります。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ShadowrocketのリモートプロファイルをClashで使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ShadowrocketのサブスクリプションURLをClashに追加してください。mihomo形式もBase64のノードリストも使えます。追加できないときは、ダウンロード識別子をFlClashまたはClash Vergeに切り替えて、もう一度お試しください。"}},{"@type":"Question","name":"ss://などのShadowrocketのノードをClashで使うには？","acceptedAnswer":{"@type":"Answer","text":"ノードリンクとBase64のノードリストは、プロファイルを追加（＋） › カスタムノードを使う › ファイル › YAMLのテキストを貼り付け（Macでは2番目がソースを追加）に貼り付けて、プロファイルを作成します。既存のプロファイルに追加するには、そのプロファイルのカスタムノードに貼り付けてください。サブスクリプションURLのQRコードは、そのまま読み取れます。"}},{"@type":"Question","name":"Shadowrocketのルールとモジュールはどう移しますか？","acceptedAnswer":{"@type":"Answer","text":"モジュールは、リンクを貼り付ければClashのモジュールにインストールできます。ルールはClashのルールで設定し直す必要があります。"}}]}'
 ---
 
 # ClashはShadowrocketと互換性がありますか？ {#is-clash-compatible-with-shadowrocket}
@@ -30,14 +30,14 @@ Shadowrocketで使っているサブスクリプションURLは、mihomo形式�
 
 ## 共有リンクとQRコードの使い方 {#how-to-use-share-links-and-qr-codes}
 
-- **サブスクリプションのQRコード、`sub://`のコード、`shadowrocket://add/`のサブスクリプションURL**：Clashで読み取るか、**プロファイルを追加**に貼り付けます。
-- **ノードリンク**（`ss://`、`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、`tuic://`、`anytls://`、`naive+https://`など）**とBase64のノードリスト**：**プロファイルを追加（+） › カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けて、プロファイルを作成します。Clashで使えないノードはスキップされます。既存のプロファイルに追加するには、そのプロファイルの**カスタムノード**に1つずつ貼り付けます。
+- **サブスクリプションのQRコード、`sub://`のコード、`shadowrocket://add/`のサブスクリプションリンク**：Clashで読み取るか、**プロファイルを追加**に貼り付けます。
+- **ノードリンク**（`ss://`、`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、`tuic://`、`anytls://`、`naive+https://`など）**とBase64のノードリスト**：**プロファイルを追加（＋） › カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けて、プロファイルを作成します。Clashで使えないノードはスキップされます。既存のプロファイルに追加するには、そのプロファイルの**カスタムノード**に1つずつ貼り付けます。
 
 ## Shadowrocketから書き出したファイルを読み込めますか？ {#conf}
 
 はい。`.conf`のノードが、デフォルトのルールで読み込まれます。
 
-- **iPhoneとiPad**：**プロファイルを追加（+） › ファイルを読み込む**で`.conf`を選びます。
+- **iPhoneとiPad**：**プロファイルを追加（＋） › ファイルを読み込む**で`.conf`を選びます。
 - **Mac**：**プロファイル**ページの**プロファイルを追加**カードで**ファイルを読み込む**をクリックし、`.conf`を選びます。
 
 ファイルを選べないときは、先にClashを1.0.22に更新してください。
@@ -61,7 +61,7 @@ Shadowrocketのモジュール（`.module`または`.sgmodule`）は、Clashの[
 ## Clashで設定し直すもの {#what-to-recreate-in-clash}
 
 - ルーティングルール：Clashのルールで作り直します
-- ノードのグループとシーン：好みに合わせて整理します
+- ノードのグループと利用シーン：好みに合わせて整理します
 - バックアップ：Clashのプロファイル管理とバックアップを使います
 
 ## ノードを手動で追加する {#use-standalone-node-parameters}

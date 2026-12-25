@@ -32,7 +32,7 @@ jsonLd:
 
 本規約は、Clashの使用許諾を規定する[Appleの標準エンドユーザ使用許諾契約](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)（標準EULA）を補足するものです。本規約はAppleの標準EULAに代わるものではありません。本規約と標準EULAが矛盾する場合は、標準EULAが優先されます。
 
-Clashの発行者は**OmniWide Media Limited**であり、本規約における「私たち」および「開発者」は同社を指します。
+Clashの発行元は**OmniWide Media Limited**であり、本規約における「私たち」および「開発者」は同社を指します。
 
 ## Clashとは {#what-clash-is}
 
@@ -47,7 +47,7 @@ Clashは、Clash CoreをベースとするAppleプラットフォーム向けの
 - **利用者の構成。** Clashは、構成に含まれる認証情報も含め、提供されたとおりに構成を保存します。デバイス、構成ファイル、書き出した診断情報、バックアップを保護する責任は、利用者にあります。
 - **第三者の規約。** 利用者は、ネットワーク事業者、設定したサービス、Appleの規約、および該当する機能を使用する場合はiCloudの規約を含め、適用される第三者の規約を遵守しなければなりません。
 
-法律に違反すること、他者の権利を侵害すること、ネットワークやサービスを妨害すること、または不正なアクセスを得ることを目的として、Clashを使用してはなりません。
+法律に違反すること、他者の権利を侵害すること、ネットワークやサービスを妨害すること、または不正にアクセスすることを目的として、Clashを使用してはなりません。
 
 ## ローカルネットワークでの共有 {#sharing-on-your-local-network}
 
@@ -85,4 +85,4 @@ Apple、Appleロゴ、iPhone、iPad、Mac、macOS、Apple TV、tvOS、iCloudは�
 
 機密性のある法的なご質問や請求については、メール（[legal@omniwide.media](mailto:legal@omniwide.media)）、または郵送（**OmniWide Media Limited, 128 City Road, London, United Kingdom, EC1V 2NX**）でご連絡ください。
 
-機密情報を含まないサポートについては、[ClashクライアントのIssueトラッカー](https://github.com/ProjectClash/Clash-Client/issues)をご利用ください。認証情報やその他の機密情報を、公開のIssueに記載しないでください。
+機密情報を含まないサポートのご依頼には、[ClashクライアントのIssueトラッカー](https://github.com/ProjectClash/Clash-Client/issues)をご利用ください。認証情報やその他の機密情報を、公開のIssueには決して記載しないでください。

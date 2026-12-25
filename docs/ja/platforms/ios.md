@@ -36,7 +36,7 @@ pageClass: clash-platform-page
 <section class="platform-detail-hero">
   <p class="product-eyebrow">iPhone + iPad版Clash</p>
   <h1><span class="platform-detail-title-main">Wi-Fiから<wbr>モバイル通信へ。</span><span class="platform-detail-title-sub">もう、<wbr>オン・オフいらず。</span></h1>
-  <p class="platform-detail-lede">コントロールセンター、ショートカット、Siriから接続。Wi-Fiとモバイル通信を行き来すれば、設定しておいたとおりにClashが接続・切断します。経路を切り替えたいときや、接続の行き先を見たいときは、アプリを開くだけです。</p>
+  <p class="platform-detail-lede">コントロールセンター、ショートカット、Siriから接続。Wi-Fiとモバイル通信を行き来しても、Clashが設定どおりに接続・切断します。経路を切り替えたいときや、接続の行き先を見たいときは、アプリを開くだけです。</p>
   <div class="product-actions">
     <AppStoreBadge locale="ja" destination="iphone" />
   </div>
@@ -49,7 +49,7 @@ pageClass: clash-platform-page
 <section class="platform-detail-section">
   <div class="platform-detail-heading">
     <p class="section-kicker">モバイルのために</p>
-    <h2>手間を減らす。「あれ？」も減らす。</h2>
+    <h2>手間は少なく。「あれ？」も少なく。</h2>
   </div>
   <div class="platform-feature-grid">
     <article>
@@ -87,7 +87,7 @@ pageClass: clash-platform-page
 
 <section class="platform-gallery-section platform-gallery-tabs">
   <div class="platform-detail-heading">
-    <p class="section-kicker">もっと近くで</p>
+    <p class="section-kicker">画面をじっくり見る</p>
     <h2>iPhoneは軽快に。iPadは見やすく。</h2>
   </div>
   <fieldset class="platform-gallery-picker">

@@ -6,7 +6,7 @@ title: Tailscale
 
 このアウトバウンドでは、Clashが1台のデバイスとしてTailnetに参加します。そのため、通常のserverとportのフィールドは使いません。デバイスの承認と経路の許可は、制御サービス側でも必要です。
 
-## 完全な例 {#example}
+## 全体の例 {#example}
 
 これだけで動く最小限の構成です。Tailscaleノードが1つ、グループが1つ、Tailnetの名前とアドレスをそこへ送るルールが2つあります。`auth-key`を置き換えてください。`ts`と`TAILNET`は、参照を合わせれば名前を変えられます。
 
@@ -126,11 +126,11 @@ proxies:
 | `control-url` | 独自の制御サーバを使う場合に設定します。通常のTailscaleでは省略します。 |
 | `udp` | UDP通信もこのノードを通すかどうかです。 |
 | `accept-routes` | Tailnetで広告されているサブネットの経路を受け入れます。 |
-| `exit-node` | 出口ノードです。マシン名、Tailnetのアドレス、MagicDNSの完全な名前のいずれかで指定します。[上の説明](#exit-node)を参照してください。 |
+| `exit-node` | 出口ノードです。マシン名、Tailnetのアドレス、MagicDNSの完全な名前のいずれかで指定します。[上の説明](#exit-node)をご覧ください。 |
 | `exit-node-allow-lan-access` | 出口ノードの使用中も、ローカルネットワークに直接つなげるようにするかどうかです。 |
-| `state-dir` | デバイスの識別情報を保存するフォルダです。既定は、構成ディレクトリにある`tailscale`フォルダです。[上の説明](#state-dir)を参照してください。 |
+| `state-dir` | デバイスの識別情報を保存するフォルダです。既定は、構成ディレクトリにある`tailscale`フォルダです。[上の説明](#state-dir)をご覧ください。 |
 | `ephemeral` | 一時的なデバイスとして参加します。オフラインになった後、Tailscaleが削除します。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/tailscale/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/tailscale/)

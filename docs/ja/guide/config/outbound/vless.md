@@ -4,7 +4,7 @@ title: VLESS
 
 # VLESS {#vless}
 
-この例では、TLS上の通常のVLESSを使います。REALITYの公開鍵は証明書のフィンガープリントではありません。全体の組み合わせは[TLSとREALITY](./tls)を参照してください。同時に使えないTLSのラッパーを組み合わせないでください。
+この例では、TLS上の通常のVLESSを使います。REALITYの公開鍵は証明書のフィンガープリントではありません。全体の組み合わせは[TLSとREALITY](./tls)をご覧ください。同時に使えないTLSのラッパーを組み合わせないでください。
 
 ## ノードの例 {#node-example}
 
@@ -29,11 +29,11 @@ proxies:
 | --- | --- |
 | `uuid` | サーバが発行したUUIDです。 |
 | `flow` | サーバでVisionが有効な場合だけ、xtls-rprx-visionを設定します。 |
-| `tls` / `servername` | TLSのオン/オフとTLS名です。VLESSではservernameを使います。 |
+| `tls` / `servername` | TLSのオン／オフとTLS名です。VLESSではservernameを使います。 |
 | `reality-opts` | REALITYには、サーバのpublic-keyとshort-id、それに合うservernameが必要です。 |
 | `network` | tcp、ws、http、h2、grpc、xhttpのいずれかとそのオプションを、サーバに合わせます。 |
 | `packet-encoding` / `encryption` | サーバから渡された、UDPの符号化とVLESS Encryptionの設定を使います。使わない場合は省略します。 |
 
 [プロキシグループとルール](../proxies#complete-configuration) · [共通フィールド](../proxies#common-fields) · [TLS](./tls) · [トランスポート](./transport)
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/vless/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/vless/)

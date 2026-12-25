@@ -52,6 +52,31 @@ git config core.hooksPath scripts/hooks
 - `docs/privacy.md` — canonical Privacy Policy
 - `docs/terms.md` — canonical supplementary Terms of Use
 
+English pages sit in `docs/`, Simplified Chinese in `docs/zh/`, Japanese in
+`docs/ja/`, and Russian in `docs/ru/`, with the same file names in each.
+
+### Japanese and Russian pages
+
+These follow the English pages. After changing an English page, update the
+matching page in both folders, then run:
+
+```sh
+node scripts/l10n.mjs fix
+node scripts/l10n.mjs check
+```
+
+`fix` points links, screenshots, and example modules at the page's language and
+pins each heading to its English anchor. `check` lists pages that are missing or
+whose headings, links, code, tables, or settings differ from English. It always
+reports the example log line in `guide/modules.md`, the diagram in
+`guide/proxy-chain.md`, the links to the English legal text, and two protocol
+rows in the Russian `transport.md`; those are intended.
+
+Navigation labels, search text, and the locale list are in
+`docs/.vitepress/locales.ts`. Field notes for the configuration index are in
+`docs/.vitepress/data/config-field-notes.<locale>.json`. The English Privacy
+Policy and Terms of Use prevail over the translations.
+
 ## Product screenshots
 
 Run `node scripts/refresh-store-screenshots.mjs` on macOS to rebuild the
@@ -67,7 +92,10 @@ variables; the script exits with an error if either is unset:
 - `HAKO_STORE_ASSETS`: the directory with the Apple product bezels and the
   original tvOS screenshots.
 
-English pages use `en-US` screenshots and Chinese pages use `zh-Hans`.
+English pages use `en-US` screenshots, Chinese pages `zh-Hans`, Japanese pages
+`ja`, and Russian pages `ru`. Set `LOCALES=ja,ru` to rebuild only some languages.
+Japanese and Russian pages show the English image where no translated shot
+exists: Apple TV, the guide steps, and the website-only shots.
 The iPhone, iPad, and Mac galleries show Home, Profiles, Proxies, Rules, and More;
 the iPhone gallery adds Modules, and the Mac gallery adds Activity.
 The tvOS gallery omits the legacy About capture, which contains retired branding.
@@ -98,8 +126,8 @@ revision, and shipped-build verification are recorded separately. Container
 entries do not enumerate every nested protocol parameter.
 
 The navigation follows the 13 main sections of the mihomo reference. Protocol
-recipes live in `docs/guide/config/outbound/` and `docs/zh/guide/config/outbound/`;
-keep the two languages and their sidebar entries in sync. Examples must include
+recipes live in `guide/config/outbound/` under each language; keep all four
+languages and their sidebar entries in sync. Examples must include
 required fields, distinguish complete profiles from node-level fragments, and
 use illustrative credentials only. Check examples against the pinned parser and
 its constructors, not just upstream documentation or option-struct names.
@@ -111,7 +139,7 @@ The September 24 protocol update checks the outbound type list and EasyTier
 against public Hako SDK `v1.19.31-hako.1`, revision
 `7ea70d15bf8b67257928efe45c12f16d4ffc9f61`. It is separate from the 185-entry
 field audit above. Keep the EasyTier platform restriction, DNS notes, protocol
-count, sidebar links, and both language versions in sync; the mobile SDK accepts
+count, sidebar links, and all language versions in sync; the mobile SDK accepts
 EasyTier only as a REJECT placeholder.
 
 Public documentation calls this historical build “snapshot 7ea70d1” under the

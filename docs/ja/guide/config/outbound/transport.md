@@ -95,4 +95,4 @@ mekya-opts:
 
 Mekyaでは、サービスから渡されたHTTP URLを使います。内側のKCPのオプションはmekya-opts.kcpの下に書きます。関係のないトランスポートのオプションは、ノードから削除してください。
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/transport/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/transport/)

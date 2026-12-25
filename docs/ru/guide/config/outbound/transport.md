@@ -24,7 +24,7 @@ ws-opts:
     Host: cdn.example.com
 ```
 
-Путь должен совпадать с сервером. Host — это заголовок HTTP, а не TLS SNI. max-early-data и early-data-header-name добавляйте, только если их поддерживает сервер. v2ray-http-upgrade включает HTTP Upgrade; обычный WebSocket он не заменяет.
+Путь должен совпадать с сервером. Host — это заголовок HTTP, а не TLS SNI. max-early-data и early-data-header-name добавляйте, только если их поддерживает сервер. v2ray-http-upgrade включает HTTP Upgrade; с обычным WebSocket он не взаимозаменяем.
 
 ## gRPC {#grpc}
 

@@ -33,4 +33,4 @@ rules:
 
 QUICのように外側のトランスポートがUDPを必要とする場合は、途中のアウトバウンドがそのUDP通信を運べなければなりません。まずは、この例のような通常のTCPのチェーンから試してください。単独で使えるノードでも、どのチェーンでも組み合わせられるとは限りません。
 
-参考：[mihomo](https://wiki.metacubex.one/config/proxies/dialer-proxy/)。
+参考：[mihomo](https://wiki.metacubex.one/config/proxies/dialer-proxy/)
