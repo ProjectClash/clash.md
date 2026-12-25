@@ -230,8 +230,7 @@ or press ⌘R.
 
 - **Switch profiles:** open connections usually close, and each app picks up the
   new profile when it reconnects. The VPN can stay connected the whole time.
-- **Switch between Rule, Global, and Direct:** with **Close connections on node
-  or mode switch** on (the default), open connections close once, and apps pick
+- **Switch between Rule, Global, and Direct:** with **Close Old Connections** on (the default), open connections close once, and apps pick
   up the new mode when they reconnect. With it off, existing connections stay on
   the old route, and new connections use the new mode right away. Updating or
   editing the configuration later can still close old connections.

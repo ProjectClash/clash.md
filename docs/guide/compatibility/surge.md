@@ -24,7 +24,7 @@ pasted link.
 
 ## Which Surge nodes can be reused?
 
-Clash supports Snell, plus these protocols both apps share:
+These protocols work in both apps:
 
 - HTTP and SOCKS;
 - Shadowsocks;

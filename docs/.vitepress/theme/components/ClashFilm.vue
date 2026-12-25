@@ -2,12 +2,31 @@
 import { computed, nextTick, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { ArrowUpRight, ChevronRight, Play, Share } from '@lucide/vue'
+import { localeOf, localePath } from '../locale'
 
 defineProps<{ mode: 'link' | 'page' }>()
 const { lang, frontmatter } = useData()
-const zh = computed(() => lang.value.startsWith('zh'))
-const watch = computed(() => zh.value ? '观看影片' : 'Watch the film')
-const filmPath = computed(() => withBase(zh.value ? '/zh/film' : '/film'))
+const copy = {
+  en: {
+    watch: 'Watch the film', copied: 'Link copied', copyLink: 'Copy film link', film: 'Clash brand film',
+    share: 'Share', failed: 'Playback unavailable.', download: 'Download film', posts: 'Original posts'
+  },
+  zh: {
+    watch: '观看影片', copied: '链接已复制', copyLink: '复制影片链接', film: 'Clash 品牌短片',
+    share: '分享', failed: '影片暂时无法播放。', download: '下载影片', posts: '查看原帖'
+  },
+  ja: {
+    watch: 'ムービーを見る', copied: 'リンクをコピーしました', copyLink: 'ムービーのリンクをコピー', film: 'Clashブランドムービー',
+    share: '共有', failed: '現在、ムービーを再生できません。', download: 'ムービーをダウンロード', posts: '元の投稿を見る'
+  },
+  ru: {
+    watch: 'Смотреть фильм', copied: 'Ссылка скопирована', copyLink: 'Скопировать ссылку на фильм', film: 'Фильм о Clash',
+    share: 'Поделиться', failed: 'Не удалось воспроизвести фильм.', download: 'Скачать фильм', posts: 'Исходные публикации'
+  }
+} as const
+const locale = computed(() => localeOf(lang.value))
+const t = computed(() => copy[locale.value])
+const filmPath = computed(() => withBase(localePath(locale.value, '/film')))
 const poster = withBase('/media/film/poster.webp')
 const movie = withBase('/media/film/jieguo.mp4')
 const player = ref<HTMLVideoElement>()
@@ -40,10 +59,10 @@ async function share() {
   }
   try {
     await navigator.clipboard.writeText(url)
-    shareStatus.value = zh.value ? '链接已复制' : 'Link copied'
+    shareStatus.value = t.value.copied
     setTimeout(() => { shareStatus.value = '' }, 2200)
   } catch {
-    window.prompt(zh.value ? '复制影片链接' : 'Copy film link', url)
+    window.prompt(t.value.copyLink, url)
   }
 }
 </script>
@@ -55,34 +74,34 @@ async function share() {
       <Play fill="currentColor" :size="19" :stroke-width="1.5" />
     </span>
     <span class="film-caption">
-      <span>{{ watch }} <ChevronRight :size="14" aria-hidden="true" /></span>
+      <span>{{ t.watch }} <ChevronRight :size="14" aria-hidden="true" /></span>
       <time datetime="PT30S">00:30</time>
     </span>
   </a>
 
-  <section v-else class="film film--page" :aria-label="zh ? 'Clash 品牌短片' : 'Clash brand film'">
+  <section v-else class="film film--page" :aria-label="t.film">
     <header class="film-heading">
       <h1>{{ frontmatter.title }}</h1>
       <div class="film-tools">
         <time datetime="PT30S">00:30</time>
         <button type="button" class="film-link" @click="share">
           <Share :size="19" aria-hidden="true" />
-          <span aria-live="polite">{{ shareStatus || (zh ? '分享' : 'Share') }}</span>
+          <span aria-live="polite">{{ shareStatus || t.share }}</span>
         </button>
       </div>
     </header>
     <div class="film-media">
       <p v-if="failed" role="alert">
-        {{ zh ? '影片暂时无法播放。' : 'Playback unavailable.' }}
-        <a :href="movie" download>{{ zh ? '下载影片' : 'Download film' }}</a>
+        {{ t.failed }}
+        <a :href="movie" download>{{ t.download }}</a>
       </p>
       <video v-else-if="active" ref="player" :src="movie" :poster="poster" controls playsinline
-        :aria-label="watch" @error="failed = true">
+        :aria-label="t.watch" @error="failed = true">
         <track kind="subtitles" label="中文 / English" srclang="zh" :src="withBase('/media/film/jieguo.vtt')" default>
       </video>
       <template v-else>
         <img :src="poster" alt="" width="1920" height="1080" fetchpriority="high">
-        <button type="button" class="film-poster" :aria-label="watch" @click="play">
+        <button type="button" class="film-poster" :aria-label="t.watch" @click="play">
           <Play fill="currentColor" :stroke-width="1.5" aria-hidden="true" />
         </button>
       </template>
@@ -91,7 +110,7 @@ async function share() {
     <div class="manifesto">
       <slot />
     </div>
-    <nav class="film-posts" :aria-label="zh ? '查看原帖' : 'Original posts'">
+    <nav class="film-posts" :aria-label="t.posts">
       <a href="https://x.com/ClashbyClash/status/2134555801775968624" target="_blank" rel="noopener noreferrer">
         X <ArrowUpRight :size="15" aria-hidden="true" />
       </a>

@@ -1,0 +1,10 @@
+#!name=Пример: изменение страницы
+#!desc=Заменяет строку на тестовой странице текстом из настроек. Нужна расшифровка HTTPS.
+#!arguments=Текст:Эту строку изменил модуль Clash
+#!arguments-desc=Тестовая страница: https://clash.md/modules/examples/try
+
+[Script]
+Изменить тестовую страницу = type=http-response, pattern=^https://clash\.md/modules/examples/try, requires-body=true, timeout=10, script-path=https://clash.md/modules/examples/rewrite-ru.js, argument={{{Текст}}}
+
+[MITM]
+hostname = %APPEND% clash.md

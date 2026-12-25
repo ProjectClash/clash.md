@@ -567,7 +567,8 @@ do {
     try FileManager.default.createDirectory(atPath: standaloneRoot, withIntermediateDirectories: true)
     let tv = try renderDevice(bezelPath: tvBezel, screenshotPath: tvScreenshot)
     let television = try croppedTelevision(tv)
-    for (locale, suffix) in [("en-US", "en"), ("zh-Hans", "zh")] {
+    let only = ProcessInfo.processInfo.environment["LOCALES"]?.split(separator: ",").map(String.init)
+    for (locale, suffix) in [("en-US", "en"), ("zh-Hans", "zh"), ("ja", "ja"), ("ru", "ru")] where only?.contains(suffix) ?? true {
         let ipad = try renderDevice(bezelPath: ipadBezel, screenshotPath: "\(releaseRoot)/store-shots-ipad-20261221/\(locale)/01-home.png")
         let iphone = try renderDevice(bezelPath: iphoneBezel, screenshotPath: "\(releaseRoot)/store-shots-ios-20261221/\(locale)/01-home.png")
         let mac = try renderDevice(bezelPath: macBezel, screenshotPath: "\(releaseRoot)/store-shots-macos-20261220/\(locale)/01-home-connected-rule-932mbps.png")

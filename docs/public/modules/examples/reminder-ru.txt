@@ -1,0 +1,11 @@
+#!name=Пример: напоминание
+#!desc=Присылает уведомление по расписанию и показывает на панели число запусков. Расшифровка HTTPS не нужна.
+#!arguments=Расписание:0 9 * * *
+#!arguments-desc=Расписание задается как «минута час день месяц день_недели»; по умолчанию — каждый день в 9:00. Чтобы проверить сразу, укажите * * * * * (каждую минуту), а потом верните прежнее значение.
+
+[Script]
+Напоминание = type=cron, cronexp="{{{Расписание}}}", timeout=10, script-path=https://clash.md/modules/examples/reminder-ru.js
+Панель напоминания = type=generic, timeout=10, script-path=https://clash.md/modules/examples/reminder-panel-ru.js
+
+[Panel]
+Панель напоминания = title=Напоминание, content=Запусков еще не было, script-name=Панель напоминания, update-interval=3600

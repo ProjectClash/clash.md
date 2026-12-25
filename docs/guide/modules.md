@@ -129,8 +129,8 @@ each one on or off as it was. If the current configuration can't use modules,
 Clash tells you why and runs the configuration as usual.
 
 When a module or override script changes a setting, the configuration page
-says so under that setting, for example: "Module “X” sets “Y”, which runs over
-this."
+says so under that setting, for example: "The module “X” sets this to “Y”, so
+that’s what is used."
 
 ## Module details
 

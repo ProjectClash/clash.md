@@ -241,8 +241,8 @@
         "macos": "limited",
         "tvos": "limited"
       },
-      "zh": "会受 App 的 IP Stack 设置影响；DNS IPv6 还需全局 IPv6 开启。隧道 IPv6 接管是另一项设置。",
-      "en": "Affected by the app’s IP Stack settings; DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting."
+      "zh": "Apple TV 上还受 App 的「IP 栈」设置影响；DNS IPv6 还需全局 IPv6 开启。隧道 IPv6 接管是另一项设置。",
+      "en": "On Apple TV, the app’s IP Stack setting also applies. DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting."
     },
     {
       "path": "dns.ipv6-timeout",
@@ -769,8 +769,8 @@
         "macos": "limited",
         "tvos": "limited"
       },
-      "zh": "会受 App 的 IP Stack 设置影响；DNS IPv6 还需全局 IPv6 开启。隧道 IPv6 接管是另一项设置。",
-      "en": "Affected by the app’s IP Stack settings; DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting."
+      "zh": "Apple TV 上还受 App 的「IP 栈」设置影响；DNS IPv6 还需全局 IPv6 开启。隧道 IPv6 接管是另一项设置。",
+      "en": "On Apple TV, the app’s IP Stack setting also applies. DNS IPv6 also requires global IPv6. Tunnel IPv6 capture is a separate setting."
     },
     {
       "path": "keep-alive-idle",

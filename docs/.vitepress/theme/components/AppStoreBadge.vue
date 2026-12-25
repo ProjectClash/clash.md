@@ -2,7 +2,7 @@
 const props = withDefaults(
   defineProps<{
     destination?: 'default' | 'iphone' | 'mac' | 'tv'
-    locale?: 'en' | 'zh'
+    locale?: 'en' | 'zh' | 'ja' | 'ru'
     platform?: 'app-store' | 'mac-app-store' | 'apple-tv'
   }>(),
   {
@@ -17,7 +17,6 @@ const appStoreUrl =
   props.destination === 'default'
     ? appStoreBaseUrl
     : `${appStoreBaseUrl}?platform=${props.destination}`
-const badgeLanguage = props.locale === 'zh' ? 'zh' : 'en'
 const accessibleLabels = {
   en: {
     'app-store': 'Download Clash on the App Store',
@@ -28,26 +27,52 @@ const accessibleLabels = {
     'app-store': '在 App Store 下载 Clash',
     'mac-app-store': '在 Mac App Store 下载 Clash',
     'apple-tv': '在 Apple TV 下载 Clash'
+  },
+  ja: {
+    'app-store': 'App StoreでClashをダウンロード',
+    'mac-app-store': 'Mac App StoreでClashをダウンロード',
+    'apple-tv': 'Apple TVでClashをダウンロード'
+  },
+  ru: {
+    'app-store': 'Загрузить Clash в App Store',
+    'mac-app-store': 'Загрузить Clash в Mac App Store',
+    'apple-tv': 'Загрузить Clash на Apple TV'
   }
 } as const
 const badgeWidths = {
   en: { 'app-store': 120, 'mac-app-store': 156, 'apple-tv': 113 },
-  zh: { 'app-store': 109, 'mac-app-store': 140, 'apple-tv': 103 }
+  zh: { 'app-store': 109, 'mac-app-store': 140, 'apple-tv': 103 },
+  ja: { 'app-store': 109, 'mac-app-store': 140, 'apple-tv': 103 },
+  ru: { 'app-store': 120, 'mac-app-store': 156, 'apple-tv': 113 }
 } as const
-const accessibleLabel = accessibleLabels[badgeLanguage][props.platform]
-const badgeWidth = badgeWidths[badgeLanguage][props.platform]
-const betaText = props.locale === 'zh' ? '申请 TestFlight 资格' : 'Request TestFlight access'
-const betaLabel =
-  props.locale === 'zh'
-    ? '通过 Telegram 申请 TestFlight 资格'
-    : 'Request TestFlight access via Telegram'
-const availabilityNotice =
-  props.locale === 'zh'
-    ? '如 Apple ID 地区为中国大陆或俄罗斯，请切换至其他 App Store 地区后安装。'
-    : 'If your Apple ID region is mainland China or Russia, switch to another App Store region to install.'
+const accessibleLabel = accessibleLabels[props.locale][props.platform]
+const badgeWidth = badgeWidths[props.locale][props.platform]
+const notices = {
+  en: {
+    beta: 'Request TestFlight access',
+    betaLabel: 'Request TestFlight access via Telegram',
+    availability: 'If your Apple ID region is mainland China or Russia, switch to another App Store region to install.'
+  },
+  zh: {
+    beta: '申请 TestFlight 资格',
+    betaLabel: '通过 Telegram 申请 TestFlight 资格',
+    availability: '如 Apple ID 地区为中国大陆或俄罗斯，请切换至其他 App Store 地区后安装。'
+  },
+  ja: {
+    beta: 'TestFlightへの参加を申請',
+    betaLabel: 'TelegramでTestFlightへの参加を申請',
+    availability: 'Apple IDの地域が中国本土またはロシアの場合は、App Storeの地域を切り替えてからインストールしてください。'
+  },
+  ru: {
+    beta: 'Запросить доступ к TestFlight',
+    betaLabel: 'Запросить доступ к TestFlight в Telegram',
+    availability: 'Если регион вашего Apple ID — Россия или материковый Китай, для установки смените регион App Store.'
+  }
+} as const
+const { beta: betaText, betaLabel, availability: availabilityNotice } = notices[props.locale]
 
 const badgeUrl = (style: 'black' | 'white') =>
-  `/brand/${props.platform}-badge-${style}-${badgeLanguage}.svg`
+  `/brand/${props.platform}-badge-${style}-${props.locale}.svg`
 </script>
 
 <template>

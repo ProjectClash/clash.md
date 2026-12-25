@@ -1,0 +1,10 @@
+#!name=例：ページの書き換え
+#!desc=テストページの1行を、設定に入力したテキストに置き換えます。HTTPS復号が必要です。
+#!arguments=テキスト:この行はClashのモジュールが書き換えました
+#!arguments-desc=テストページ：https://clash.md/modules/examples/try
+
+[Script]
+テストページの書き換え = type=http-response, pattern=^https://clash\.md/modules/examples/try, requires-body=true, timeout=10, script-path=https://clash.md/modules/examples/rewrite-ja.js, argument={{{テキスト}}}
+
+[MITM]
+hostname = %APPEND% clash.md

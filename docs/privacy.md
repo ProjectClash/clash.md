@@ -133,7 +133,7 @@ profile or developer-held personal data to retain or delete.
 
 - Local profiles, settings, credentials, logs, and diagnostics remain on the
   device until you delete the relevant item or uninstall Clash.
-- On platforms that provide **Clear All Local Data**, that action removes every
+- On platforms that provide **Reset Local Data**, that action removes every
   local profile, module, certificate, setting, and stored credential. It does
   not delete iCloud backups, and any certificate you installed is no longer used.
 - When you no longer need HTTPS decryption, turn off trust for the certificate

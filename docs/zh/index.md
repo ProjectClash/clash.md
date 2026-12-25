@@ -36,6 +36,8 @@ jsonLd:
       inLanguage:
         - en-US
         - zh-CN
+        - ja-JP
+        - ru-RU
     - "@type": SoftwareApplication
       "@id": https://clash.md/#app
       name: Clash

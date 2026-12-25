@@ -3,16 +3,18 @@ import { computed, ref } from 'vue'
 import snapshot from '../../data/config-reference.json'
 import tunAudit from '../../data/tun-reference.json'
 import fieldAudit from '../../data/config-field-audit.json'
+import notesJa from '../../data/config-field-notes.ja.json'
+import notesRu from '../../data/config-field-notes.ru.json'
+import { localePath, type SiteLocale } from '../locale'
 
 const reviewedFields = new Map(fieldAudit.fields.map((field) => [field.path, field]))
 
 const tunFields = new Map(tunAudit.fields.map((field) => [field.path, field]))
 
-type Locale = 'en' | 'zh'
 type Platform = 'all' | 'ios' | 'macos' | 'tvos'
 type Status = 'supported' | 'limited' | 'advanced' | 'unsupported' | 'na'
 
-const props = withDefaults(defineProps<{ lang?: Locale; category?: string }>(), {
+const props = withDefaults(defineProps<{ lang?: SiteLocale; category?: string }>(), {
   lang: 'en',
   category: ''
 })
@@ -24,13 +26,31 @@ const status = ref<'all' | Status>('all')
 const copy = {
   en: {
     search: 'Search configuration fields', platform: 'Platform', status: 'Status', all: 'All',
-    field: 'Field', type: 'Type', notes: 'Platform notes', shown: 'fields shown', empty: 'No matching fields.',
-    supported: 'Supported', limited: 'Managed / limited', advanced: 'Advanced', unsupported: 'Unsupported', na: 'Not applicable'
+    field: 'Field', type: 'Type', notes: 'Platform notes', shown: (count: number) => `${count} fields shown`, empty: 'No matching fields.',
+    supported: 'Supported', limited: 'Managed / limited', advanced: 'Advanced', unsupported: 'Unsupported', na: 'Not applicable',
+    boolean: 'Boolean', integer: 'Integer', list: 'List', mapping: 'Mapping', string: 'String',
+    tunNote: 'Some TUN settings vary by version. ', tunGuide: 'TUN guide and version notes', stop: '.', tunField: 'See TUN field guide'
   },
   zh: {
     search: '搜索配置字段', platform: '平台', status: '状态', all: '全部',
-    field: '字段', type: '类型', notes: '平台说明', shown: '个字段', empty: '没有匹配的字段。',
-    supported: '支持', limited: '受管理 / 有限制', advanced: '高级功能', unsupported: '不支持', na: '不适用'
+    field: '字段', type: '类型', notes: '平台说明', shown: (count: number) => `${count} 个字段`, empty: '没有匹配的字段。',
+    supported: '支持', limited: '受管理 / 有限制', advanced: '高级功能', unsupported: '不支持', na: '不适用',
+    boolean: '布尔值', integer: '整数', list: '列表', mapping: '映射', string: '字符串',
+    tunNote: '部分 TUN 设置随版本变化。', tunGuide: '查看 TUN 使用说明', stop: '。', tunField: '查看 TUN 使用说明'
+  },
+  ja: {
+    search: '構成フィールドを検索', platform: 'プラットフォーム', status: '状態', all: 'すべて',
+    field: 'フィールド', type: '型', notes: 'プラットフォームごとの注意', shown: (count: number) => `${count}件のフィールド`, empty: '一致するフィールドはありません。',
+    supported: '対応', limited: 'Clashが管理／制限あり', advanced: '上級者向け', unsupported: '非対応', na: '対象外',
+    boolean: '真偽値', integer: '整数', list: 'リスト', mapping: 'マッピング', string: '文字列',
+    tunNote: 'TUNの設定には、バージョンによって異なるものがあります。', tunGuide: 'TUNガイドとバージョンごとの注意', stop: '', tunField: 'TUNのフィールド説明を見る'
+  },
+  ru: {
+    search: 'Поиск полей конфигурации', platform: 'Платформа', status: 'Статус', all: 'Все',
+    field: 'Поле', type: 'Тип', notes: 'Особенности платформ', shown: (count: number) => `Полей: ${count}`, empty: 'Подходящих полей нет.',
+    supported: 'Поддерживается', limited: 'Управляет Clash / с ограничениями', advanced: 'Для опытных', unsupported: 'Не поддерживается', na: 'Не применяется',
+    boolean: 'Логический', integer: 'Целое число', list: 'Список', mapping: 'Словарь', string: 'Строка',
+    tunNote: 'Некоторые параметры TUN зависят от версии. ', tunGuide: 'Руководство по TUN и особенности версий', stop: '.', tunField: 'См. описание полей TUN'
   }
 } as const
 
@@ -51,15 +71,18 @@ const filtered = computed(() => {
 
 const statusText = (value: Status) => t.value[value]
 const fieldTypeText = (value: string) => {
-  if (value === 'bool') return props.lang === 'zh' ? '布尔值' : 'Boolean'
-  if (/^(u?int)(32|64)?$/.test(value)) return props.lang === 'zh' ? '整数' : 'Integer'
-  if (value.startsWith('[]')) return props.lang === 'zh' ? '列表' : 'List'
-  if (value.includes('map') || value.includes('OrderedMap')) return props.lang === 'zh' ? '映射' : 'Mapping'
-  return props.lang === 'zh' ? '字符串' : 'String'
+  if (value === 'bool') return t.value.boolean
+  if (/^(u?int)(32|64)?$/.test(value)) return t.value.integer
+  if (value.startsWith('[]')) return t.value.list
+  if (value.includes('map') || value.includes('OrderedMap')) return t.value.mapping
+  return t.value.string
 }
+const translatedNotes: Partial<Record<SiteLocale, Record<string, string>>> = { ja: notesJa, ru: notesRu }
 const noteText = (field: typeof snapshot.fields[number]) => {
+  const translated = translatedNotes[props.lang]
+  if (translated) return translated[field.path] ?? ''
   const reviewed = reviewedFields.get(field.path)
-  return reviewed ? reviewed[props.lang] : ''
+  return reviewed ? reviewed[props.lang as 'en' | 'zh'] : ''
 }
 
 </script>
@@ -93,10 +116,9 @@ const noteText = (field: typeof snapshot.fields[number]) => {
       </label>
     </div>
     <p v-if="!category || category === 'inbound'">
-      <template v-if="lang === 'zh'">部分 TUN 设置随版本变化。<a href="/zh/guide/config/inbound#scope">查看 TUN 使用说明</a>。</template>
-      <template v-else>Some TUN settings vary by version. <a href="/guide/config/inbound#scope">TUN guide and version notes</a>.</template>
+      {{ t.tunNote }}<a :href="localePath(lang, '/guide/config/inbound#scope')">{{ t.tunGuide }}</a>{{ t.stop }}
     </p>
-    <p class="config-matrix__count" aria-live="polite">{{ filtered.length }} {{ t.shown }}</p>
+    <p class="config-matrix__count" aria-live="polite">{{ t.shown(filtered.length) }}</p>
     <div class="config-matrix__table-wrap">
       <table v-if="filtered.length" class="config-matrix__table">
         <thead><tr><th>{{ t.field }}</th><th>{{ t.type }}</th><th>iOS</th><th>macOS</th><th>tvOS</th><th>{{ t.notes }}</th></tr></thead>
@@ -108,7 +130,7 @@ const noteText = (field: typeof snapshot.fields[number]) => {
               <span class="config-status" :class="`config-status--${field[key].status}`">{{ statusText(field[key].status as Status) }}</span>
             </td>
             <td>
-              <a v-if="tunFields.has(field.path)" :href="`${lang === 'zh' ? '/zh' : ''}/guide/config/inbound#fields`">{{ lang === 'zh' ? '查看 TUN 使用说明' : 'See TUN field guide' }}</a>
+              <a v-if="tunFields.has(field.path)" :href="localePath(lang, '/guide/config/inbound#fields')">{{ t.tunField }}</a>
               <template v-else>{{ noteText(field) }}</template>
             </td>
           </tr>

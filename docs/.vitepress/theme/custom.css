@@ -661,8 +661,13 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-:lang(en) .product-hero-title-main {
+:is(:lang(en), :lang(ru)) .product-hero-title-main {
   white-space: normal;
+}
+
+:lang(ru) .product-hero h1 {
+  font-size: clamp(56px, 5.6vw, 80px);
+  letter-spacing: -0.045em;
 }
 
 .product-lede {
@@ -973,14 +978,14 @@ button:focus-visible {
   letter-spacing: -0.045em;
 }
 
-:lang(zh) .product-hero h1 {
+:is(:lang(zh), :lang(ja)) .product-hero h1 {
   gap: 0.12em;
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
-:lang(zh) .open-source-proof h2,
-:lang(zh) .platform-stage-heading h2 {
+:is(:lang(zh), :lang(ja)) .open-source-proof h2,
+:is(:lang(zh), :lang(ja)) .platform-stage-heading h2 {
   line-height: 1.14;
   letter-spacing: -0.028em;
 }
@@ -989,12 +994,12 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-:lang(zh) .platform-preview-copy h3 {
+:is(:lang(zh), :lang(ja)) .platform-preview-copy h3 {
   line-height: 1.18;
   letter-spacing: -0.02em;
 }
 
-:lang(zh) .clash-product-lockup h1 {
+:is(:lang(zh), :lang(ja)) .clash-product-lockup h1 {
   line-height: 1.12;
   letter-spacing: -0.028em;
 }
@@ -1154,13 +1159,17 @@ button:focus-visible {
     font-size: clamp(44px, 13vw, 58px);
   }
 
-  :lang(zh) .product-hero h1 {
+  :is(:lang(zh), :lang(ja)) .product-hero h1 {
     gap: 0.14em;
     font-size: clamp(32px, 10vw, 44px);
   }
 
   :lang(en) .product-hero h1 {
     font-size: clamp(30px, 10vw, 46px);
+  }
+
+  :lang(ru) .product-hero h1 {
+    font-size: clamp(27px, 8.9vw, 42px);
   }
 
   .product-lede {
@@ -1207,7 +1216,7 @@ button:focus-visible {
     font-size: 39px;
   }
 
-  :lang(zh) .open-source-proof h2 {
+  :is(:lang(zh), :lang(ja)) .open-source-proof h2 {
     font-size: min(calc((100vw - 90px) / 10), 39px);
   }
 
@@ -1862,16 +1871,20 @@ button:focus-visible {
   letter-spacing: -0.05em;
 }
 
-:lang(zh) .platform-detail-hero h1 {
+:is(:lang(zh), :lang(ja)) .platform-detail-hero h1 {
   gap: 0.14em;
   line-height: 1.1;
   letter-spacing: -0.026em;
 }
 
-:lang(zh) .platform-detail-heading h2,
-:lang(zh) .platform-privacy-callout h2 {
+:is(:lang(zh), :lang(ja)) .platform-detail-heading h2,
+:is(:lang(zh), :lang(ja)) .platform-privacy-callout h2 {
   line-height: 1.15;
   letter-spacing: -0.026em;
+}
+
+:lang(zh) .platform-detail-heading h2,
+:lang(zh) .platform-privacy-callout h2 {
   white-space: nowrap;
 }
 
@@ -2128,7 +2141,7 @@ button:focus-visible {
     font-size: clamp(44px, 13vw, 58px);
   }
 
-  :lang(zh) .platform-detail-hero h1 {
+  :is(:lang(zh), :lang(ja)) .platform-detail-hero h1 {
     gap: 0.14em;
     font-size: clamp(32px, 10vw, 44px);
   }
@@ -2189,8 +2202,8 @@ button:focus-visible {
     font-size: 39px;
   }
 
-  :lang(zh) .platform-detail-heading h2,
-  :lang(zh) .platform-privacy-callout h2 {
+  :is(:lang(zh), :lang(ja)) .platform-detail-heading h2,
+  :is(:lang(zh), :lang(ja)) .platform-privacy-callout h2 {
     font-size: clamp(16px, 5vw, 30px);
   }
 
@@ -2311,7 +2324,7 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-:lang(zh) .core-hero h1 {
+:is(:lang(zh), :lang(ja)) .core-hero h1 {
   font-size: clamp(52px, 5.7vw, 80px);
   letter-spacing: -0.03em;
 }
@@ -2487,8 +2500,8 @@ button:focus-visible {
   letter-spacing: -0.04em;
 }
 
-:lang(zh) .core-section-heading h2,
-:lang(zh) .core-cta h2 {
+:is(:lang(zh), :lang(ja)) .core-section-heading h2,
+:is(:lang(zh), :lang(ja)) .core-cta h2 {
   line-height: 1.18;
   letter-spacing: -0.025em;
 }
@@ -2930,8 +2943,12 @@ button:focus-visible {
     font-size: min(9.8cqi, clamp(36px, 11.3vw, 48px));
   }
 
-  :lang(zh) .core-hero h1 {
+  :is(:lang(zh), :lang(ja)) .core-hero h1 {
     font-size: clamp(36px, 11.3vw, 48px);
+  }
+
+  :lang(ja) .core-hero h1 {
+    font-size: clamp(32px, 10.2vw, 48px);
   }
 
   .core-hero-lede {
@@ -3061,4 +3078,20 @@ button:focus-visible {
   .core-cta-links {
     display: grid;
   }
+}
+
+/* Japanese: break large and centered text between phrases, not inside words.
+   Browsers without auto-phrase fall back to the <wbr> marks in the headings. */
+:lang(ja) :is(
+  .vp-doc h1, .vp-doc h2, .vp-doc h3,
+  .platform-detail-lede, .platform-stage-heading p, .core-section-heading p,
+  .app-store-availability, .manifesto, .clash-not-found, .clash-guide-invite
+) {
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+:lang(ja) :is(.product-hero, .platform-detail-hero, .open-source-proof, .platform-stage-heading) :is(h1, h2) {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
 }

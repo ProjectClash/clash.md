@@ -2,11 +2,32 @@
 import { computed } from 'vue'
 import { useRoute, withBase } from 'vitepress'
 import ClashMascot from './ClashMascot.vue'
+import { localePath, type SiteLocale } from '../locale'
 
 const route = useRoute()
-const isZh = computed(() => route.path.startsWith(withBase('/zh/')))
-const homeLink = computed(() => withBase(isZh.value ? '/zh/' : '/'))
-const guideLink = computed(() => withBase(isZh.value ? '/zh/guide/' : '/guide/'))
+const copy = {
+  en: {
+    title: 'This route is a dead end.', text: 'This page may have moved. Let’s get you back to the docs.',
+    nav: 'Keep exploring', guide: 'Open the guide', home: 'Back to home'
+  },
+  zh: {
+    title: '这条路，走不通。', text: '页面可能搬家了。跟我回文档看看。',
+    nav: '继续浏览', guide: '打开使用指南', home: '返回首页'
+  },
+  ja: {
+    title: 'このルートは、行き止まり。', text: 'ページが移動したのかもしれません。ガイドに戻りましょう。',
+    nav: 'ほかのページを見る', guide: 'ガイドを開く', home: 'ホームに戻る'
+  },
+  ru: {
+    title: 'Этот маршрут ведет в тупик.', text: 'Возможно, страница переехала. Вернемся к руководству.',
+    nav: 'Продолжить', guide: 'Открыть руководство', home: 'На главную'
+  }
+} as const
+const locale = computed<SiteLocale>(() =>
+  (['zh', 'ja', 'ru'] as const).find((code) => route.path.startsWith(withBase(`/${code}/`))) ?? 'en')
+const t = computed(() => copy[locale.value])
+const homeLink = computed(() => withBase(localePath(locale.value, '/')))
+const guideLink = computed(() => withBase(localePath(locale.value, '/guide/')))
 </script>
 
 <template>
@@ -14,11 +35,11 @@ const guideLink = computed(() => withBase(isZh.value ? '/zh/guide/' : '/guide/')
     <ClashMascot pose="lost" />
     <div class="clash-not-found__copy">
       <p class="clash-not-found__code">404</p>
-      <h1>{{ isZh ? '这条路，走不通。' : 'This route is a dead end.' }}</h1>
-      <p>{{ isZh ? '页面可能搬家了。跟我回文档看看。' : 'This page may have moved. Let’s get you back to the docs.' }}</p>
-      <nav :aria-label="isZh ? '继续浏览' : 'Keep exploring'">
-        <a :href="guideLink">{{ isZh ? '打开使用指南' : 'Open the guide' }} <span aria-hidden="true">→</span></a>
-        <a class="clash-not-found__home" :href="homeLink">{{ isZh ? '返回首页' : 'Back to home' }}</a>
+      <h1>{{ t.title }}</h1>
+      <p>{{ t.text }}</p>
+      <nav :aria-label="t.nav">
+        <a :href="guideLink">{{ t.guide }} <span aria-hidden="true">→</span></a>
+        <a class="clash-not-found__home" :href="homeLink">{{ t.home }}</a>
       </nav>
     </div>
   </main>

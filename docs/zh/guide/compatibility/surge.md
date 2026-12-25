@@ -22,7 +22,7 @@ head:
 
 ## 哪些 Surge 节点可以继续使用？
 
-Clash 支持 Snell，也支持两边都有的这些协议：
+这些协议两边都支持：
 
 - HTTP 与 SOCKS；
 - Shadowsocks；

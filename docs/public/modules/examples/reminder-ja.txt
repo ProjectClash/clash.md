@@ -1,0 +1,11 @@
+#!name=例：リマインダー
+#!desc=決めた時刻に通知を送り、実行した回数をパネルに表示します。HTTPS復号は不要です。
+#!arguments=スケジュール:0 9 * * *
+#!arguments-desc=スケジュールは「分 時 日 月 曜日」の形式で、初期値は毎日9:00です。すぐに試すには * * * * *（毎分）に変更し、確認できたら元に戻してください。
+
+[Script]
+リマインダー = type=cron, cronexp="{{{スケジュール}}}", timeout=10, script-path=https://clash.md/modules/examples/reminder-ja.js
+リマインダーパネル = type=generic, timeout=10, script-path=https://clash.md/modules/examples/reminder-panel-ja.js
+
+[Panel]
+リマインダーパネル = title=リマインダー, content=まだ実行されていません, script-name=リマインダーパネル, update-interval=3600

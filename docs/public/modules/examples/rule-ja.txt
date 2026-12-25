@@ -1,0 +1,7 @@
+#!name=例：ダイレクトルール
+#!desc=設定に入力したドメインとそのサブドメインに直接つなぎます。HTTPS復号は不要です。
+#!arguments=ドメイン:example.com
+#!arguments-desc=example.comのようにドメインを入力します。そのドメインとサブドメインに直接つなぎます。
+
+[Rule]
+DOMAIN-SUFFIX,{{{ドメイン}}},DIRECT

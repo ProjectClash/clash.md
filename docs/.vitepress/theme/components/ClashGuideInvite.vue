@@ -2,20 +2,36 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import ClashMascot from './ClashMascot.vue'
+import { localeOf, localePath } from '../locale'
 
 const { lang } = useData()
-const isZh = computed(() => lang.value.startsWith('zh'))
-const guideLink = computed(() => withBase(isZh.value ? '/zh/guide/' : '/guide/'))
+const copy = {
+  en: {
+    title: 'A little guidance goes a long way.',
+    text: 'From your first connection to making Clash your own.',
+    open: 'Open the guide'
+  },
+  zh: { title: '先看文档，少走弯路。', text: '从第一次连接，到把 Clash 用顺手。', open: '打开使用指南' },
+  ja: { title: '先に読めば、近道になる。', text: 'はじめての接続から、自分好みに使いこなすまで。', open: 'ガイドを開く' },
+  ru: {
+    title: 'С руководством — быстрее.',
+    text: 'От первого подключения до настройки Clash под себя.',
+    open: 'Открыть руководство'
+  }
+} as const
+const locale = computed(() => localeOf(lang.value))
+const t = computed(() => copy[locale.value])
+const guideLink = computed(() => withBase(localePath(locale.value, '/guide/')))
 </script>
 
 <template>
   <section class="clash-guide-invite" aria-labelledby="clash-guide-invite-title">
     <div class="clash-guide-invite__copy">
       <h2 id="clash-guide-invite-title">
-        {{ isZh ? '先看文档，少走弯路。' : 'A little guidance goes a long way.' }}
+        {{ t.title }}
       </h2>
-      <p>{{ isZh ? '从第一次连接，到把 Clash 用顺手。' : 'From your first connection to making Clash your own.' }}</p>
-      <a :href="guideLink">{{ isZh ? '打开使用指南' : 'Open the guide' }} <span aria-hidden="true">→</span></a>
+      <p>{{ t.text }}</p>
+      <a :href="guideLink">{{ t.open }} <span aria-hidden="true">→</span></a>
     </div>
     <ClashMascot pose="welcome" />
   </section>
