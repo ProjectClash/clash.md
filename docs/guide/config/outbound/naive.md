@@ -23,7 +23,7 @@ naive+https://user:pass@proxy.example.com:443#Name
 naive+quic://user:pass@proxy.example.com:443#Name
 ```
 
-- `naive+quic://` sets **Protocol** to **QUIC** for you. `naive://` is read as
+- `naive+quic://` turns on **Use QUIC** for you. `naive://` is read as
   `naive+https://`.
 - With no port, Clash uses 443.
 - If the username or password contains `@`, `:`, or `/`, write it as `%40`,
@@ -76,8 +76,8 @@ Only have the NaiveProxy part? Wrap it like this, then paste it:
 
 ## Which options to turn on {#options}
 
-- **Protocol**: choose **QUIC** only if your server offers HTTP/3. Not sure? Leave
-  it at **HTTPS**.
+- **Use QUIC**: turn it on only if your server offers HTTP/3. Not sure? Leave it
+  off.
 - **UDP over TCP**: works only if the server runs sing-box or mihomo. While it's
   off, UDP traffic such as games and calls doesn't use this node. See
   [UDP Fallback](/guide/udp-fallback) for what that means for web pages.
@@ -105,8 +105,8 @@ You don't need `tls`, `alpn`, `client-fingerprint`, or `smux`.
   The limit is 200 days now, and 100 days for certificates issued from March 15,
   2027. Certificates from your own CA have the same limit.
 - **Check its TLS settings**: make sure the name on the certificate matches the
-  SNI and the certificate hasn't expired. If the node uses QUIC, switch to HTTPS and
-  test again for a clearer message.
+  SNI and the certificate hasn't expired. If QUIC is on, turn it off and test
+  again for a clearer message.
 - **The server didn't answer as NaiveProxy**: check the address, username, and
   password. NaiveProxy may also not be set up correctly on the server.
 - **The password is refused**: check that the username isn't blank. Without a
