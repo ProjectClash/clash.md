@@ -161,10 +161,15 @@ Because we collect no data and provide no account, there is no server-side user
 profile or developer-held personal data to retain or delete.
 
 - Local profiles, settings, credentials, logs, and diagnostics remain on the
-  device until you delete the relevant item or uninstall Clash.
+  device until you delete the relevant item or uninstall Clash. After you
+  uninstall, items stored in the Keychain may remain, and on Mac, so may the
+  app's local data. To clear everything, use **Reset Local Data**, where
+  available, before you uninstall.
 - On platforms that provide **Reset Local Data**, that action removes every
-  local profile, module, certificate, setting, and stored credential. It does
-  not delete iCloud backups, and any certificate you installed is no longer used.
+  local profile, module, certificate, setting, and stored credential. If you use
+  iCloud Keychain, the synced **Native Share** username and password are removed
+  from your other devices too. It does not delete iCloud backups, and any
+  certificate you installed is no longer used.
 - When you no longer need HTTPS decryption, turn off trust for the certificate
   or remove its profile in system Settings.
 - Current iCloud backups can be deleted from Clash's **Backup & Restore** page.
