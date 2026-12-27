@@ -16,16 +16,24 @@ head:
 
 # Is Clash compatible with Stash?
 
-**Standard Clash / mihomo configurations and subscription URLs work in Clash as is.**
+**Standard Clash / mihomo configurations and subscription URLs work in Clash.**
 
-If what you use in Stash is a standard Clash or mihomo configuration, import it
-into Clash and your nodes, policy groups, and rules come with it. Overrides
-install as modules.
+If what you use in Stash is a standard Clash or mihomo configuration:
+
+- **Import the configuration file**: your nodes, policy groups, and rules all
+  come along.
+- **Add the subscription URL**: Clash uses its nodes with Default Rules. To use
+  its own policy groups and rules, open the profile and choose **Original
+  Configuration** under **Rule Scheme**. On Apple TV, set **Rules** to
+  **Profile's own rules**.
+
+Overrides install as modules.
 
 ## What moves directly?
 
-- standard Clash / mihomo configuration files;
-- subscription URLs that serve Clash / mihomo configurations;
+With an imported file, or a subscription set to **Original Configuration**, all
+of these come along:
+
 - nodes, proxy providers, and rule providers;
 - policy groups, latency tests, and routing rules;
 - DNS and the other settings both apps support.
@@ -36,7 +44,7 @@ install as modules.
 2. In Clash, choose **Add Profile** and paste it in.
 3. Using a local YAML file in Stash? Import the file into Clash, or send it with
    the system share sheet.
-4. Update the profile and check that your nodes, groups, and rules are there.
+4. Update the profile and check that your nodes are there.
 5. If it won't add, switch **Download Identity** to FlClash or Clash Verge and
    try again ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
 
