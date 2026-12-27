@@ -1381,8 +1381,8 @@
         "macos": "limited",
         "tvos": "limited"
       },
-      "zh": "inline 直接读取；远程资源可由 App 预先准备，也可在启动后由内核加载。预编译规则更新可能在下次激活时生效。",
-      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. Precompiled rule updates may take effect at the next activation."
+      "zh": "inline 直接读取；远程资源可由 App 预先准备，也可在启动后由内核加载。大型代理集合在后台下好更新后，打开一次 Clash 就换上新内容。",
+      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. When an update to a large proxy provider finishes downloading in the background, open Clash once to switch to it."
     },
     {
       "path": "rule-providers",
@@ -1393,8 +1393,8 @@
         "macos": "limited",
         "tvos": "limited"
       },
-      "zh": "inline 直接读取；远程资源可由 App 预先准备，也可在启动后由内核加载。预编译规则更新可能在下次激活时生效。",
-      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. Precompiled rule updates may take effect at the next activation."
+      "zh": "inline 直接读取；远程资源可由 App 预先准备，也可在启动后由内核加载。大型规则集在后台下好更新后，打开一次 Clash 就换上新内容。",
+      "en": "Inline content loads directly; remote resources may be prepared by the app or loaded by the core after startup. When an update to a large rule set finishes downloading in the background, open Clash once to switch to it."
     },
     {
       "path": "proxies",

@@ -64,7 +64,7 @@ Match `behavior` to the resource content. If a downloaded set does not match tra
 
 ## Platform behavior and field status
 
-Remote rules may be prepared by the app or loaded after startup. Precompiled rule updates may apply at the next configuration activation. tvOS may clear caches, so resources must remain downloadable.
+Remote rules may be prepared by the app or loaded after startup. When an update to a large rule set finishes downloading in the background, open Clash once to switch to it. tvOS may clear caches, so resources must remain downloadable.
 
 <ConfigFieldMatrix category="rule-providers" />
 
