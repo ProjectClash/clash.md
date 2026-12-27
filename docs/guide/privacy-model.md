@@ -30,7 +30,7 @@ Profile URLs and servers it uses.
 Your profiles, settings, connection history, logs, and diagnostics are
 handled on your device. The username and password for **Native
 Share** (**Share with a username and password** on Apple TV) live in the device's
-Keychain. **Profile Port** uses the ones written in your profile, and they're
+Keychain, and if you use iCloud Keychain, they sync to your other devices too. **Profile Port** uses the ones written in your profile, and they're
 stored with it. Profiles are saved in the app's private
 storage, protected by Apple's built-in data protection.
 
