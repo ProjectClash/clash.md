@@ -70,8 +70,12 @@ recipients selected by us.
 - **Profiles and configurations** are stored byte for byte as you supplied
   them, including credentials contained in those files. They are protected by
   the corresponding Apple platform's data protection and app container.
-- **App settings** are stored locally in the app container. Sensitive local
-  proxy-sharing credentials are stored in the device Keychain.
+- **App settings** are stored locally in the app container. The username and
+  password you set for **Native Share** (**Share with a username and password**
+  on Apple TV) are stored in the device Keychain; if you use iCloud Keychain,
+  they also sync to your other devices through it. **Profile Port** uses the
+  username and password written in your profile, which are stored with the
+  profile.
 - **Connection and request activity** is bounded operational information shown
   in the app. Live and recent connection data is held locally and is not
   uploaded by Clash. Clash does not record the contents of your traffic. With
