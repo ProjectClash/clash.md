@@ -21,11 +21,30 @@ In the software's proxy settings, enter host `127.0.0.1`, port `7890`, and HTTP 
 | `port` | HTTP proxy port |
 | `socks-port` | SOCKS proxy port |
 | `mixed-port` | HTTP and SOCKS on one port |
-| `allow-lan` | Request LAN access; the app must also allow sharing |
+| `allow-lan` | With `true`, other devices on your network can use these ports; without `authentication`, they need no password. See [below](#allow-lan) |
 | `bind-address` | Binding address; use `127.0.0.1` for local-only access |
 | `authentication` | Credentials list, such as `["user:YOUR_PASSWORD"]` |
 | `skip-auth-prefixes` | Source ranges allowed to bypass entry authentication, only when needed |
 | `lan-allowed-ips` / `lan-disallowed-ips` | Allowed or denied source IP ranges |
+
+### Sharing with other devices on your network {#allow-lan}
+
+If your configuration has `allow-lan: true` and no `authentication`, other devices on the
+same network can use your proxy without a password once you connect (unless
+`bind-address` is `127.0.0.1`). You don't need to allow it in the app first.
+
+- **To turn it off**: write `allow-lan: false`, or delete the line.
+- **To require a password**: add `authentication`, such as `["user:YOUR_PASSWORD"]`.
+
+You can also change this in the app. It takes effect the next time you connect:
+
+- **iPhone, iPad, and Mac**: go to **More › LAN Proxy Share**, under “Profile Port”.
+  “Allow LAN Connections” belongs to this configuration and changes only this one. Until
+  you change it, it follows the configuration. Add user names and passwords in “Proxy
+  Accounts”.
+- **Apple TV**: go to **More › Share on this network**. “Let devices on your network use
+  your profile's ports” covers every configuration. When it's off, nothing is shared, even
+  if a configuration says `true`. When it's on, each configuration decides.
 
 ## Custom listeners
 

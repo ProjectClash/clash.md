@@ -21,11 +21,26 @@ bind-address: 127.0.0.1
 | `port` | HTTP 代理端口 |
 | `socks-port` | SOCKS 代理端口 |
 | `mixed-port` | 同一端口接受 HTTP 和 SOCKS |
-| `allow-lan` | 是否请求允许局域网访问；还必须在 App 中允许共享 |
+| `allow-lan` | 写 `true`，同一网络里的其他设备就能用这些端口；没设 `authentication` 时不用密码。见[下面](#allow-lan) |
 | `bind-address` | 绑定地址；普通本机用途使用 `127.0.0.1` |
 | `authentication` | 用户名密码列表，如 `["user:YOUR_PASSWORD"]` |
 | `skip-auth-prefixes` | 允许指定来源网段跳过入口认证，仅按需使用 |
 | `lan-allowed-ips` / `lan-disallowed-ips` | 允许或拒绝的来源 IP 网段列表 |
+
+### 开放给局域网里的其他设备 {#allow-lan}
+
+配置里写了 `allow-lan: true`，又没设 `authentication`，连上后，同一网络里的其他设备不用密码
+就能用你的代理（`bind-address` 写成 `127.0.0.1` 的除外）。不需要先在 App 里允许。
+
+- **关掉**：写 `allow-lan: false`，或者删掉这一行。
+- **加密码**：写上 `authentication`，比如 `["user:YOUR_PASSWORD"]`。
+
+也可以在 App 里改，下次连接时生效：
+
+- **iPhone、iPad 与 Mac**：到 **更多 › 局域网共享** 的“配置端口”。“允许局域网”是这份配置
+  自己的开关，只改这一份；没动过，就照配置写的来。用户名和密码在“代理账号”里加。
+- **Apple TV**：到 **更多 › 局域网共享**。“允许局域网”管所有配置：关掉后，配置里写了
+  `true` 也不开放；开着，就照各份配置写的来。
 
 ## 自定义 listeners
 

@@ -1221,11 +1221,11 @@
       "type": "bool",
       "category": "inbound",
       "ios": {
-        "status": "limited",
+        "status": "advanced",
         "note": "field-audited"
       },
       "macos": {
-        "status": "limited",
+        "status": "advanced",
         "note": "field-audited"
       },
       "tvos": {

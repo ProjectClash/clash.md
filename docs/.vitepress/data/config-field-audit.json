@@ -861,12 +861,12 @@
       "type": "bool",
       "category": "inbound",
       "platforms": {
-        "ios": "limited",
-        "macos": "limited",
+        "ios": "advanced",
+        "macos": "advanced",
         "tvos": "limited"
       },
-      "zh": "只有 App 允许局域网共享时，YAML 的 true 才会保留；不统一控制 DNS 或控制器访问。",
-      "en": "YAML true is kept only when the app permits LAN sharing; this does not control DNS or controller access globally."
+      "zh": "写 true，同一网络的设备就能用代理端口，没设 authentication 时不用密码。Apple TV 上关掉“局域网共享”里的“允许局域网”，就一律不开放。不管 DNS 和控制器。",
+      "en": "With true, devices on the same network can use the proxy ports, with no password unless authentication is set. On Apple TV, turning off “Let devices on your network use your profile's ports” overrides it. Does not control DNS or the controller."
     },
     {
       "path": "authentication",
@@ -1021,8 +1021,8 @@
         "macos": "advanced",
         "tvos": "advanced"
       },
-      "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、共享许可和该入口的认证。",
-      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication."
+      "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、allow-lan 和该入口的认证。",
+      "en": "Sets a local proxy port; access depends on binding, allow-lan, and listener authentication."
     },
     {
       "path": "port",
@@ -1033,8 +1033,8 @@
         "macos": "advanced",
         "tvos": "advanced"
       },
-      "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、共享许可和该入口的认证。",
-      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication."
+      "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、allow-lan 和该入口的认证。",
+      "en": "Sets a local proxy port; access depends on binding, allow-lan, and listener authentication."
     },
     {
       "path": "redir-port",
@@ -1081,8 +1081,8 @@
         "macos": "advanced",
         "tvos": "advanced"
       },
-      "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、共享许可和该入口的认证。",
-      "en": "Sets a local proxy port; access depends on binding, sharing permission, and listener authentication."
+      "zh": "设置本地代理监听端口；实际访问范围取决于绑定地址、allow-lan 和该入口的认证。",
+      "en": "Sets a local proxy port; access depends on binding, allow-lan, and listener authentication."
     },
     {
       "path": "ss-config",

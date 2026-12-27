@@ -20,7 +20,7 @@ When needed, start with a loopback address and expose only the required scope.
 | Setting | Protection scope |
 | --- | --- |
 | `authentication` | Applicable local proxy listeners, not a universal service password |
-| `allow-lan` | Requires app sharing permission; does not control DNS or controllers globally |
+| `allow-lan` | `true` opens your proxy ports to devices on the same network, with no password unless `authentication` is set; does not control DNS or controllers. [Turn it off or add a password](./inbounds#allow-lan) |
 | Controller `secret` | Authenticated controller APIs; an empty value requires no password |
 | CORS | Browser-origin restrictions, not authentication |
 | `dns.listen` | Independent DNS listener; does not use the proxy password above |

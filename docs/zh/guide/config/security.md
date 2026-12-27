@@ -17,7 +17,7 @@ description: 识别 Clash 与 Clash Core 配置中的敏感凭据、远程资源
 | 设置 | 保护范围 |
 | --- | --- |
 | `authentication` | 相应本地代理入口，不是所有服务的通用密码 |
-| `allow-lan` | 需要 App 允许共享；不统一控制 DNS 和控制器 |
+| `allow-lan` | 写 `true` 就把代理端口开放给同一网络的设备，没设 `authentication` 时不用密码；不管 DNS 和控制器。[怎么关、怎么加密码](./inbounds#allow-lan) |
 | 控制器 `secret` | 控制器的认证 API；空值不要求密码 |
 | CORS | 浏览器来源限制，不能代替认证 |
 | `dns.listen` | 独立的 DNS 监听，不使用上述代理密码 |
