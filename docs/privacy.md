@@ -116,10 +116,11 @@ Clash makes network connections to provide features you configure or start:
 Clash makes the following connections when they are needed, without you starting
 each one. The services are preset in Clash and are not operated by us:
 
-- **Exit IP lookup (iPhone, iPad, and Mac).** Each time the VPN connects, and
-  each time you change the node or the profile, Clash looks up the current exit
-  IP address with its region and network operator, for the External IP card on
-  Home. It does so even when that card is not on Home. Clash asks ip.sb first
+- **Exit IP lookup (iPhone, iPad, and Mac).** When the External IP card
+  is on Home, Clash looks up the current exit IP address with its region and
+  network operator for that card each time the VPN connects, and each time you
+  change the node or the profile. When the card is not on Home, Clash makes no
+  automatic lookup; versions before 1.0.23 still do. Clash asks ip.sb first
   and, if that gives no result, Cloudflare, ipinfo.io, ipwho.is, ip-api.com,
   geojs.io, country.is, ipquery.io, and ident.me in turn. These services see the
   IP address the request leaves from, which may be your proxy's or your own.

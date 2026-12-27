@@ -100,9 +100,9 @@ Clash 会为你配置或主动启动的功能建立网络连接：
 以下几项由 Clash 在需要时自行连接，不需要你逐次启动。所用的服务由 Clash 预设，不由我们
 运营：
 
-- **查询出口 IP（iPhone、iPad 与 Mac）。** 每次连接 VPN，以及每次更换节点或配置后，Clash
-  会查询一次当前的出口 IP 及其所在地区和运营商，供首页的“出口 IP”卡片显示；首页没有
-  这张卡片时也会查询。Clash 先请求 ip.sb，没有得到结果时，再依次请求 Cloudflare、
+- **查询出口 IP（iPhone、iPad 与 Mac）。** 首页有“出口 IP”卡片时，每次连接 VPN，以及每次
+  更换节点或配置后，Clash 会查询一次当前的出口 IP 及其所在地区和运营商，供这张卡片显示。
+  首页没有这张卡片时，不会自动查询；1.0.23 之前的版本仍会查询。Clash 先请求 ip.sb，没有得到结果时，再依次请求 Cloudflare、
   ipinfo.io、ipwho.is、ip-api.com、geojs.io、country.is、ipquery.io 和 ident.me。
   这些服务会看到请求发出时使用的 IP 地址：可能是代理的，也可能是你自己的。
 - **默认 DNS 服务器。** 运行中的配置没有指定 DNS 服务器时，Clash 使用内核的默认服务器

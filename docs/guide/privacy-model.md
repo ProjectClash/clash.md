@@ -59,8 +59,8 @@ Clash also makes three kinds of connections on its own:
 
 - **Exit IP lookup**: on iPhone, iPad, and Mac, every time you connect or change
   the node or profile, Clash asks ip.sb for your exit IP. If it doesn't answer,
-  Clash tries Cloudflare, ipinfo.io, and a few others. This happens even if the
-  External IP card isn't on Home.
+  Clash tries Cloudflare, ipinfo.io, and a few others. To stop this, remove
+  the External IP card from Home (1.0.23 and later).
 - **Default DNS**: if your configuration names no DNS server, Clash uses doh.pub
   (Tencent) and 223.5.5.5 (Alibaba).
 - **Automatic latency tests**: with the built-in Default Rules or Lazy Rules,
