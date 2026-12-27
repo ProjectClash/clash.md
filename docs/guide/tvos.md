@@ -75,13 +75,15 @@ in use:
   **Update now**, **Auto update**, **Edit**, and **Remove**.
 - A profile that isn't in use has no **Update now**, but adds
   **Use this profile**.
-- A profile restored from iCloud has no URL, so it has no **Script**, **Rules**,
-  or **Auto update**.
+- A profile restored from iCloud has **Script**, **Rules**, and **Auto update**
+  if it was first added by URL. One that was pasted or imported from a file
+  doesn't have them.
 
 What each one does:
 
-- **Edit** changes the name and URL. Save a new URL and Clash downloads from it
-  right away; whatever came from the old URL is no longer used.
+- **Edit** changes the name and URL. Save a new URL for the profile in use
+  and Clash downloads from it right away; other profiles download from it the
+  next time they're used. Whatever came from the old URL is no longer used.
 - **Rules** picks Default Rules, Lazy Rules, or Profile's own rules. The first
   two take only the nodes from this URL; Profile's own rules runs the whole
   configuration as written. If the URL serves a sing-box configuration, pick one
@@ -110,8 +112,8 @@ Open **Outbound mode** from the **Using** section on Home:
 | **Global** | Traffic goes through the route selected in the `GLOBAL` policy group |
 | **Direct** | No proxy |
 
-Wherever the selection marker lands is the mode in use, and the screen also
-shows **In force** or **Currently in force**.
+The mode with a checkmark is the one you've chosen. While you're connected, the
+bottom of the screen also shows **Currently in force**.
 
 If you choose Global while connected and the `GLOBAL` group is set to DIRECT or
 REJECT, you'd either skip the proxy entirely or not connect to anything. So
@@ -125,9 +127,9 @@ normal. Your policy groups come back when you switch to Rule or Global.
 
 ## Choose a node
 
-Select **Node** on Home, or open **Utilities** → **Nodes**. Use the remote to
+On Home, select the row with the current node's name, or open **Utilities** → **Nodes**. Use the remote to
 move through the policy groups on the left, then pick a node (a proxy server)
-from the grid on the right. The node in use shows **In use**.
+from the grid on the right. The node in use has a checkmark.
 
 **Test all** in the header tests the current group, and each node shows its
 latest result. If you picked a node by hand in a `url-test` group, choose
@@ -144,9 +146,9 @@ configuration; allow it. Once you're connected, Home shows your status, how
 long you've been connected, and live traffic. Press **STOP** in the same spot to
 disconnect.
 
-If Clash can't connect, Home offers **Reinstall VPN Profile**. Press it to set up
-Clash's VPN configuration again from scratch, then press **START** and try
-again.
+If Clash can't connect, Home shows the reason; press **Retry** to try again. If
+the button says **Reinstall VPN Profile**, press it to set up Clash's VPN
+configuration again from scratch, then press **START**.
 
 ## Inspect active connections
 
@@ -175,8 +177,10 @@ The **More** tab holds Apple TV's settings and info:
   (default), FlClash, or Clash Verge. Some Profile URLs send back a different
   format depending on it, so keep Clash unless yours works better with another.
 - **Share on this network**: lets other devices on the same network use this
-  Apple TV as an HTTP / SOCKS5 proxy, with the port, username, and password
-  from your configuration. Only works while connected.
+  Apple TV as an HTTP / SOCKS5 proxy while it's connected. Turn on **Let devices
+  on your network use your profile's ports** to use the port, username, and
+  password from your configuration. Or, under **Share with a username and
+  password**, enter your own and press **Start sharing**.
 - **External Controller**: **Use Configuration** or **Local Network**. With
   Local Network, [clash-cli](/guide/clash-cli) on a Mac can control this Apple TV
   over your local network. The screen shows the address, secret, and certificate
@@ -196,8 +200,8 @@ The **More** tab holds Apple TV's settings and info:
 Check these in order:
 
 1. The profile's details show **In use**.
-2. Outbound mode shows **In force** on the mode you want.
-3. The node you want shows **In use** in its policy group.
+2. Outbound mode has a checkmark on the mode you want.
+3. The node you want has a checkmark in its policy group.
 4. Have the app open a **new connection**, then check in Connections whether
    it's Proxied, Direct, or Rejected.
 
