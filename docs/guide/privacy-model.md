@@ -1,6 +1,6 @@
 ---
 title: Privacy model
-description: "Clash uses a local-first privacy model across Apple platforms: profiles, logs, and diagnostics stay on your device, and Clash only connects out for features you set up or start."
+description: "Clash uses a local-first privacy model across Apple platforms: profiles, logs, and diagnostics stay on your device, and this page explains what Clash connects to."
 keywords:
   - Clash privacy
   - Apple platform proxy privacy
@@ -11,7 +11,7 @@ jsonLd:
   "@context": https://schema.org
   "@type": TechArticle
   headline: Clash's local-first privacy model
-  description: What Clash keeps on the device and which external requests are configured or started by the user.
+  description: What Clash keeps on the device and which external services it connects to.
   url: https://clash.md/guide/privacy-model
   inLanguage: en-US
   about:
@@ -23,7 +23,7 @@ jsonLd:
 # Privacy model
 
 Clash runs on your device, with no account to sign up for. You decide which
-Profile URLs, servers, and network services it talks to.
+Profile URLs and servers it uses.
 
 ## On your device
 
@@ -37,10 +37,9 @@ private key stays there: in the app's private storage on iPhone and iPad, and
 in the Keychain on Mac. Decryption happens only on your device, inside Clash's
 VPN tunnel.
 
-## Only when you ask {#at-your-direction}
+## What Clash connects to {#at-your-direction}
 
-Clash only reaches out to other services for features you set up or start,
-such as:
+Features you set up or start connect to:
 
 - the remote-profile, provider, proxy, and DNS servers your configuration
   names;
@@ -54,9 +53,23 @@ such as:
 - your own iCloud account, when you choose to use iCloud backup or turn on
   **Sync Profiles to Apple TV**.
 
-Those services see the network details they need to do their job, such as
-your IP address. Your data goes straight to the services you chose and never
-passes through us.
+Clash also makes three kinds of connections on its own:
+
+- **Exit IP lookup**: on iPhone, iPad, and Mac, every time you connect or change
+  the node or profile, Clash asks ip.sb for your exit IP. If it doesn't answer,
+  Clash tries Cloudflare, ipinfo.io, and a few others. This happens even if the
+  External IP card isn't on Home.
+- **Default DNS**: if your configuration names no DNS server, Clash uses doh.pub
+  (Tencent) and 223.5.5.5 (Alibaba).
+- **Automatic latency tests**: with the built-in Default Rules or Lazy Rules,
+  Clash regularly contacts Google's www.gstatic.com through your nodes so it can
+  pick one for you.
+
+The [Privacy Policy](/privacy#automatic-connections) lists every service and
+what it sees.
+
+All of these services see the network details they need to do their job, such as
+your IP address. Your data goes straight to them and never passes through us.
 
 ## Don't take our word for it {#verifiable-by-design}
 

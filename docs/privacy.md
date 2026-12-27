@@ -29,12 +29,14 @@ jsonLd:
 
 # Privacy Policy
 
-**Last updated: 29 October 2026**
+**Last updated: 27 December 2026**
 
 This policy explains how Clash handles information on iPhone, iPad, Mac, and
 Apple TV, with a separate section for visits to this website. Clash is an
 on-device network utility, not a proxy service. It has no developer-operated
-traffic relay or account backend and connects only to services **you** configure.
+traffic relay or account backend. Apart from the items under
+[Connections Clash makes on its own](#automatic-connections), it connects only
+to services **you** configure or start.
 
 Clash is published by, and “we” in this policy means,
 **OmniWide Media Limited**.
@@ -104,6 +106,29 @@ Clash makes network connections to provide features you configure or start:
   run, scripts in modules you turn on can make network requests of their own,
   with destinations and content decided by the module's author. Add modules
   only from sources you trust.
+
+## Connections Clash makes on its own {#automatic-connections}
+
+Clash makes the following connections when they are needed, without you starting
+each one. The services are preset in Clash and are not operated by us:
+
+- **Exit IP lookup (iPhone, iPad, and Mac).** Each time the VPN connects, and
+  each time you change the node or the profile, Clash looks up the current exit
+  IP address with its region and network operator, for the External IP card on
+  Home. It does so even when that card is not on Home. Clash asks ip.sb first
+  and, if that gives no result, Cloudflare, ipinfo.io, ipwho.is, ip-api.com,
+  geojs.io, country.is, ipquery.io, and ident.me in turn. These services see the
+  IP address the request leaves from, which may be your proxy's or your own.
+- **Default DNS servers.** When the running configuration names no DNS server,
+  Clash uses the core's defaults, doh.pub (Tencent) and 223.5.5.5 (Alibaba), and
+  finds the addresses of DNS servers themselves through 114.114.114.114,
+  223.5.5.5, 8.8.8.8, and 1.0.0.1. When the system's DNS servers cannot be read,
+  114.114.114.114 and 8.8.8.8 may also be used. These servers receive the domain
+  names being looked up and your IP address.
+- **Automatic latency tests.** With the built-in Default Rules or Lazy Rules,
+  Clash periodically contacts Google's www.gstatic.com through each node to
+  measure latency and choose a node automatically. Automatic policy groups in
+  your own configuration that name no test URL use the same address.
 
 These external services operate under their own terms and privacy policies. We
 do not control them and do not receive the data they process.
