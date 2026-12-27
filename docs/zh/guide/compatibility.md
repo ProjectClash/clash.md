@@ -11,7 +11,7 @@ head:
       href: https://clash.md/guide/compatibility
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash 就行，mihomo 格式和 Base64 节点列表都认。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。"}},{"@type":"Question","name":"服务商提供的配置地址可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"机场给的是 mihomo 格式或 Base64 节点列表，都能直接用。有的机场按 App 名字决定给什么格式，订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"可以继续使用同一台服务器吗？","acceptedAnswer":{"@type":"Answer","text":"能，只要它用的协议 Clash 支持，需要的参数也都对得上。"}},{"@type":"Question","name":"单条 ss:// 链接或 Base64 节点列表怎么用？","acceptedAnswer":{"@type":"Answer","text":"粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的自建节点里。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash 就行，mihomo 格式和 Base64 节点列表都认。小火箭的模块粘贴链接就能导入；自己写的规则和 App 设置，要在 Clash 里重新弄一遍。"}},{"@type":"Question","name":"服务商提供的配置地址可以继续使用吗？","acceptedAnswer":{"@type":"Answer","text":"机场给的是 mihomo 格式或 Base64 节点列表，都能直接用。有的机场按 App 名字决定给什么格式，订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"可以继续使用同一台服务器吗？","acceptedAnswer":{"@type":"Answer","text":"能，只要它用的协议 Clash 支持，需要的参数也都对得上。"}},{"@type":"Question","name":"单条 ss:// 链接或 Base64 节点列表怎么用？","acceptedAnswer":{"@type":"Answer","text":"粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。想加进正在用的配置，就进入代理，点右上角的 ＋ 粘贴链接（Mac 上点 ＋ 后选添加分享链接…）。"}}]}'
 ---
 
 # Clash 与常见代理软件的兼容性
@@ -33,7 +33,7 @@ head:
 ## 能带走什么 {#兼容-分为三层}
 
 - **整份配置**：mihomo 格式的配置文件，直接导入。
-- **订阅链接**：mihomo 格式直接用；只给节点列表（Base64）的也能直接加，默认套用默认规则。
+- **订阅链接**：mihomo 格式、只给节点列表（Base64）的都能直接加，默认用里面的节点配默认规则。mihomo 格式的想用原来的策略组和规则，打开这份配置，在**规则方案**里选**原始配置**；Apple TV 上把**规则**选成**配置自带规则**。
 - **服务器**：用的协议 Clash 支持，就能照样连。
 - **模块**：别家 App 的模块粘贴链接就能装，用不上的部分会列在**已跳过**里。
 
@@ -46,7 +46,7 @@ head:
 | mihomo 配置文件 | 直接导入 |
 | 订阅链接（mihomo 格式或 Base64 节点列表） | 点**添加配置**粘贴进去；加不上时换一下[下载身份](#远程请求如何标识-clash) |
 | 订阅链接的二维码 | 扫码添加 |
-| `ss://`、`vmess://` 这类节点链接，或 Base64 节点列表 | 粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置；想加进已有配置，就粘贴到它的**自建节点**里，一次一条 |
+| `ss://`、`vmess://` 这类节点链接，或 Base64 节点列表 | 粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置；想加进正在用的配置，就进入**代理**，点右上角的 ＋ 粘贴链接（Mac 上点 ＋ 后选**添加分享链接…**） |
 | 小火箭导出的 `.conf` 文件 | 照[这里的步骤](/zh/guide/compatibility/shadowrocket#conf)导入，只导入节点 |
 | 别家 App 的模块链接 | 粘贴到**添加模块** |
 
@@ -61,7 +61,7 @@ head:
 | Surge 模块（`.sgmodule`）、小火箭模块（`.module`） | 规则、重写、本地映射、脚本、HTTPS 解密的主机名（`[MITM]`）、`[Host]` 和面板 | 加节点（`[Proxy]`）、加策略组（`[Proxy Group]`）的部分 |
 | Loon 插件（`.plugin`、`.lpx`） | 规则、复写、脚本和 HTTPS 解密的主机名；`[Argument]` 变成模块的**设置** | `[General]` 里只认一部分 |
 | Stash 覆写（`.stoverride`） | 规则和规则集，`http` 下的 HTTPS 解密、重写和脚本，定时脚本；tiles 变成面板 | 加节点（`proxies`）的部分 |
-| Quantumult X 资源（`.conf`、`.snippet`） | `[rewrite_local]`、`[mitm]`、`[filter_local]`、`[task_local]` 这几段 | `rewrite_remote`、`filter_remote` 指向的远程资源，可以把每个链接单独加成模块 |
+| Quantumult X 资源（`.conf`、`.snippet`） | `[rewrite_local]`、`[mitm]`、`[filter_local]`、`[task_local]` 这几段 | `rewrite_remote`、`filter_remote` 指向的远程资源。`rewrite_remote` 里的链接可以一个个加成模块；`filter_remote` 里的规则列表加不成 |
 
 不管哪种格式，DNS 脚本、规则脚本和换证书的写法都不会生效。跳过了哪几行、为什么，打开模块详情看**已跳过**。
 
@@ -72,14 +72,14 @@ iPhone、iPad 1.0.13 和 Mac 1.0.15 及以后能用模块；Apple TV 不支持�
 Clash 下载订阅时，默认这样报自己的名字（`User-Agent`）：
 
 ```http
-User-Agent: clash.meta/1.19.33 Clash/v1.0.13.152 Darwin/25.0.0 iPhone18,2
+User-Agent: clash.meta/1.19.35 Clash/v1.0.22.272 Darwin/25.0.0 iPhone18,2
 ```
 
-开头的 `clash.meta/1.19.33` 是内核版本，写法和 mihomo 一样，机场据此给 Clash 返回 mihomo 格式的配置。后面依次是客户端的版本号和构建号、系统的 Darwin 版本（不是“iOS 26”这种系统版本号）和设备型号（比如 `iPhone18,2`）。`User-Agent` 里没有你的账户、设备名称和广告标识符。
+开头的 `clash.meta/1.19.35` 是内核版本，写法和 mihomo 一样，机场据此给 Clash 返回 mihomo 格式的配置。后面依次是客户端的版本号和构建号、系统的 Darwin 版本（不是“iOS 26”这种系统版本号）和设备型号（比如 `iPhone18,2`）。`User-Agent` 里没有你的账户、设备名称和广告标识符。
 
 想报别的名字：
 
-- **只改某一份配置**：在这份配置页的 **全局配置 › 下载时的 UA** 里填，这份配置下载时就用它。
+- **只改某一份配置里面的下载**：在这份配置页的 **全局配置 › 下载时的 UA** 里填，下载里面的节点链接、规则集时就用它。订阅链接本身用下面的“下载身份”。
 - **机场只认特定 App**：到 **更多 › 客户端设置 › 下载身份 › 链接兼容性** 换成 FlClash 或 Clash Verge；Apple TV 在 **更多 › User-Agent**。只有 Clash、FlClash、Clash Verge 三个选项，不能自己填。
 
 ## 常见问答
@@ -98,7 +98,7 @@ User-Agent: clash.meta/1.19.33 Clash/v1.0.13.152 Darwin/25.0.0 iPhone18,2
 
 ### 单条 `ss://` 链接或 Base64 节点列表怎么用？
 
-粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。只想往已有配置里加一条，就粘贴到它的**自建节点**里。
+粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），一次贴多条也行，Clash 会自动生成一份配置，默认套用默认规则。不支持的节点会跳过，并提示跳过了几个。想加进正在用的配置，就进入**代理**，点右上角的 ＋ 粘贴链接（Mac 上点 ＋ 后选**添加分享链接…**）。
 
 iPhone、iPad 上点了**用自建节点**，要是先看到一列节点，拉到最下面点**创建节点**，再选**文件**。
 

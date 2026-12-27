@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I reuse my Shadowrocket remote profile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the same subscription URL to Clash. The mihomo format and Base64 node lists both work. Shadowrocket modules install from a pasted link. Rules and settings you made yourself need to be set up again in Clash."}},{"@type":"Question","name":"Can I use the same provider Profile URL?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider serves the mihomo format or a Base64 node list. Some providers decide what to send based on the app''s name. If the URL won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"Can I keep using the same server?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports its protocol and every setting it needs."}},{"@type":"Question","name":"How do I use ss:// links or Base64 node lists?","acceptedAnswer":{"@type":"Answer","text":"Paste them into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source), as many as you like, and Clash creates a profile from them with Default Rules. Nodes it can''t use are skipped, and Clash tells you how many. To add one node to an existing profile, paste it into that profile''s Custom Nodes."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I reuse my Shadowrocket remote profile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the same subscription URL to Clash. The mihomo format and Base64 node lists both work. Shadowrocket modules install from a pasted link. Rules and settings you made yourself need to be set up again in Clash."}},{"@type":"Question","name":"Can I use the same provider Profile URL?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider serves the mihomo format or a Base64 node list. Some providers decide what to send based on the app''s name. If the URL won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"Can I keep using the same server?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as Clash supports its protocol and every setting it needs."}},{"@type":"Question","name":"How do I use ss:// links or Base64 node lists?","acceptedAnswer":{"@type":"Answer","text":"Paste them into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source), as many as you like, and Clash creates a profile from them with Default Rules. Nodes it can''t use are skipped, and Clash tells you how many. To add one node to the profile you''re using, go to Proxies, tap + in the top-right corner, and paste the link (on Mac, click + and choose Add from a Share Link…)."}}]}'
 ---
 
 # Clash compatibility with popular proxy apps
@@ -33,8 +33,10 @@ head:
 ## What you can bring with you {#three-kinds-of-compatibility}
 
 - **Your whole configuration**, if it's a mihomo-format file. Import it as is.
-- **Your subscription URL**. The mihomo format works as is. One that only serves a
-  node list (Base64) works too, with Default Rules.
+- **Your subscription URL**, in the mihomo format or as a node list (Base64).
+  Clash uses its nodes with Default Rules. To use the policy groups and rules in
+  a mihomo-format one, open the profile and choose **Original Configuration**
+  under **Rule Scheme**. On Apple TV, set **Rules** to **Profile's own rules**.
 - **Your servers**, if Clash supports their protocol.
 - **Your modules** from other apps. Paste the link; anything Clash can't use is
   listed under **Skipped**.
@@ -49,7 +51,7 @@ again with Clash's own rules and settings.
 | A mihomo configuration file | Import it directly |
 | A subscription URL (mihomo format or a Base64 node list) | Paste it into **Add Profile**. If it won't add, change your [Download Identity](#how-remote-requests-identify-clash) |
 | A QR code for a subscription URL | Scan it |
-| Node links such as `ss://` or `vmess://`, or a Base64 node list | Paste them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. To add one to an existing profile, paste it into that profile's **Custom Nodes**, one at a time |
+| Node links such as `ss://` or `vmess://`, or a Base64 node list | Paste them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. To add one to the profile you're using, go to **Proxies**, tap + in the top-right corner, and paste the link (on Mac, click + and choose **Add from a Share Link…**) |
 | A `.conf` exported from Shadowrocket | Follow [these steps](/guide/compatibility/shadowrocket#conf). Only the nodes come in |
 | A module link from another app | Paste it into **Add Module** |
 
@@ -66,7 +68,7 @@ looks at what's in the file first, so an unusual file extension is usually fine.
 | Surge modules (`.sgmodule`), Shadowrocket modules (`.module`) | Rules, rewrites, local mappings, scripts, hostnames for HTTPS decryption (`[MITM]`), `[Host]`, and panels | Anything that adds nodes (`[Proxy]`) or policy groups (`[Proxy Group]`) |
 | Loon plugins (`.plugin`, `.lpx`) | Rules, rewrites, scripts, and hostnames for HTTPS decryption; `[Argument]` becomes the module's **Settings** | Part of `[General]`: only some keys are read |
 | Stash overrides (`.stoverride`) | Rules and rule providers; HTTPS decryption, rewrites, and scripts under `http`; scheduled scripts; tiles become panels | Anything that adds nodes (`proxies`) |
-| Quantumult X resources (`.conf`, `.snippet`) | The `[rewrite_local]`, `[mitm]`, `[filter_local]`, and `[task_local]` sections | Remote resources named by `rewrite_remote` or `filter_remote`. Add each of those links as its own module |
+| Quantumult X resources (`.conf`, `.snippet`) | The `[rewrite_local]`, `[mitm]`, `[filter_local]`, and `[task_local]` sections | Remote resources named by `rewrite_remote` or `filter_remote`. Add each `rewrite_remote` link as its own module; rule lists from `filter_remote` can't be added |
 
 In every format, DNS scripts, rule scripts, and lines that swap in a different
 certificate don't take effect. To see which lines were skipped and why, open the
@@ -81,10 +83,10 @@ When Clash downloads a subscription, it introduces itself with a `User-Agent`
 like this by default:
 
 ```http
-User-Agent: clash.meta/1.19.33 Clash/v1.0.13.152 Darwin/25.0.0 iPhone18,2
+User-Agent: clash.meta/1.19.35 Clash/v1.0.22.272 Darwin/25.0.0 iPhone18,2
 ```
 
-`clash.meta/1.19.33` is the core version. It's written the same way as mihomo's,
+`clash.meta/1.19.35` is the core version. It's written the same way as mihomo's,
 so services send Clash a mihomo-format configuration. After that come the client
 version and build number, the system's Darwin version (not a version like
 "iOS 26"), and the device model, such as `iPhone18,2`. The `User-Agent` carries
@@ -92,8 +94,10 @@ no account, device name, or advertising identifier.
 
 To send something else:
 
-- **For one configuration**: fill in **General Configuration › Download
-  User-Agent** on that configuration's page. Its downloads use what you enter.
+- **For what one configuration downloads**: fill in **General Configuration ›
+  Download User-Agent** on that configuration's page. Clash uses it to download
+  the node links and rule sets inside. The subscription URL itself uses
+  Download Identity, below.
 - **For services that only accept certain apps**: go to **More ›
   Client Settings › Download Identity › Profile URL Compatibility** and pick
   FlClash or Clash Verge. On Apple TV, it's **More › User-Agent**. There are
@@ -124,8 +128,9 @@ Yes, as long as Clash supports its protocol and every setting it needs.
 
 Paste them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**), as many as you like, and Clash
 creates a profile from them with Default Rules. Nodes it can't use are skipped,
-and Clash tells you how many. To add one node to an existing profile, paste it
-into that profile's **Custom Nodes**.
+and Clash tells you how many. To add one node to
+the profile you're using, go to **Proxies**, tap + in the top-right corner, and paste
+the link (on Mac, click + and choose **Add from a Share Link…**).
 
 On iPhone and iPad, if **Use Custom Nodes** shows a list of nodes first, scroll
 to the bottom, tap **Create Nodes**, then choose **File**.
