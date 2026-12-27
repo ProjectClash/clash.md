@@ -623,22 +623,22 @@
       "platforms": {
         "ios": "limited",
         "macos": "limited",
-        "tvos": "limited"
+        "tvos": "unsupported"
       },
-      "zh": "运行时固定关闭；资源准备由 Clash 管理。",
-      "en": "Always off at runtime; Clash manages resource preparation."
+      "zh": "iPhone、iPad 与 Mac 上写 true，Clash 就按 geo-update-interval 自动更新；不写就不自动更新。Apple TV 用 App 自带的。",
+      "en": "On iPhone, iPad, and Mac, true makes Clash update every geo-update-interval hours; leave it out and nothing updates automatically. Apple TV uses the data that comes with the app."
     },
     {
       "path": "geo-update-interval",
       "type": "int",
       "category": "general",
       "platforms": {
-        "ios": "unsupported",
-        "macos": "unsupported",
+        "ios": "limited",
+        "macos": "limited",
         "tvos": "unsupported"
       },
-      "zh": "自动更新已关闭，填写此间隔不会启用定时更新。",
-      "en": "Automatic updates are off; this interval does not enable scheduled updates."
+      "zh": "自动更新的间隔，单位小时，默认 24；geo-auto-update 写 true 才用得上。Apple TV 不用这一项。",
+      "en": "Hours between automatic updates, 24 by default; used only when geo-auto-update is true. Apple TV does not use it."
     },
     {
       "path": "geodata-loader",
@@ -683,10 +683,10 @@
       "platforms": {
         "ios": "limited",
         "macos": "limited",
-        "tvos": "limited"
+        "tvos": "unsupported"
       },
-      "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "zh": "iPhone、iPad 与 Mac 上，Clash 更新时从这个地址下载；不写就用默认地址。Apple TV 用 App 自带的。",
+      "en": "On iPhone, iPad, and Mac, Clash downloads updates from this address, or from the default one when omitted. Apple TV uses the data that comes with the app."
     },
     {
       "path": "geox-url.geoip",
@@ -695,10 +695,10 @@
       "platforms": {
         "ios": "limited",
         "macos": "limited",
-        "tvos": "limited"
+        "tvos": "unsupported"
       },
-      "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "zh": "iPhone、iPad 与 Mac 上，Clash 更新时从这个地址下载；不写就用默认地址。Apple TV 用 App 自带的。",
+      "en": "On iPhone, iPad, and Mac, Clash downloads updates from this address, or from the default one when omitted. Apple TV uses the data that comes with the app."
     },
     {
       "path": "geox-url.geosite",
@@ -707,10 +707,10 @@
       "platforms": {
         "ios": "limited",
         "macos": "limited",
-        "tvos": "limited"
+        "tvos": "unsupported"
       },
-      "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "zh": "iPhone、iPad 与 Mac 上，Clash 更新时从这个地址下载；不写就用默认地址。Apple TV 用 App 自带的。",
+      "en": "On iPhone, iPad, and Mac, Clash downloads updates from this address, or from the default one when omitted. Apple TV uses the data that comes with the app."
     },
     {
       "path": "geox-url.mmdb",
@@ -719,10 +719,10 @@
       "platforms": {
         "ios": "limited",
         "macos": "limited",
-        "tvos": "limited"
+        "tvos": "unsupported"
       },
-      "zh": "不会让隧道按此地址自动下载；请通过 Clash 的资源管理准备所需数据。",
-      "en": "Does not trigger automatic downloads in the tunnel; prepare data through Clash resource management."
+      "zh": "iPhone、iPad 与 Mac 上，Clash 更新时从这个地址下载；不写就用默认地址。Apple TV 用 App 自带的。",
+      "en": "On iPhone, iPad, and Mac, Clash downloads updates from this address, or from the default one when omitted. Apple TV uses the data that comes with the app."
     },
     {
       "path": "global-client-fingerprint",

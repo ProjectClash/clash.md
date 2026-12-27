@@ -37,7 +37,7 @@ profile:
 - **IPv6**：iPhone、iPad 与 Mac 上已经没有「IP 栈」设置，以前存过的选择也不再生效，`ipv6` 和 `dns.ipv6` 按配置原样运行；Apple TV 仍有「IP 栈」页，还会受它影响。`dns.ipv6` 不写时默认是 false，默认不给应用返回 IPv6 地址。隧道是否接管 IPv6 见 [TUN](./inbound#配置-ipv6-时要区分什么)。
 - **延迟测试**：`unified-delay` 未填写时默认开启，明确写 `false` 可以关闭。
 - **进程分流**：macOS 支持查询进程名、路径和 UID；iOS/tvOS 请使用目标域名、IP、端口或网络类型规则。详见[规则说明](/zh/guide/config/rules)。
-- **geodata**：资源由 Clash 管理，`geo-auto-update` 固定关闭，`geo-update-interval` 不会启用自动更新。iOS/tvOS 使用预编译资源，部分加载器和匹配器选项不会按 YAML 原样使用。
+- **geodata**：iPhone、iPad 与 Mac 上写 `geo-auto-update: true`，Clash 就按 `geo-update-interval`（小时，默认 24）从 `geox-url` 更新；不写就不自动更新。Apple TV 用 App 自带的。iOS/tvOS 使用预编译资源，部分加载器和匹配器选项不会按 YAML 原样使用。
 - **指纹**：旧的 `global-client-fingerprint` 不再产生全局效果，请在支持的节点协议中使用 `client-fingerprint`。
 
 日常连接无需配置外部控制器和控制面板；需要时请阅读[访问保护说明](/zh/guide/config/security)。

@@ -889,7 +889,7 @@
         "note": "field-audited"
       },
       "tvos": {
-        "status": "limited",
+        "status": "unsupported",
         "note": "field-audited"
       }
     },
@@ -898,11 +898,11 @@
       "type": "int",
       "category": "general",
       "ios": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "field-audited"
       },
       "macos": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "field-audited"
       },
       "tvos": {
@@ -974,7 +974,7 @@
         "note": "field-audited"
       },
       "tvos": {
-        "status": "limited",
+        "status": "unsupported",
         "note": "field-audited"
       }
     },
@@ -991,7 +991,7 @@
         "note": "field-audited"
       },
       "tvos": {
-        "status": "limited",
+        "status": "unsupported",
         "note": "field-audited"
       }
     },
@@ -1008,7 +1008,7 @@
         "note": "field-audited"
       },
       "tvos": {
-        "status": "limited",
+        "status": "unsupported",
         "note": "field-audited"
       }
     },
@@ -1025,7 +1025,7 @@
         "note": "field-audited"
       },
       "tvos": {
-        "status": "limited",
+        "status": "unsupported",
         "note": "field-audited"
       }
     },

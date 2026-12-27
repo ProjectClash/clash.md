@@ -37,7 +37,7 @@ profile:
 - **IPv6**：iPhone、iPad、Macには「IPスタック」の設定がなくなり、以前保存した選択も適用されません。`ipv6`と`dns.ipv6`は書いたとおりに動作します。Apple TVには「IPスタック」のページが残っており、その設定も適用されます。`dns.ipv6`の既定値はfalseなので、既定ではアプリにIPv6アドレスは返りません。トンネルがIPv6を引き受けるかどうかは[TUN](./inbound#which-ipv6-settings-are-separate)をご覧ください。
 - **レイテンシのテスト**：`unified-delay`は省略すると有効です。`false`と明記すると無効になります。
 - **プロセスによる振り分け**：macOSではプロセスの名前、パス、UIDを調べられます。iOS／tvOSでは、宛先のドメイン、IP、ポート、またはネットワークの種類を使ってください。[ルーティングルール](/ja/guide/config/rules)をご覧ください。
-- **ジオデータ**：リソースはClashが管理します。`geo-auto-update`は常にオフで、`geo-update-interval`を書いても定期更新は有効になりません。iOS／tvOSではコンパイル済みのリソースを使うため、ローダーや照合方式の一部は書いたとおりには適用されません。
+- **ジオデータ**：iPhone、iPad、Macで`geo-auto-update: true`と書くと、Clashが`geo-update-interval`（時間単位、既定は24）ごとに`geox-url`から更新します。書かなければ、自動更新はしません。Apple TVはアプリに付属のデータを使います。iOS／tvOSではコンパイル済みのリソースを使うため、ローダーや照合方式の一部は書いたとおりには適用されません。
 - **フィンガープリント**：以前からある`global-client-fingerprint`は、全体に対する効果がありません。対応するアウトバウンドプロトコルで`client-fingerprint`を使ってください。
 
 外部コントローラとダッシュボードは上級者向けの設定で、通常の接続には必要ありません。使う前に[アクセス保護の説明](/ja/guide/config/security)をお読みください。

@@ -37,7 +37,7 @@ See [Inbound](./inbounds) for ports, [DNS](./dns) for `hosts`, and [Security](./
 - **IPv6:** iPhone, iPad, and Mac no longer have IP Stack settings, and choices saved earlier no longer apply, so `ipv6` and `dns.ipv6` run as written; Apple TV still has its IP Stack page, which also applies there. `dns.ipv6` defaults to false, so by default apps get no IPv6 addresses. For whether the tunnel captures IPv6, see [TUN](./inbound#which-ipv6-settings-are-separate).
 - **Delay testing:** `unified-delay` defaults to enabled when omitted; an explicit `false` disables it.
 - **Process routing:** macOS can query process name, path, and UID. On iOS/tvOS, use destination domains, IPs, ports, or network types. See [routing rules](/guide/config/rules).
-- **Geodata:** Clash manages resources. `geo-auto-update` stays off, and `geo-update-interval` does not enable scheduled updates. iOS/tvOS use precompiled resources, so some loader and matcher choices do not apply as written.
+- **Geodata:** on iPhone, iPad, and Mac, set `geo-auto-update: true` and Clash updates from `geox-url` every `geo-update-interval` hours (24 by default); leave it out and nothing updates automatically. Apple TV uses the data that comes with the app. iOS/tvOS use precompiled resources, so some loader and matcher choices do not apply as written.
 - **Fingerprints:** legacy `global-client-fingerprint` has no global effect; use `client-fingerprint` on supported outbound protocols.
 
 External controllers and dashboards are advanced settings, not required for normal
