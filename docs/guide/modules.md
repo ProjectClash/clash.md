@@ -55,7 +55,7 @@ every configuration gets it.
 ## Open Modules
 
 - iPhone: tap **Profiles** at the bottom, then **Modules** below your Profiles.
-  Home has a **Modules** row, too.
+  To have a row on Home too, add **Modules** in **Customize Home**.
 - iPad: open **Profiles** from the sidebar, then tap **Modules** below your
   Profiles.
 - Mac: open **Profiles** from the sidebar, then click the **Modules** row below
@@ -144,10 +144,14 @@ Tap a module's ⓘ. From top to bottom:
 - **Settings**: the module's parameters as switches, menus, or fields. Changes
   apply right away. A field you haven't changed shows its default in gray.
   Once you change it, "Default · …" with the original value appears under it,
-  and **Reset** puts the module's own value back.
+  and **Reset** puts all of this module's settings back to their original
+  values.
 - **Content sections**: Sites, Rules, Rewrites, General, Scripts, Other Scripts,
   and Skipped.
 - **Delete Module**. A module you created yourself also has **Edit**.
+
+On Mac, press Return to save a new name; **Delete Module…** is at the bottom of
+the window.
 
 ## Scripts
 
@@ -171,8 +175,9 @@ screen to hunt for. To run one right now while Clash is connected: on iPhone
 and iPad, swipe left on its row or touch and hold it; on Mac, click **Run Now**
 under it. Tap a script row (**Show Script…** on Mac) to read the script.
 
-Script notifications are regular system notifications. Tap one to copy its
-text; if it carries a link, the link opens too. Clash asks for notification
+Script notifications are regular system notifications. Tap one to see
+its full text, which you can copy; if it carries a link, the link opens instead.
+If the script asks to copy something, tapping copies it. Clash asks for notification
 permission only when you first add or turn on a module that sends them.
 
 ## HTTPS decryption
@@ -184,8 +189,10 @@ gets decrypted only when all three of these are true:
 2. the **HTTPS Decryption** switch at the top of Modules is on;
 3. **Certificate** shows **Ready**.
 
-**HTTPS Decryption** starts out off. Once you install and trust the
-certificate, it turns itself on. If you turn it off yourself, it stays off.
+**HTTPS Decryption** starts out off. On iPhone and iPad, if a module you've
+turned on needs decryption, it turns itself on once you install and trust the
+certificate. On Mac, turn it on yourself first. If you turn it off yourself, it
+stays off.
 The certificate goes from **Not Created** to **Not Installed**, **Not
 Trusted**, and finally **Ready**, which means you're all set.
 
@@ -201,7 +208,7 @@ the Modules page shows **Install Certificate**:
 
 ### Install the certificate on Mac
 
-On Modules, click **Certificate** › **Install Certificate** and enter your Mac
+On Modules, turn on **HTTPS Decryption**, then click **Certificate** › **Install Certificate** and enter your Mac
 password when asked. That installs the certificate and trusts it. If it
 doesn't work, follow the on-screen steps to set it to Always Trust in Keychain
 Access. Closed the password prompt by mistake? Just click again.
@@ -225,8 +232,9 @@ hostname = %APPEND% example.com
 ### Before the certificate is ready
 
 Only the parts that need decryption wait. Their section is marked **Needs
-HTTPS Decryption** or **Certificate Needed**, with a count such as "N entries ·
-in use once HTTPS Decryption is ready". The rest of the module works as usual,
+HTTPS Decryption** or **Certificate Needed**, with a count: "N entries · in use
+once HTTPS Decryption is on" while the switch is off, or "… is ready" while the
+certificate isn't ready. The rest of the module works as usual,
 including ordinary rules, general settings, and scheduled, network-change, and
 panel scripts.
 
@@ -275,7 +283,7 @@ written).
 
 | Section | Each line | Needs HTTPS decryption |
 | --- | --- | --- |
-| `[Rule]` | A rule, written as in a configuration's `rules`. The policy is `DIRECT`, `REJECT`, or a policy group name in the current configuration | No, except `URL-REGEX` and `USER-AGENT` rules on HTTPS sites |
+| `[Rule]` | A rule, written as in a configuration's `rules`. The policy is `DIRECT`, `REJECT`, or a policy group name in the current configuration. `URL-REGEX` and `USER-AGENT` rules can only reject; a policy group name there doesn't change the route | No, except `URL-REGEX` and `USER-AGENT` rules on HTTPS sites |
 | `[URL Rewrite]` | `regex new-address 302` (or `307`) redirects the request; `regex - reject` rejects it | For HTTPS sites |
 | `[Header Rewrite]` | `http-request regex header-add name value` adds a request header; there are also `header-del`, `header-replace`, and `header-replace-regex`. Start with `http-response` to change response headers | For HTTPS sites |
 | `[Body Rewrite]` | `http-response regex find-regex replacement`, with more pairs on the same line if you like; start with `http-request` for request bodies. `http-response-jq regex 'jq expression'` changes JSON with jq | For HTTPS sites |
