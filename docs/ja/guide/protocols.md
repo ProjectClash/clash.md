@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/protocols
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clashはどのプロキシプロトコルに対応していますか？","acceptedAnswer":{"@type":"Answer","text":"Clashは25種類のプロキシ・ネットワークプロトコルと、DIRECT、DNS、REJECT、REMATCHの4つの内蔵アウトバウンドに対応しています。EasyTierが使えるのはMacだけです。iPhone、iPad、Apple TVでは、EasyTierのノードは構成に残りますが、そのノードに通信は流れません。"}},{"@type":"Question","name":"ss://などの共有リンクは、Clashでどう使いますか？","acceptedAnswer":{"@type":"Answer","text":"iPhone、iPad、Macでは、共有リンクまたはBase64のノードリストを、「プロファイルを追加」（＋）› カスタムノードを使う › ファイル › YAMLのテキストを貼り付け（Macでは2番目が「ソースを追加」）に貼り付けると、プロファイルが作成されます。ノードエディタでノードを手動入力することもできます。"}},{"@type":"Question","name":"ほかのアプリの構成を移すには、どうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"いちばん確実なのは、mihomo形式のYAMLを返すプロファイルURLを使う方法です。sing-boxの構成は、全体を貼り付ければノードを読み込めます。SurgeやQuantumult Xのノードは、プロトコルの設定を見ながらClashに入力し直せます。"}},{"@type":"Question","name":"Clashを使い始めるには、何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ご自身で選んだ信頼できるmihomoの構成、またはHTTPSのプロファイルURLを用意して、Clashに追加してください。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clashはどのプロキシプロトコルに対応していますか？","acceptedAnswer":{"@type":"Answer","text":"Clashは25種類のプロキシ・ネットワークプロトコルと、DIRECT、DNS、REJECT、REMATCHの4つの内蔵アウトバウンドに対応しています。EasyTierが使えるのはMacだけです。iPhone、iPad、Apple TVでは、EasyTierのノードは構成に残りますが、そのノードに通信は流れません。"}},{"@type":"Question","name":"ss://などの共有リンクは、Clashでどう使いますか？","acceptedAnswer":{"@type":"Answer","text":"iPhone、iPad、Macでは、共有リンクまたはBase64のノードリストを、「プロファイルを追加」（＋）› カスタムノードを使う › ファイル › YAMLのテキストを貼り付け（Macでは2番目が「ソースを追加」）に貼り付けると、プロファイルが作成されます。iPhoneとiPadで先にノードの一覧が表示された場合は、いちばん下までスクロールしてノードを作成をタップし、ファイルを選びます。ノードエディタでノードを手動入力することもできます。"}},{"@type":"Question","name":"ほかのアプリの構成を移すには、どうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"いちばん確実なのは、mihomo形式のYAMLを返すプロファイルURLを使う方法です。sing-boxの構成は、全体を貼り付ければノードを読み込めます。SurgeやQuantumult Xのノードは、プロトコルの設定を見ながらClashに入力し直せます。"}},{"@type":"Question","name":"Clashを使い始めるには、何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ご自身で選んだ信頼できるmihomoの構成、またはHTTPSのプロファイルURLを用意して、Clashに追加してください。"}}]}'
 ---
 
 # Clashが対応するプロキシプロトコル {#supported-proxy-protocols-in-clash}
@@ -33,10 +33,10 @@ Clashは**25種類のプロキシ・ネットワークプロトコル**に対応
 有効なmihomo形式のYAMLを返すHTTPSのプロファイルURLは、どのプラットフォームでも使えます。そのほかの方法は、デバイスによって異なります。
 
 - iPhoneとiPad：YAMLファイル、共有シート、クリップボード、プロファイルURLの入ったQRコード、ノードエディタ
-- Mac：YAMLファイル、クリップボード、ノードエディタ
-- Apple TV：プロファイルURL（ノードも一緒に追加されます）
+- Mac：YAMLファイル、クリップボード、プロファイルURLの入ったQRコード、ノードエディタ
+- Apple TV：プロファイルURL（ノードも一緒に追加されます）、またはiPhone、iPad、MacのプロファイルをiCloudから復元
 
-`ss://`、`vmess://`、`naive+https://`などの共有リンクやBase64のノードリストがあれば、iPhone、iPad、Macで**プロファイルを追加（＋）› カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けると、プロファイルが作成されます。サーバ、ポート、認証情報、プロトコルの設定を、ノードエディタに入力することもできます。
+`ss://`、`vmess://`、`naive+https://`などの共有リンクやBase64のノードリストがあれば、iPhone、iPad、Macで**プロファイルを追加（＋）› カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けると、プロファイルが作成されます。iPhoneとiPadで先にノードの一覧が表示された場合は、いちばん下までスクロールして**ノードを作成**をタップし、**ファイル**を選びます。サーバ、ポート、認証情報、プロトコルの設定を、ノードエディタに入力することもできます。
 
 ## ほかのアプリからノードを移す {#move-nodes-from-another-app}
 
@@ -59,7 +59,7 @@ Clashの構成はmihomo形式のYAMLです。sing-box（JSON）、Surge、Quantu
 
 ### ClashはShadowsocksRに対応していますか？ {#does-clash-support-shadowsocksr}
 
-はい。mihomo形式のYAML、またはそのYAMLを返すプロファイルURLで追加できます。`ssr://`リンクの設定をノードエディタに入力して追加することもできます。
+はい。`ssr://`リンクを貼り付けるだけで追加できます。mihomo形式のYAML、そのYAMLを返すプロファイルURL、ノードエディタへの入力でも追加できます。
 
 ### ClashはWireGuard、OpenVPN、Tailscaleに対応していますか？ {#does-clash-support-wireguard-openvpn-and-tailscale}
 

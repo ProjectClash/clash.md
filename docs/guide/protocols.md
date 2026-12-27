@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/protocols
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which proxy protocols does Clash support?","acceptedAnswer":{"@type":"Answer","text":"Clash supports 25 proxy and networking protocols, plus four built-in outbounds: DIRECT, DNS, REJECT, and REMATCH. EasyTier works on Mac only; iPhone, iPad, and Apple TV keep EasyTier nodes in your configuration but won''t send traffic through them."}},{"@type":"Question","name":"How do I use ss:// and other share links with Clash?","acceptedAnswer":{"@type":"Answer","text":"On iPhone, iPad, and Mac, paste share links or a Base64 node list into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source) and Clash creates a profile from them. You can also enter a node by hand in the node editor."}},{"@type":"Question","name":"How do I move a configuration from another app?","acceptedAnswer":{"@type":"Answer","text":"Your best bet is a Profile URL that serves mihomo YAML. You can paste in a whole sing-box configuration to import its nodes. Nodes from Surge or Quantumult X can be re-entered in Clash using their protocol settings."}},{"@type":"Question","name":"What do I need to start using Clash?","acceptedAnswer":{"@type":"Answer","text":"Bring a mihomo configuration or HTTPS Profile URL that you choose and trust, then add it to Clash."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which proxy protocols does Clash support?","acceptedAnswer":{"@type":"Answer","text":"Clash supports 25 proxy and networking protocols, plus four built-in outbounds: DIRECT, DNS, REJECT, and REMATCH. EasyTier works on Mac only; iPhone, iPad, and Apple TV keep EasyTier nodes in your configuration but won''t send traffic through them."}},{"@type":"Question","name":"How do I use ss:// and other share links with Clash?","acceptedAnswer":{"@type":"Answer","text":"On iPhone, iPad, and Mac, paste share links or a Base64 node list into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source) and Clash creates a profile from them. On iPhone and iPad, if you see a list of nodes first, scroll to the bottom, tap Create Nodes, then choose File. You can also enter a node by hand in the node editor."}},{"@type":"Question","name":"How do I move a configuration from another app?","acceptedAnswer":{"@type":"Answer","text":"Your best bet is a Profile URL that serves mihomo YAML. You can paste in a whole sing-box configuration to import its nodes. Nodes from Surge or Quantumult X can be re-entered in Clash using their protocol settings."}},{"@type":"Question","name":"What do I need to start using Clash?","acceptedAnswer":{"@type":"Answer","text":"Bring a mihomo configuration or HTTPS Profile URL that you choose and trust, then add it to Clash."}}]}'
 ---
 
 # Supported proxy protocols in Clash
@@ -41,14 +41,17 @@ Beyond that, it depends on the device:
 
 - iPhone and iPad: YAML files, the share sheet, the clipboard, QR codes
   containing a Profile URL, and the node editor;
-- Mac: YAML files, the clipboard, and the node editor;
-- Apple TV: Profile URLs, which bring their nodes along.
+- Mac: YAML files, the clipboard, QR codes containing a Profile URL, and the node
+  editor;
+- Apple TV: Profile URLs, which bring their nodes along, or profiles from your
+  iPhone, iPad, or Mac restored from iCloud.
 
 Got share links like `ss://`, `vmess://`, or `naive+https://`, or a Base64 list
 of nodes? On iPhone, iPad, and Mac, paste them into
 **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the
-second step is **Add Source**) to create a profile. You can also type the
-server, port, credentials, and protocol settings into the node editor.
+second step is **Add Source**) to create a profile. On iPhone and iPad, if you
+see a list of nodes first, scroll to the bottom, tap **Create Nodes**, then
+choose **File**. You can also type the server, port, credentials, and protocol settings into the node editor.
 
 ## Move nodes from another app
 
@@ -78,8 +81,8 @@ follow the [EasyTier guide](/guide/config/outbound/easytier).
 
 ### Does Clash support ShadowsocksR?
 
-Yes. Add it through mihomo YAML, a Profile URL that serves mihomo YAML, or by
-typing the settings from an `ssr://` link into the node editor.
+Yes. Paste an `ssr://` link, or add it through mihomo YAML or a Profile URL that
+serves mihomo YAML. You can also type the settings into the node editor.
 
 ### Does Clash support WireGuard, OpenVPN and Tailscale?
 
