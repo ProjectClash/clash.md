@@ -34,6 +34,9 @@ Keychain, and if you use iCloud Keychain, they sync to your other devices too. *
 stored with it. Profiles are saved in the app's private
 storage, protected by Apple's built-in data protection.
 
+On iPhone and iPad, Clash reads the name of the Wi-Fi network you're on, only to
+match the rules and settings you wrote. It stays on your device.
+
 The certificate for HTTPS decryption is created on your device, and its
 private key stays there: in the app's private storage on iPhone and iPad, and
 in the Keychain on Mac. Decryption happens only on your device, inside Clash's

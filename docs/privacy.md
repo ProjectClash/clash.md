@@ -76,6 +76,11 @@ recipients selected by us.
   they also sync to your other devices through it. **Profile Port** uses the
   username and password written in your profile, which are stored with the
   profile.
+- **Wi-Fi network name**: on iPhone and iPad, Clash reads the name and access
+  point address (BSSID) of the Wi-Fi network you are on, solely to match the
+  rules, DNS servers, and **Mode by Network** settings you have set. They stay on
+  the device and are never uploaded. When the log level is debug, they are also
+  written to the logs on your device.
 - **Connection and request activity** is bounded operational information shown
   in the app. Live and recent connection data is held locally and is not
   uploaded by Clash. Clash does not record the contents of your traffic. With
