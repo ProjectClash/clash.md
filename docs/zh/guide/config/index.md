@@ -25,7 +25,7 @@ head:
 
 ## 最近更新
 
-- **出口 IP 按线路显示**：iPhone、iPad 与 Mac 1.0.19 起，连接后在 Rule 模式下点首页的
+- **出口 IP 按线路显示**：iPhone、iPad 与 Mac 1.0.19 起，连接后在规则模式下点首页的
   “出口 IP”卡片，可以看到每条线路实际从哪个 IP 出去，以及所在的地区和运营商。详见
   [iPhone 与 iPad](/zh/guide/ios#确认设置已经生效)、[Mac](/zh/guide/macos#确认设置已经生效)
   指南的“确认设置已经生效”。
