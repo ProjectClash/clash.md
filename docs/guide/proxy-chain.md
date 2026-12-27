@@ -25,10 +25,12 @@ Clash 1.0.19 or later on iPhone, iPad, or Mac. You can't create a proxy chain on
 
 ## Add your exit node first
 
+Does the profile you're using run as **Original**? Imported configuration files usually do. Skip these steps and go to [If your profile runs as Original](#if-your-profile-runs-as-original).
+
 If your provider's subscription is already in Clash, you have your entry node. Add the exit node (your residential IP) yourself:
 
 1. Go to **Proxies** and tap + in the top-right corner.
-2. If you have a link such as `socks5://` or `vless://`, paste it. If you only have an address, port, username, and password, tap **Manual** and fill them in.
+2. If you have a link such as `socks5://` or `vless://`, paste it. If you only have an address, port, username, and password, tap **New Node** and fill them in. On Mac, click + and choose **Add from a Share Link…** or **New Node…**.
 
 ## Three steps
 
@@ -47,7 +49,7 @@ On Mac, click + in the top-right corner of **Proxies** and choose **New Proxy Ch
 
 ### 2. Pick both ends
 
-For **Entry Node**, pick your provider's node. For **Exit Node**, pick your residential IP. Tap **Done**.
+For **Entry Node**, pick your provider's node. For **Exit Node**, pick your residential IP. Tap **Done** (on Mac, **Add**).
 You can leave the name blank. Clash names the chain "entry → exit" for you.
 
 If Clash asks whether to add the nodes from another source too, tap **Add**.
@@ -80,7 +82,7 @@ Once you're connected, check **External IP** on Home. If it shows your residenti
   <span>External IP now shows your residential IP</span>
 </figure>
 
-The chain keeps working when your provider's subscription updates. No need to set it up again.
+When your provider's subscription updates, the chain keeps working as long as the entry node's name stays the same. If the node is renamed or removed, Clash tells you; just pick another one.
 
 ## Choosing the nodes
 
@@ -95,14 +97,16 @@ If an old profile still has a `relay` group, Clash asks you to sort it out under
 
 ## If your profile runs as Original
 
-When a subscription runs as **Original**, you can also set a dialer proxy on a node directly:
+When a profile runs as **Original**, set a dialer proxy on the exit node directly.
+
+Haven't added the exit node yet? Go to **Proxies**, tap +, choose **New Node**, and fill it in. On Mac, click + and choose **New Node…**, then click **New Node** on the page that opens.
 
 1. Tap **Profiles** at the bottom, then tap ⓘ next to the profile.
 2. Tap **Proxies**, then the node.
 3. Under **Routing**, tap **Dialer Proxy**, pick a node or group, and tap **Save**.
 
 On iPad, open **Profiles** in the sidebar. On Mac, click **Profiles** in the sidebar, click the profile name, then open **Proxies**.
-After you change it, the profile stops updating with its subscription.
+If the profile came from a subscription, it stops updating after you change it.
 
 ## In YAML
 
