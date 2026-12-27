@@ -45,8 +45,9 @@ See the [complete protocol list](/guide/protocols).
 2. Have a sing-box JSON configuration? Import its nodes [as shown below](#json).
 3. Only have single share links such as `ss://`, `vless://`, or `trojan://`?
    Paste them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. To add one to
-   an existing profile, paste it into that profile's **Custom Nodes**, one at a
-   time, or add the node by hand in the node editor.
+   the profile you're using, go to **Proxies**, tap + in the top-right corner, and paste
+   the link (on Mac, click + and choose **Add from a Share Link…**). You can also add the node by hand in
+   the node editor.
 4. Set up again in Clash any routing and DNS rules that only lived in your
    sing-box configuration.
 
@@ -57,7 +58,8 @@ See the [complete protocol list](/guide/protocols).
    file with comments won't import.
 2. Paste it into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text**
    (on Mac, the second step is **Add Source**) to create a profile. You can also
-   choose the file on the same page.
+   choose the file on the same page. On iPhone and iPad, if you see a list of
+   nodes first, scroll to the bottom, tap **Create Nodes**, then choose **File**.
 
 On versions before 1.0.22 (269) on iPhone and iPad, or 1.0.22 (222) on Mac, keep
 only the `outbounds` part first, wrapped in braces: `{ "outbounds": [ … ] }`.
