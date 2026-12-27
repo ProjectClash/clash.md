@@ -93,7 +93,7 @@ iPhone、iPad、Macのどれでも同じです。Apple TVはリンクからの�
 
 それより前のバージョンは`rules`を無視しますが、サブスクリプションは読み込まれます。
 
-App Store版はまだ`hako://`に対応していません。更新されるまでは`clash://install-config`のボタンも残し、2つを並べて置いてください。App Store版の更新後は、`hako://`だけで十分です。
+App Store版は1.0.21から`hako://`に対応しています。ボタンは`hako://`の1つだけで十分です。
 
 ## clash://との違い {#how-it-differs-from-clash}
 

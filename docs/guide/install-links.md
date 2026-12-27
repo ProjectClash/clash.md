@@ -104,9 +104,8 @@ as a QR code. The rules from `rules` are picked for them either way.
 
 Earlier versions ignore `rules`, and the subscription still imports.
 
-The App Store version doesn't support `hako://` yet. Until it's updated, keep
-your `clash://install-config` button and put the two side by side. Once the App
-Store version is updated, `hako://` alone is enough.
+The App Store version supports `hako://` from 1.0.21, so one `hako://` button is
+all you need.
 
 ## How it differs from clash://
 

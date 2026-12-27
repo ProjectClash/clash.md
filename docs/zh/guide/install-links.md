@@ -94,8 +94,7 @@ iPhone、iPad 和 Mac 都一样。Apple TV 不能从链接导入。
 
 更早的版本会忽略 `rules`，订阅照常导入。
 
-App Store 版暂时还不支持 `hako://`。在它更新之前，请把 `clash://install-config` 的按钮
-也留着，两个并排放；App Store 版更新后，只放 `hako://` 就行。
+App Store 版从 1.0.21 起就支持 `hako://`，只放这一个按钮就行。
 
 ## 和 clash:// 有什么不同
 
