@@ -29,6 +29,8 @@ jsonLd:
 
 # 隐私政策
 
+本中文译本仅供参考；如与[英文版](https://clash.md/privacy)有出入，以英文版为准。
+
 **最后更新：2026 年 12 月 27 日**
 
 本政策说明 Clash 在 iPhone、iPad、Mac 与 Apple TV 上如何处理信息，并在
