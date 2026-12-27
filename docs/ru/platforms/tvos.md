@@ -62,7 +62,7 @@ pageClass: clash-platform-page
     <img src="/screenshots/platforms/tvos/gallery/01.webp" alt="Подключено, режим «По правилам»" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/02.webp" alt="Профили на Apple TV и кнопка «Восстановить из iCloud»" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/03.webp" alt="Группы прокси и узлы на Apple TV" loading="lazy">
-    <img src="/screenshots/platforms/tvos/gallery/04.webp" alt="Охват правил на Apple TV" loading="lazy">
+    <img src="/screenshots/platforms/tvos/gallery/04.webp" alt="Правила на Apple TV" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/06.webp" alt="Сведения о профиле на Apple TV: скрипт, правила, автообновление и изменение" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/05.webp" alt="Вкладка «Еще» на Apple TV: «Подключаться автоматически», «Общий доступ в этой сети» и «Внешний контроллер»" loading="lazy">
   </div>

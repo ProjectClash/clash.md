@@ -62,7 +62,7 @@ pageClass: clash-platform-page
     <img src="/screenshots/platforms/tvos/gallery/01.webp" alt="Connected in Rule mode" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/02.webp" alt="Profiles on Apple TV with Restore from iCloud" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/03.webp" alt="Policy groups and nodes on Apple TV" loading="lazy">
-    <img src="/screenshots/platforms/tvos/gallery/04.webp" alt="Rule coverage on Apple TV" loading="lazy">
+    <img src="/screenshots/platforms/tvos/gallery/04.webp" alt="Rules on Apple TV" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/06.webp" alt="Profile details on Apple TV: script, rules, auto update, and edit" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/05.webp" alt="The More tab on Apple TV: Connect automatically, Share on this network, and External Controller" loading="lazy">
   </div>

@@ -62,7 +62,7 @@ pageClass: clash-platform-page
     <img src="/screenshots/platforms/tvos/gallery/01.webp" alt="ルールモードで接続中" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/02.webp" alt="Apple TVのプロファイルと「iCloudから復元」" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/03.webp" alt="Apple TVのプロキシグループとノード" loading="lazy">
-    <img src="/screenshots/platforms/tvos/gallery/04.webp" alt="Apple TVのルールの適用範囲" loading="lazy">
+    <img src="/screenshots/platforms/tvos/gallery/04.webp" alt="Apple TVのルール" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/06.webp" alt="Apple TVのプロファイルの詳細：スクリプト、ルール、自動更新、編集" loading="lazy">
     <img src="/screenshots/platforms/tvos/gallery/05.webp" alt="Apple TVの「その他」タブ：自動接続、このネットワークで共有、外部コントローラ" loading="lazy">
   </div>
