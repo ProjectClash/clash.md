@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility/shadowrocket
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the subscription URL from Shadowrocket to Clash. The mihomo format and Base64 node lists both work. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"How do I use ss:// and other Shadowrocket node parameters in Clash?","acceptedAnswer":{"@type":"Answer","text":"Paste node links and Base64 node lists into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source) to create a profile. To add one to an existing profile, paste it into that profile''s Custom Nodes. A QR code for a subscription URL can be scanned straight in."}},{"@type":"Question","name":"How do I move Shadowrocket rules and modules?","acceptedAnswer":{"@type":"Answer","text":"Modules install into Clash Modules from a pasted link. Rules need to be set up again with Clash rules."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Shadowrocket remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the subscription URL from Shadowrocket to Clash. The mihomo format and Base64 node lists both work. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"How do I use ss:// and other Shadowrocket node parameters in Clash?","acceptedAnswer":{"@type":"Answer","text":"Paste node links and Base64 node lists into Add Profile (+) › Use Custom Nodes › File › Paste YAML text (on Mac, the second step is Add Source) to create a profile. To add one to the profile you''re using, go to Proxies, tap + in the top-right corner, and paste the link (on Mac, click + and choose Add from a Share Link…). A QR code for a subscription URL can be scanned straight in."}},{"@type":"Question","name":"How do I move Shadowrocket rules and modules?","acceptedAnswer":{"@type":"Answer","text":"Modules install into Clash Modules from a pasted link. Rules need to be set up again with Clash rules."}}]}'
 ---
 
 # Is Clash compatible with Shadowrocket?
@@ -26,7 +26,7 @@ match, the same server connects just like before.
 
 1. Copy the subscription URL you're using in Shadowrocket.
 2. In Clash, choose **Add Profile** and paste it in.
-3. Update the profile and check that your nodes and policy groups are there.
+3. Update the profile and check that your nodes are there.
 4. If it won't add, switch **Download Identity** to FlClash or Clash Verge and
    try again ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
 5. Test latency, pick a node, and connect.
@@ -38,8 +38,9 @@ match, the same server connects just like before.
 - **Node links** such as `ss://`, `ssr://`, `vmess://`, `vless://`, `trojan://`,
   `hysteria2://`, `tuic://`, `anytls://`, or `naive+https://`, **and Base64 node lists**: paste
   them into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. Nodes Clash
-  can't use are skipped. To add one to an existing profile, paste it into that
-  profile's **Custom Nodes**, one at a time.
+  can't use are skipped. On iPhone and iPad, if you see a list of nodes first,
+  scroll to the bottom, tap **Create Nodes**, then choose **File**. To add one to the profile you're using, go to **Proxies**, tap + in the top-right corner, and paste
+  the link (on Mac, click + and choose **Add from a Share Link…**).
 
 ## Can I import a Shadowrocket export? {#conf}
 
@@ -47,7 +48,7 @@ Yes. The nodes in the `.conf` come in, with Default Rules:
 
 - **iPhone and iPad**: go to **Add Profile (+) › Import File** and pick the
   `.conf`.
-- **Mac**: on the **Profiles** page, click **Import File** in the **Add Profile**
+- **Mac**: on the **Profiles** page, click **Import** in the **Add Profile**
   card and pick the `.conf`.
 
 If you can't pick the file, update Clash to 1.0.22 first.
@@ -56,8 +57,8 @@ Good to know:
 
 - Shadowrocket's groups and rules don't come with it. Set them up again in
   Clash.
-- vless, hysteria2, tuic, and wireguard nodes don't import. Use those nodes'
-  share links instead.
+- Shadowsocks, Trojan, VMess, Snell, HTTP, and SOCKS5 nodes import. For other
+  nodes, use their share links instead.
 - A `.conf` with only rules and no nodes can't be imported.
 
 ## How do I import Shadowrocket modules?

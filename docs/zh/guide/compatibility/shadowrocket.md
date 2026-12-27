@@ -11,7 +11,7 @@ head:
       href: https://clash.md/guide/compatibility/shadowrocket
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash，mihomo 格式和 Base64 节点列表都认；加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"如何在 Clash 中使用小火箭的 ss:// 等节点参数？","acceptedAnswer":{"@type":"Answer","text":"节点链接和 Base64 节点列表粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），自动生成一份配置；想加进已有配置，就粘贴到它的自建节点里。订阅链接的二维码直接扫码添加。"}},{"@type":"Question","name":"如何迁移 Shadowrocket 的规则和模块？","acceptedAnswer":{"@type":"Answer","text":"模块粘贴链接就能导入 Clash 的模块；规则要用 Clash 规则重新设。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Shadowrocket 小火箭的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"把小火箭里的订阅链接直接加到 Clash，mihomo 格式和 Base64 节点列表都认；加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"如何在 Clash 中使用小火箭的 ss:// 等节点参数？","acceptedAnswer":{"@type":"Answer","text":"节点链接和 Base64 节点列表粘贴到添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容（Mac 上第二步是“添加来源”），自动生成一份配置；想加进正在用的配置，就进入代理，点右上角的 ＋ 粘贴链接（Mac 上点 ＋ 后选添加分享链接…）。订阅链接的二维码直接扫码添加。"}},{"@type":"Question","name":"如何迁移 Shadowrocket 的规则和模块？","acceptedAnswer":{"@type":"Answer","text":"模块粘贴链接就能导入 Clash 的模块；规则要用 Clash 规则重新设。"}}]}'
 ---
 
 # Clash 与 Shadowrocket（小火箭）兼容吗？
@@ -24,28 +24,28 @@ head:
 
 1. 在小火箭里复制正在用的订阅链接。
 2. 在 Clash 里点**添加配置**，粘贴进去。
-3. 更新配置，看看节点和策略组都在。
+3. 更新配置，看看节点都在。
 4. 加不上时，把**下载身份**换成 FlClash 或 Clash Verge 再试（[在哪改](/zh/guide/compatibility#远程请求如何标识-clash)）。
 5. 测一下延迟，选好节点，连接。
 
 ## 如何使用分享链接和二维码？
 
 - **订阅链接的二维码、`sub://` 订阅码、`shadowrocket://add/` 订阅链接**：在 Clash 里扫码，或粘贴到**添加配置**，就能添加。
-- **节点链接**（`ss://`、`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、`tuic://`、`anytls://`、`naive+https://` 这类）**和 Base64 节点列表**：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置，不支持的节点会跳过。想加进已有配置，就粘贴到它的**自建节点**里，一次一条。
+- **节点链接**（`ss://`、`ssr://`、`vmess://`、`vless://`、`trojan://`、`hysteria2://`、`tuic://`、`anytls://`、`naive+https://` 这类）**和 Base64 节点列表**：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置，不支持的节点会跳过。iPhone、iPad 上要是先看到一列节点，拉到最下面点**创建节点**，再选**文件**。想加进正在用的配置，就进入**代理**，点右上角的 ＋ 粘贴链接（Mac 上点 ＋ 后选**添加分享链接…**）。
 
 ## 小火箭导出的配置文件能导入吗？ {#conf}
 
 能，里面的节点会导入进来，默认套用默认规则：
 
 - **iPhone、iPad**：点**添加配置（＋） › 导入文件**，选中导出的 `.conf`。
-- **Mac**：在“配置”页的**添加配置**卡片里点**导入文件**，选中导出的 `.conf`。
+- **Mac**：在“配置”页的**添加配置**卡片里点**导入**，选中导出的 `.conf`。
 
 选不中这个文件，就先把 Clash 更新到 1.0.22。
 
 要注意：
 
 - 小火箭的分组和规则不会带过来，要在 Clash 里重新设。
-- vless、hysteria2、tuic、wireguard 节点导不进来，可以改用这些节点的分享链接。
+- 能导入的是 Shadowsocks、Trojan、VMess、Snell、HTTP 和 SOCKS5 节点，其他节点改用分享链接。
 - 只有规则、没有节点的 `.conf` 导入不了。
 
 ## 小火箭的模块怎么导入？
