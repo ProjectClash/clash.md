@@ -11,7 +11,7 @@ head:
       href: https://clash.md/guide/compatibility/quantumult-x
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 Quantumult X 配置迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"最省事的是用机场给的 mihomo 格式订阅链接；单条节点可以粘贴分享链接或照着参数手动加。本地的重写、过滤和定时任务片段，粘贴链接就能当模块导入；分流规则在 Clash 里重新设。"}},{"@type":"Question","name":"Quantumult X 的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式，就能直接加到 Clash。单条节点也可以粘贴到配置的自建节点里，或者在节点编辑器里手动加。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何把 Quantumult X 配置迁移到 Clash？","acceptedAnswer":{"@type":"Answer","text":"最省事的是用机场给的 mihomo 格式订阅链接；单条节点可以粘贴分享链接或照着参数手动加。本地的重写、过滤和定时任务片段，粘贴链接就能当模块导入；分流规则在 Clash 里重新设。"}},{"@type":"Question","name":"Quantumult X 的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式，就能直接加到 Clash。单条节点，进入“代理”，点右上角的 ＋ 粘贴链接，或者在节点编辑器里手动加。"}}]}'
 ---
 
 # Clash 与 Quantumult X 兼容吗？
@@ -23,14 +23,14 @@ Quantumult X 有[自己的配置写法](https://github.com/crossutility/Quantumu
 ## 哪些内容可以继续使用？
 
 - 订阅链接，给的是 mihomo 格式或 Base64 节点列表都行；
-- `ss://`、`ssr://`、`vmess://` 这类节点链接：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），或粘贴到配置的**自建节点**里；
+- `ss://`、`ssr://`、`vmess://` 这类节点链接：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），或者照下面的办法加进正在用的配置；
 - 其他能在节点编辑器里照着参数重新加的服务器。
 
 ## 怎么迁移？
 
 1. 找机场要 mihomo（Clash）格式的订阅链接。
 2. 在 Clash 里点**添加配置**加上；加不上时换一下**下载身份**（[在哪改](/zh/guide/compatibility#远程请求如何标识-clash)）。
-3. 节点链接和 Base64 节点列表：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置；想加进已有配置，就粘贴到它的**自建节点**里，一次一条。
+3. 节点链接和 Base64 节点列表：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置。iPhone、iPad 上要是先看到一列节点，拉到最下面点**创建节点**，再选**文件**。想加进正在用的配置，就进入**代理**，点右上角的 ＋ 粘贴链接（Mac 上点 ＋ 后选**添加分享链接…**）。
 4. 原来的分流规则，用 Clash 规则重新设。
 
 ## 重写与定时任务怎么导入？
@@ -42,7 +42,7 @@ Quantumult X 有[自己的配置写法](https://github.com/crossutility/Quantumu
 - `[filter_local]`：规则能用；
 - `[task_local]`：变成定时运行的脚本。
 
-`rewrite_remote`、`filter_remote` 指向的远程资源不会自动读取，把每个资源链接单独加成模块就行。DNS 脚本和换证书的写法会跳过，原因见模块详情里的**已跳过**。
+`rewrite_remote`、`filter_remote` 指向的远程资源不会自动读取。`rewrite_remote` 里的链接可以一个个加成模块；`filter_remote` 里的规则列表加不成。DNS 脚本和换证书的写法会跳过，原因见模块详情里的**已跳过**。
 
 iPhone、iPad 1.0.13 和 Mac 1.0.15 及以后能用模块；Apple TV 不支持。
 

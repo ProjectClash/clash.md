@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility/quantumult-x
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a Quantumult X configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"The easiest route is a subscription URL from your provider that serves the mihomo format. Single nodes can be pasted as share links or added by hand. Local rewrite, filter, and task snippets install as modules from a pasted link; routing rules need to be set up again in Clash."}},{"@type":"Question","name":"Can I use a Quantumult X remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider can serve the mihomo format. Single nodes can also go into a profile''s Custom Nodes, or be added by hand in the node editor."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I move a Quantumult X configuration to Clash?","acceptedAnswer":{"@type":"Answer","text":"The easiest route is a subscription URL from your provider that serves the mihomo format. Single nodes can be pasted as share links or added by hand. Local rewrite, filter, and task snippets install as modules from a pasted link; routing rules need to be set up again in Clash."}},{"@type":"Question","name":"Can I use a Quantumult X remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider can serve the mihomo format. To add a single node, go to Proxies, tap + in the top-right corner, and paste its link, or add it by hand in the node editor."}}]}'
 ---
 
 # Is Clash compatible with Quantumult X?
@@ -27,7 +27,8 @@ rebuild your routing with Clash rules.
 
 - subscription URLs that serve the mihomo format or a Base64 node list;
 - node links such as `ss://`, `ssr://`, and `vmess://`: paste them into
-  **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**), or into a profile's **Custom Nodes**;
+  **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**), or add
+  them to the profile you're using, as described below;
 - any other server you can add again from its settings in the node editor.
 
 ## How to migrate
@@ -36,8 +37,10 @@ rebuild your routing with Clash rules.
 2. Add it in Clash with **Add Profile**. If it won't add, switch your
    **Download Identity** ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
 3. Paste node links and Base64 node lists into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to
-   create a profile. To add one to an existing profile, paste it into that
-   profile's **Custom Nodes**, one at a time.
+   create a profile. On iPhone and iPad, if you see a list of nodes first, scroll to
+   the bottom, tap **Create Nodes**, then choose **File**. To add one to the
+   profile you're using, go to **Proxies**, tap + in the top-right corner, and paste
+   the link (on Mac, click + and choose **Add from a Share Link…**).
 4. Rebuild your routing with Clash rules.
 
 ## How do I import rewrites and tasks?
@@ -54,7 +57,8 @@ the link.
 - `[task_local]`: entries become scheduled scripts.
 
 Remote resources named by `rewrite_remote` or `filter_remote` aren't fetched
-automatically. Add each resource link as its own module instead. DNS scripts
+automatically. Add each `rewrite_remote` link as its own module instead; rule
+lists from `filter_remote` can't be added. DNS scripts
 and certificate replacements are skipped; **Skipped** in module details says
 why.
 
