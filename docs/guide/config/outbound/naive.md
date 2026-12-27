@@ -25,6 +25,10 @@ naive+quic://user:pass@proxy.example.com:443#Name
 
 - `naive+quic://` turns on **Use QUIC** for you. `naive://` is read as
   `naive+https://`.
+- No place to paste a link after you tap +? This profile runs as written. Go to
+  **Profiles** › **Nodes** and paste the link there, then go back to **Proxies**,
+  tap +, and choose **Choose from Nodes…**. On Mac, click + › **Add from a Share
+  Link…** again to find it.
 - With no port, Clash uses 443.
 - If the username or password contains `@`, `:`, or `/`, write it as `%40`,
   `%3A`, or `%2F`.
@@ -40,7 +44,9 @@ it is wrong, only that link is skipped and the other nodes still work.
 Paste the whole configuration into
 **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the
 second step is **Add Source**) to create a profile. QUIC, UDP over TCP, request
-headers, the CA certificate, and ECH come along.
+headers, the CA certificate, and ECH come along. On iPhone and iPad, if you see a
+list of nodes first, scroll to the bottom, tap **Create Nodes**, then choose
+**File**.
 
 - Sections such as `dns` and `route` can stay. If the file has comments (`//` or
   `#`), delete them first; a file with comments won't import.
@@ -67,8 +73,8 @@ Only have the NaiveProxy part? Wrap it like this, then paste it:
 
 ### By hand {#manual}
 
-1. Go to **Proxies**, tap + in the top-right corner, choose **Manual**, then tap
-   **Add Node**. On Mac, click + and choose **New Node…**.
+1. Go to **Proxies**, tap + in the top-right corner, and choose
+   **New Node**. On Mac, click + and choose **New Node…**.
 2. Set **Proxy Type** to **NaiveProxy**.
 3. Enter a name, the server address, username, and password. The port is already
    443; change it if yours is different.
