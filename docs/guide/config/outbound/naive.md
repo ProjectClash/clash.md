@@ -19,8 +19,8 @@ Go to **Proxies**, tap + in the top-right corner, and paste the link. On Mac,
 click + and choose **Add from a Share Link…**. These links work:
 
 ```text
-naive+https://user:pass@proxy.example.com:443#Name
-naive+quic://user:pass@proxy.example.com:443#Name
+naive+https://[user]:[pass]@proxy.example.com:443#Name
+naive+quic://[user]:[pass]@proxy.example.com:443#Name
 ```
 
 - `naive+quic://` turns on **Use QUIC** for you. `naive://` is read as

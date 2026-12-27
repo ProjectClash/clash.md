@@ -19,8 +19,8 @@ Mac и 1.0.22 (90) на Apple TV.
 нажмите + и выберите **Добавить по ссылке на узел…**. Подходят такие ссылки:
 
 ```text
-naive+https://user:pass@proxy.example.com:443#Name
-naive+quic://user:pass@proxy.example.com:443#Name
+naive+https://[user]:[pass]@proxy.example.com:443#Name
+naive+quic://[user]:[pass]@proxy.example.com:443#Name
 ```
 
 - `naive+quic://` сам включает **Использовать QUIC**. `naive://` читается как

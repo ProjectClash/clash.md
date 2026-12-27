@@ -16,8 +16,8 @@ Chromeのネットワークスタックで接続するHTTPSプロキシです。
 **プロキシ**を開き、右上の+をタップしてリンクを貼り付けます。Macでは+をクリックし、**共有リンクから追加…**を選びます。次のリンクを使えます。
 
 ```text
-naive+https://user:pass@proxy.example.com:443#Name
-naive+quic://user:pass@proxy.example.com:443#Name
+naive+https://[user]:[pass]@proxy.example.com:443#Name
+naive+quic://[user]:[pass]@proxy.example.com:443#Name
 ```
 
 - `naive+quic://`のリンクでは、**QUICを使う**が自動でオンになります。`naive://`は`naive+https://`として読み込まれます。
