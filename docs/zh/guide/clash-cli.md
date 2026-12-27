@@ -54,7 +54,7 @@ clash-cli 就装在 Clash Mac 版里，跟着 App 一起更新，不用另外下
 在要被操控的设备上打开外部控制器，选择 **局域网**。iPhone、iPad 与 Mac 在
 **更多 › 客户端设置 › 外部控制器**，Apple TV 在 **更多 › 外部控制器**。
 
-- **iPhone、iPad 与 Mac**：点“终端命令”右侧的 **复制**，粘贴到你手边那台 Mac 的
+- **iPhone、iPad 与 Mac**：iPhone 与 iPad 上点“复制终端命令”，Mac 上点“终端命令”右侧的 **复制**，粘贴到你手边那台 Mac 的
   终端运行，地址、密钥和证书指纹都带好了。开着“通用剪贴板”的话，在 iPhone 或 iPad
   上复制，到 Mac 上直接粘贴。
 - **Apple TV**：照着电视屏幕上的地址和密钥，在 Mac 的终端输入，例如：
@@ -79,11 +79,11 @@ clash-cli 就装在 Clash Mac 版里，跟着 App 一起更新，不用另外下
 
 | 命令 | 说明 |
 | --- | --- |
-| `clash-cli status` | 一屏看全：Clash 版本、出站模式、内存、实时流量、连接数，以及每个策略组当前选中的节点 |
+| `clash-cli status` | 一屏看全：内核版本、出站模式、内存、实时流量、连接数，以及每个策略组当前选中的节点 |
 | `clash-cli mode` | 查看当前出站模式 |
 | `clash-cli mode rule\|global\|direct` | 切换到规则、全局或直连模式 |
 | `clash-cli configs` | 查看正在运行的设置，例如端口、TUN 与 DNS |
-| `clash-cli version` | 查看 clash-cli 版本；连上设备时还会显示设备上的 Clash 版本 |
+| `clash-cli version` | 查看 clash-cli 版本；连上设备时还会显示设备上的内核版本 |
 
 ### 策略组与节点 {#proxies}
 
@@ -142,7 +142,7 @@ clash-cli 会告诉你命中哪条规则、会走哪个策略组和节点。只�
 
 | 条件 | 说明 |
 | --- | --- |
-| `port=端口` | 目标端口；不写时按 443 计算 |
+| `port=端口` | 目标端口；不写时用网址里的端口，`http://` 按 80，其余按 443 |
 | `network=tcp\|udp` | 连接类型 |
 | `src=IP` | 来源地址；不写时按本机计算 |
 | `process=名称` | 发起连接的程序名称，只在 Mac 上有效 |

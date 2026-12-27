@@ -62,8 +62,8 @@ On the device you want to control, open the External Controller and choose
 Settings › External Controller**; on Apple TV, under **More › External
 Controller**.
 
-- **iPhone, iPad, and Mac**: choose **Copy** next to Terminal Command and run
-  it in Terminal on the Mac in front of you. The address, secret, and
+- **iPhone, iPad, and Mac**: on iPhone and iPad, tap **Copy Terminal Command**;
+  on Mac, choose **Copy** next to Terminal Command. Then run it in Terminal on the Mac in front of you. The address, secret, and
   certificate fingerprint are already in it. With Universal Clipboard, copy on
   iPhone or iPad and paste straight on your Mac.
 - **Apple TV**: type the address and secret shown on the TV into Terminal on
@@ -90,11 +90,11 @@ optional. Run `clash-cli help` in Terminal to see the same list any time.
 
 | Command | What it does |
 | --- | --- |
-| `clash-cli status` | Everything at a glance: Clash version, outbound mode, memory, live traffic, connection count, and the node selected in each policy group |
+| `clash-cli status` | Everything at a glance: core version, outbound mode, memory, live traffic, connection count, and the node selected in each policy group |
 | `clash-cli mode` | Show the current outbound mode |
 | `clash-cli mode rule\|global\|direct` | Switch to Rule, Global, or Direct mode |
 | `clash-cli configs` | Show the running settings, such as ports, TUN, and DNS |
-| `clash-cli version` | Show the clash-cli version, plus the device's Clash version when connected |
+| `clash-cli version` | Show the clash-cli version, plus the device's core version when connected |
 
 ### Policy groups and nodes {#proxies}
 
@@ -156,7 +156,7 @@ Add these conditions to get closer to the real thing:
 
 | Condition | Meaning |
 | --- | --- |
-| `port=port` | Destination port; 443 when omitted |
+| `port=port` | Destination port. When omitted, the port in the address is used; `http://` uses 80, everything else 443 |
 | `network=tcp\|udp` | Connection type |
 | `src=IP` | Source address; this device when omitted |
 | `process=name` | Name of the program making the connection; Mac only |
