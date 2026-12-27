@@ -28,8 +28,10 @@ Profile URLs and servers it uses.
 ## On your device
 
 Your profiles, settings, connection history, logs, and diagnostics are
-handled on your device. The login details for sharing your proxy on your local
-network live in the device's Keychain. Profiles are saved in the app's private
+handled on your device. The username and password for **Native
+Share** (**Share with a username and password** on Apple TV) live in the device's
+Keychain. **Profile Port** uses the ones written in your profile, and they're
+stored with it. Profiles are saved in the app's private
 storage, protected by Apple's built-in data protection.
 
 The certificate for HTTPS decryption is created on your device, and its
