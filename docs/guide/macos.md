@@ -120,8 +120,7 @@ Rule is the everyday pick. In Rule mode, different apps and sites can take
 different routes, so there's no single “current node” for all your traffic. In
 Direct mode the node screen is empty, and that's normal.
 
-If you switch to Global while connected and the `GLOBAL` group is set to DIRECT
-or REJECT, you'd either skip the proxy entirely or not connect to anything. So
+If you switch to Global and the `GLOBAL` group is set to DIRECT or REJECT, you'd either skip the proxy entirely or not connect to anything. So
 Clash asks first: **Switch to Global Mode?** Choose **Choose Node** to pick a
 node for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't
 be used at all, you'll see **Global Mode Unavailable** and the reason why.
@@ -141,8 +140,9 @@ adds a node source or a new node. Once connected, click **Test All** to see
 which nodes respond fastest right now. Lower latency doesn't always mean faster
 speeds.
 
-When a test fails, the node row tells you exactly why, like an MTU out of range,
-not just “timed out.”
+When a test fails, the node card shows a short word such as **Timed out** or
+**Refused**. Click ⓘ to open **Node Details** and see exactly why, like an MTU
+out of range.
 
 ## Manage policy groups {#policy-groups}
 
@@ -197,8 +197,8 @@ In the sidebar, open **Connection** → **Activity**. The tabs at the top switch
 between **Connections**, **Requests**, and **Logs**, and every row shows its
 time, rule, and route. Pause Requests to stop new rows from piling in while you
 read. In Connections, you can see at a glance where each connection is headed,
-which rule it matched, which route it took, and how much data it has moved. The
-detail pane on the right adds endpoints, traffic, and more.
+which rule it matched, which route it took, and how much data it has moved. Double-click
+a connection to see its endpoints, traffic, and more.
 
 You can search, sort, close one connection, or use **Close All** to close them
 all. The app may simply reconnect on its own.
@@ -250,7 +250,7 @@ Connections, then have the app connect again.
 Shortcuts can start, stop, and toggle the connection, check VPN status, set the
 outbound mode, and import a profile. On macOS 14 or later you can also add the
 Clash widget, then use **Edit Widget** to choose whether it shows connection
-status with a switch, a policy group, or network statistics.
+status with a switch, a policy group, network statistics, or the outbound mode.
 
 ## Use Clash from Terminal
 
