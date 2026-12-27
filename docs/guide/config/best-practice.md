@@ -62,8 +62,8 @@ here:
 4. Back up before changes or updates. When asking for help in public, hide your
    subscription URL, username, password, and keys.
 
-If your provider's subscription already includes nodes, policy groups, and
-rules, just add it to Clash. There's no need to stack an "optimization
+Got a subscription from your provider? Just add it to Clash; by default Clash
+uses its nodes with Default Rules. There's no need to stack an "optimization
 template" on top.
 
 Each community template below is a **complete configuration** that takes your
@@ -117,8 +117,8 @@ other devices on that network can connect in. See
 1. Download the `.yaml` file you need from the table. Don't copy pieces from a
    browser preview.
 2. Import the file on Clash's **Profiles** page.
-3. Tap the exclamation-mark button next to the file, then choose
-   **Edit Source**.
+3. Tap ⓘ next to the file, then choose **Edit Source**. On Mac, click **⋯** and
+   choose **Edit Source…**.
 4. Find `proxy-providers`. A single-provider file needs only `Primary-VPS`;
    the dual-provider file also needs `Backup-VPS`. Paste your URL between the
    quotation marks after `url`:
