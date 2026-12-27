@@ -11,12 +11,15 @@ head:
       href: https://clash.md/guide/compatibility/mihomo
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clash 兼容哪些 mihomo 客户端的配置？","acceptedAnswer":{"@type":"Answer","text":"Clash Verge Rev、FlClash、Clash Nyanpasu、ClashMi、OpenClash、ShellCrash 等 mihomo 客户端在用的标准配置文件和订阅链接，都能直接导入 Clash，节点、策略组和规则都在。"}},{"@type":"Question","name":"Clash Verge Rev 的配置地址可以用于 Clash iOS 吗？","acceptedAnswer":{"@type":"Answer","text":"可以。把同一个订阅链接加到 Clash 就行；订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"如何把 OpenClash 配置用于 Clash iOS？","acceptedAnswer":{"@type":"Answer","text":"直接导入标准 mihomo 配置文件，需要的规则和设置在 Clash 里对应着设好。OpenWrt 上的插件设置还是在路由器上管。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clash 兼容哪些 mihomo 客户端的配置？","acceptedAnswer":{"@type":"Answer","text":"Clash Verge Rev、FlClash、Clash Nyanpasu、ClashMi、OpenClash、ShellCrash 等 mihomo 客户端在用的标准配置文件和订阅链接，都能加到 Clash 里用。导入配置文件，节点、策略组和规则都在；加订阅链接，默认用里面的节点配默认规则，想用原来的策略组和规则，打开这份配置，在规则方案里选原始配置。"}},{"@type":"Question","name":"Clash Verge Rev 的配置地址可以用于 Clash iOS 吗？","acceptedAnswer":{"@type":"Answer","text":"可以。把同一个订阅链接加到 Clash 就行；订阅加不上时，把下载身份换成 FlClash 或 Clash Verge 再试。"}},{"@type":"Question","name":"如何把 OpenClash 配置用于 Clash iOS？","acceptedAnswer":{"@type":"Answer","text":"直接导入标准 mihomo 配置文件，需要的规则和设置在 Clash 里对应着设好。OpenWrt 上的插件设置还是在路由器上管。"}}]}'
 ---
 
 # Clash 与 mihomo 客户端全兼容
 
-Clash Verge Rev、FlClash 这些 mihomo 客户端在用的配置文件和订阅链接，直接导入 Clash 就能用。节点、策略组、规则都在，不用一个个重新加。
+Clash Verge Rev、FlClash 这些 mihomo 客户端在用的配置文件和订阅链接，加到 Clash 就能用，不用一个个重新加节点。
+
+- **导入配置文件**：节点、策略组、规则都在。
+- **加订阅链接**：默认用里面的节点配默认规则。想用原来的策略组和规则，打开这份配置，在**规则方案**里选**原始配置**；Apple TV 上把**规则**选成**配置自带规则**。
 
 桌面端的系统代理、TUN 开关、系统路由这类设置，不一定能一一对上，详见 [TUN 配置说明](/zh/guide/config/inbound)。
 
@@ -35,7 +38,8 @@ Clash Verge Rev、FlClash 这些 mihomo 客户端在用的配置文件和订阅�
 
 ## 可以直接带走什么？
 
-- 配置文件和订阅链接；
+导入的配置文件，或者选了**原始配置**的订阅，这些都会带过来：
+
 - 节点和代理集合；
 - 策略组和测速设置；
 - 规则和规则集；
@@ -52,7 +56,7 @@ Clash Verge Rev、FlClash 这些 mihomo 客户端在用的配置文件和订阅�
 1. 在原客户端里找到正在用的订阅链接。
 2. 在 Clash 里点**添加配置**，粘贴进去。
 3. 订阅加不上时，把**下载身份**换成 FlClash 或 Clash Verge 再试（[在哪改](/zh/guide/compatibility#远程请求如何标识-clash)）。
-4. 更新配置，看看策略组、规则和节点都在。
+4. 更新配置，看看节点都在。
 5. 测一下延迟，选好节点，连接。
 
 ## 在 iPhone、iPad 上换个写法 {#apple-平台差异}

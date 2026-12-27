@@ -11,14 +11,21 @@ head:
       href: https://clash.md/zh/guide/compatibility/mihomo
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which mihomo client configurations work with Clash?","acceptedAnswer":{"@type":"Answer","text":"Standard configuration files and subscription URLs from mihomo clients such as Clash Verge Rev, FlClash, Clash Nyanpasu, ClashMi, OpenClash, and ShellCrash import straight into Clash, with your nodes, policy groups, and rules intact."}},{"@type":"Question","name":"Can I use a Clash Verge Rev profile URL in Clash for iOS?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the same subscription URL to Clash. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"How do I use an OpenClash configuration in Clash for iOS?","acceptedAnswer":{"@type":"Answer","text":"Import the standard mihomo configuration file directly, then set up any rules and settings you need in Clash. OpenWrt plugin settings stay on the router."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which mihomo client configurations work with Clash?","acceptedAnswer":{"@type":"Answer","text":"Standard configuration files and subscription URLs from mihomo clients such as Clash Verge Rev, FlClash, Clash Nyanpasu, ClashMi, OpenClash, and ShellCrash all work in Clash. Import the configuration file and your nodes, policy groups, and rules all come along. Add the subscription URL and Clash uses its nodes with Default Rules; to use its own policy groups and rules, open the profile and choose Original Configuration under Rule Scheme."}},{"@type":"Question","name":"Can I use a Clash Verge Rev profile URL in Clash for iOS?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the same subscription URL to Clash. If it won''t add, switch Download Identity to FlClash or Clash Verge and try again."}},{"@type":"Question","name":"How do I use an OpenClash configuration in Clash for iOS?","acceptedAnswer":{"@type":"Answer","text":"Import the standard mihomo configuration file directly, then set up any rules and settings you need in Clash. OpenWrt plugin settings stay on the router."}}]}'
 ---
 
 # Full compatibility with mihomo clients
 
 The configuration files and subscription URLs you use in mihomo clients such as
-Clash Verge Rev or FlClash import straight into Clash. Your nodes, policy
-groups, and rules all come along, so there's no re-entering servers one by one.
+Clash Verge Rev or FlClash work in Clash, so there's no re-entering servers one
+by one.
+
+- **Import the configuration file**: your nodes, policy groups, and rules all
+  come along.
+- **Add the subscription URL**: Clash uses its nodes with Default Rules. To use
+  its own policy groups and rules, open the profile and choose **Original
+  Configuration** under **Rule Scheme**. On Apple TV, set **Rules** to
+  **Profile's own rules**.
 
 Desktop settings such as the system proxy, the TUN switch, and system routes
 don't always have a direct match. See [TUN configuration](/guide/config/inbound).
@@ -39,7 +46,9 @@ For more, see the mihomo documentation's
 
 ## What moves directly?
 
-- configuration files and subscription URLs;
+With an imported file, or a subscription set to **Original Configuration**, all
+of these come along:
+
 - nodes and proxy providers;
 - policy groups and their latency tests;
 - rules and rule providers;
@@ -64,7 +73,7 @@ For more, see the mihomo documentation's
 2. In Clash, choose **Add Profile** and paste it in.
 3. If it won't add, switch **Download Identity** to FlClash or Clash Verge and
    try again ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
-4. Update the profile and check that your groups, rules, and nodes are there.
+4. Update the profile and check that your nodes are there.
 5. Test latency, pick a node, and connect.
 
 ## On iPhone and iPad {#apple-platform-differences}
