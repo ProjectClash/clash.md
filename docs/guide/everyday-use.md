@@ -96,7 +96,7 @@ Tapping the button isn't proof. Run down this list:
 1. **Profile:** Home shows the profile you want.
 2. **Mode:** Outbound Mode is set to the one you want.
 3. **Node:** the right policy group has the node you want selected (on Apple
-   TV, it shows **In use**).
+   TV, it has a checkmark).
 4. **Open a fresh connection:** just refreshing a page may keep you on the old
    route.
 5. **Check Connections:** see which rule and route the new connection used.
