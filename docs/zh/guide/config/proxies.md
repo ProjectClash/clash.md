@@ -84,7 +84,7 @@ Clash 支持 25 种协议。EasyTier 仅在 Mac 上可用；在 iPhone、iPad �
 | `tfo` / `mptcp` | TCP Fast Open 与多路径 TCP 请求，效果取决于系统和连接条件 |
 | `smux` | 服务端支持 sing-mux 时才配置；默认不需要开启 |
 
-认证、TLS、传输层选项并非所有协议通用，请按协议页填写。Apple 版本自动管理物理出口，不采用节点指定的 `interface-name` 和 `routing-mark`。
+认证、TLS、传输层选项并非所有协议通用，请按协议页填写。节点里的 `interface-name` 按你写的运行，一般不用填，网卡名写错了这个节点就连不上。顶层的 `interface-name` 在 Apple 设备上不生效，`routing-mark` 写在哪里都不生效。
 
 ## TLS、传输层与复用
 

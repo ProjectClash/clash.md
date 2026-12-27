@@ -84,7 +84,7 @@ Apple TV, EasyTier nodes are kept but refuse connections.
 | `tfo` / `mptcp` | Request TCP Fast Open or multipath TCP, subject to system and connection support |
 | `smux` | Configure only for services supporting sing-mux; normally leave disabled |
 
-Authentication, TLS, and transport options are protocol-specific. Apple versions manage physical egress automatically; node interface-name and routing-mark are not applied.
+Authentication, TLS, and transport options are protocol-specific. An `interface-name` on a node runs as you write it, and you usually don't need one: with a wrong interface name, the node can't connect. The top-level `interface-name`, and `routing-mark` anywhere, have no effect on Apple devices.
 
 ## TLS, transports, and multiplexing
 

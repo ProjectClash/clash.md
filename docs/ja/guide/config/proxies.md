@@ -83,7 +83,7 @@ Clashは25種類のプロトコルに対応しています。EasyTierを使え�
 | `tfo` / `mptcp` | TCP Fast OpenまたはマルチパスTCPの使用を求める。使えるかどうかはシステムと接続先の対応による |
 | `smux` | sing-muxに対応するサービスでだけ設定。通常は無効のまま |
 
-認証、TLS、トランスポートのオプションはプロトコルごとに異なります。Apple版では、物理的な出口を自動で管理します。ノードのinterface-nameとrouting-markは適用されません。
+認証、TLS、トランスポートのオプションはプロトコルごとに異なります。ノードの`interface-name`は書いたとおりに動作しますが、通常は不要です。インターフェース名を間違えると、そのノードには接続できません。Appleデバイスでは、トップレベルの`interface-name`は効果がなく、`routing-mark`はどこに書いても効果がありません。
 
 ## TLS、トランスポート、多重化 {#tls-transports-and-multiplexing}
 
