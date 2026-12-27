@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility/loon
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"LoonのリモートプロファイルをClashで使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。プロキシ事業者がmihomo形式を配信できれば使えます。個別の共有リンクは、プロファイルのカスタムノードに追加できます。Loon独自の形式で書かれたノードは、ノードエディタで手動で追加してください。"}},{"@type":"Question","name":"LoonのノードをClashで使えますか？","acceptedAnswer":{"@type":"Answer","text":"Shadowsocks、ShadowsocksR、VMess、VLESS、Trojan、HTTP、SOCKS、WireGuard、Hysteria2、AnyTLSなど、両方のアプリが対応するプロトコルは、設定が一致していれば引き続き使えます。"}},{"@type":"Question","name":"Loonのプラグイン、書き換え、スクリプトはどう移しますか？","acceptedAnswer":{"@type":"Answer","text":"Loonのプラグインは、リンクを貼り付ければClashのモジュールにインストールでき、ルール、書き換え、スクリプトが動作します。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"LoonのリモートプロファイルをClashで使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。プロキシ事業者がmihomo形式を配信できれば使えます。個別の共有リンクは、「プロキシ」を開き、右上の+をタップして貼り付けます。Loon独自の形式で書かれたノードは、ノードエディタで手動で追加してください。"}},{"@type":"Question","name":"LoonのノードをClashで使えますか？","acceptedAnswer":{"@type":"Answer","text":"Shadowsocks、ShadowsocksR、VMess、VLESS、Trojan、HTTP、SOCKS、WireGuard、Hysteria2、AnyTLSなど、両方のアプリが対応するプロトコルは、設定が一致していれば引き続き使えます。"}},{"@type":"Question","name":"Loonのプラグイン、書き換え、スクリプトはどう移しますか？","acceptedAnswer":{"@type":"Answer","text":"Loonのプラグインは、リンクを貼り付ければClashのモジュールにインストールでき、ルール、書き換え、スクリプトが動作します。"}}]}'
 ---
 
 # ClashはLoonと互換性がありますか？ {#is-clash-compatible-with-loon}
@@ -39,7 +39,7 @@ Loonには、ノード、ルール、書き換え、スクリプト、プラグ�
 1. まず、同じサブスクリプションURLをClashに追加してみます（**プロファイルを追加**を選んで貼り付け）。
 2. 追加できないときは、**ダウンロード識別子**をFlClashまたはClash Vergeに切り替えて、もう一度試します（[設定の場所](/ja/guide/compatibility#how-remote-requests-identify-clash)）。
 3. プロキシ事業者のURLがLoon専用形式の場合は、mihomo（Clash）形式のサブスクリプションに切り替えます。
-4. ノードリンクは**プロファイルを追加（＋） › カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けて、プロファイルを作成します。既存のプロファイルに追加するには、そのプロファイルの**カスタムノード**に1つずつ貼り付けるか、ノードエディタで手動で追加します。
+4. ノードリンクは**プロファイルを追加（＋） › カスタムノードを使う › ファイル › YAMLのテキストを貼り付け**（Macでは2番目が**ソースを追加**）に貼り付けて、プロファイルを作成します。iPhoneとiPadで先にノードの一覧が表示された場合は、いちばん下までスクロールして**ノードを作成**をタップし、**ファイル**を選びます。使用中のプロファイルに追加するには、**プロキシ**を開き、右上の+をタップしてリンクを貼り付けます（Macでは+をクリックし、**共有リンクから追加…**を選びます）。ノードエディタで手動で追加することもできます。
 
 ## Clashで設定し直すもの {#what-to-recreate-in-clash}
 

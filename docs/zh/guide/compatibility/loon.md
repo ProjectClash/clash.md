@@ -11,7 +11,7 @@ head:
       href: https://clash.md/guide/compatibility/loon
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Loon 的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式，就能直接加到 Clash。单条分享链接可以粘贴到配置的自建节点里；Loon 格式的节点文本，照着参数在节点编辑器里手动加。"}},{"@type":"Question","name":"Loon 节点可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"两边都支持的 Shadowsocks、ShadowsocksR、VMess、VLESS、Trojan、HTTP、SOCKS、WireGuard、Hysteria2 和 AnyTLS 等协议，参数对得上就能接着用。"}},{"@type":"Question","name":"如何迁移 Loon 的插件、复写和脚本？","acceptedAnswer":{"@type":"Answer","text":"Loon 插件粘贴链接就能导入 Clash 的模块，规则、复写和脚本都能用。"}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Loon 的远程配置可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"机场能给出 mihomo 格式，就能直接加到 Clash。单条分享链接，进入“代理”，点右上角的 ＋ 粘贴；Loon 格式的节点文本，照着参数在节点编辑器里手动加。"}},{"@type":"Question","name":"Loon 节点可以用于 Clash 吗？","acceptedAnswer":{"@type":"Answer","text":"两边都支持的 Shadowsocks、ShadowsocksR、VMess、VLESS、Trojan、HTTP、SOCKS、WireGuard、Hysteria2 和 AnyTLS 等协议，参数对得上就能接着用。"}},{"@type":"Question","name":"如何迁移 Loon 的插件、复写和脚本？","acceptedAnswer":{"@type":"Answer","text":"Loon 插件粘贴链接就能导入 Clash 的模块，规则、复写和脚本都能用。"}}]}'
 ---
 
 # Clash 与 Loon 兼容吗？
@@ -39,7 +39,7 @@ Loon 的节点、规则、复写、脚本和插件都有自己的写法。搬过
 1. 先把同一个订阅链接加到 Clash 试试（点**添加配置**，粘贴进去）。
 2. 加不上时，把**下载身份**换成 FlClash 或 Clash Verge 再试（[在哪改](/zh/guide/compatibility#远程请求如何标识-clash)）。
 3. 机场给的是 Loon 专用格式的话，换成它的 mihomo（Clash）格式订阅。
-4. 节点链接：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置；想加进已有配置，就粘贴到它的**自建节点**里，一次一条。也可以在节点编辑器里照着参数加。
+4. 节点链接：粘贴到**添加配置（＋） › 用自建节点 › 文件 › 粘贴配置内容**（Mac 上第二步是**添加来源**），自动生成一份配置。iPhone、iPad 上要是先看到一列节点，拉到最下面点**创建节点**，再选**文件**。想加进正在用的配置，就进入**代理**，点右上角的 ＋ 粘贴链接（Mac 上点 ＋ 后选**添加分享链接…**）。也可以在节点编辑器里照着参数加。
 
 ## 要在 Clash 里重新设的 {#在-clash-中重新建立的内容}
 

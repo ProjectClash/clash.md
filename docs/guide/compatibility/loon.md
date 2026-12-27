@@ -11,7 +11,7 @@ head:
       href: https://clash.md/zh/guide/compatibility/loon
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Loon remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider can serve the mihomo format. Single share links can go into a profile''s Custom Nodes; for nodes written in Loon''s own format, add them by hand in the node editor."}},{"@type":"Question","name":"Can Loon nodes be used in Clash?","acceptedAnswer":{"@type":"Answer","text":"Protocols both apps support, including Shadowsocks, ShadowsocksR, VMess, VLESS, Trojan, HTTP, SOCKS, WireGuard, Hysteria2, and AnyTLS, keep working when their settings match."}},{"@type":"Question","name":"How do I move Loon plugins, rewrites and scripts?","acceptedAnswer":{"@type":"Answer","text":"Loon plugins install into Clash Modules from a pasted link, with their rules, rewrites, and scripts working."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a Loon remote profile in Clash?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your provider can serve the mihomo format. To add a single share link, go to Proxies, tap + in the top-right corner, and paste it; for nodes written in Loon''s own format, add them by hand in the node editor."}},{"@type":"Question","name":"Can Loon nodes be used in Clash?","acceptedAnswer":{"@type":"Answer","text":"Protocols both apps support, including Shadowsocks, ShadowsocksR, VMess, VLESS, Trojan, HTTP, SOCKS, WireGuard, Hysteria2, and AnyTLS, keep working when their settings match."}},{"@type":"Question","name":"How do I move Loon plugins, rewrites and scripts?","acceptedAnswer":{"@type":"Answer","text":"Loon plugins install into Clash Modules from a pasted link, with their rules, rewrites, and scripts working."}}]}'
 ---
 
 # Is Clash compatible with Loon?
@@ -45,9 +45,12 @@ encryption, authentication, and UDP options so everything works.
    try again ([where to find it](/guide/compatibility#how-remote-requests-identify-clash)).
 3. If your provider gives you a Loon-only format, switch to its mihomo (Clash)
    subscription instead.
-4. Paste node links into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. To add
-   one to an existing profile, paste it into that profile's **Custom Nodes**, one
-   at a time, or add the node by hand in the node editor.
+4. Paste node links into **Add Profile (+) › Use Custom Nodes › File › Paste YAML text** (on Mac, the second step is **Add Source**) to create a profile. On
+   iPhone and iPad, if you see a list of nodes first, scroll to the bottom, tap
+   **Create Nodes**, then choose **File**. To add one to the
+   profile you're using, go to **Proxies**, tap + in the top-right corner, and paste
+   the link (on Mac, click + and choose **Add from a Share Link…**).
+   You can also add the node by hand in the node editor.
 
 ## What to set up again in Clash {#what-to-recreate-in-clash}
 
