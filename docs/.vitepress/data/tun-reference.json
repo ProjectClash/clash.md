@@ -55,9 +55,9 @@
     {
       "path": "tun.recvmsgx",
       "group": "device",
-      "status": "unsupported",
-      "zh": "固定关闭，无需填写。",
-      "en": "Always off; leave it unset."
+      "status": "limited",
+      "zh": "由 Clash 启动时决定，无需填写。",
+      "en": "Decided by Clash when it connects; leave it unset."
     },
     {
       "path": "tun.sendmsgx",
@@ -104,16 +104,16 @@
     {
       "path": "tun.route-address-set",
       "group": "routes",
-      "status": "unsupported",
-      "zh": "配置可以读取，但不会把规则集转换为系统路由。普通 RULE-SET 分流仍可使用。",
-      "en": "Accepted, but rule sets are not converted into system routes. Ordinary RULE-SET routing remains available."
+      "status": "limited",
+      "zh": "填 ipcidr 规则集的名字，里面的网段会加进 route-address。其他类型的规则集不起作用。",
+      "en": "Name an ipcidr rule set, and its address ranges are added to route-address. Other rule set types have no effect here."
     },
     {
       "path": "tun.route-exclude-address-set",
       "group": "routes",
-      "status": "unsupported",
-      "zh": "配置可以读取，但不会把规则集转换为系统路由。普通 RULE-SET 分流仍可使用。",
-      "en": "Accepted, but rule sets are not converted into system routes. Ordinary RULE-SET routing remains available."
+      "status": "limited",
+      "zh": "填 ipcidr 规则集的名字，里面的网段会加进 route-exclude-address。其他类型的规则集不起作用。",
+      "en": "Name an ipcidr rule set, and its address ranges are added to route-exclude-address. Other rule set types have no effect here."
     },
     {
       "path": "tun.auto-redirect",
@@ -161,15 +161,15 @@
       "path": "tun.dns-hijack",
       "group": "network",
       "status": "limited",
-      "zh": "由 Clash 统一设置为 0.0.0.0:53，接管进入隧道的 TCP/UDP 53 端口 DNS 请求。不解密 DoH/DoT。",
-      "en": "Managed by Clash as 0.0.0.0:53 for TCP/UDP port-53 DNS requests entering the tunnel. Does not decrypt DoH/DoT."
+      "zh": "不写时接管进入隧道的全部 53 端口 DNS 请求；写了就按你写的，系统 DNS 照样接管。不解密 DoH/DoT。",
+      "en": "When omitted, Clash handles every port-53 DNS request entering the tunnel. When set, it runs as you write it, and system DNS is still handled. Does not decrypt DoH/DoT."
     },
     {
       "path": "tun.inet6-address",
       "group": "network",
       "status": "limited",
-      "zh": "设置隧道 IPv6 地址。关闭 TUN IPv6 时不使用；自动/启用时保留填写的地址，未填则补默认地址。最终是否启用还取决于 IP Stack 设置和网络条件。",
-      "en": "Sets tunnel IPv6 addresses. Ignored when TUN IPv6 is disabled; automatic/enabled keeps supplied addresses or fills defaults. IP Stack settings and network conditions determine final activation."
+      "zh": "设置隧道 IPv6 地址，不写时用默认地址；写成空就不接管 IPv6。ipv6 为 true 时，隧道跟着当前网络，网络有 IPv6 就接管，没有就暂停。Apple TV 还受「更多 › IP 栈」影响。",
+      "en": "Sets tunnel IPv6 addresses; a default address is used when omitted, and an empty value means no IPv6 capture. When ipv6 is true, the tunnel follows the current network, capturing IPv6 when the network has it and pausing when it does not. On Apple TV, More › IP Stack also applies."
     },
     {
       "path": "tun.udp-timeout",

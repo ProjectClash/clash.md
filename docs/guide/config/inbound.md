@@ -91,7 +91,7 @@ do not change your saved YAML.
 | `file-descriptor` | Managed by Clash; leave it unset. |
 | `gso` | No effect; Clash does not enable GSO segmentation offload. |
 | `gso-max-size` | No effect; Clash does not enable GSO segmentation offload. |
-| `recvmsgx` | Always off; leave it unset. |
+| `recvmsgx` | Decided by Clash when it connects; leave it unset. |
 | `sendmsgx` | Always off; leave it unset. |
 
 :::
@@ -105,8 +105,8 @@ do not change your saved YAML.
 | `strict-route` | Affects default-route splitting for an address family without explicit route-address entries. Separate from Include All Networks. |
 | `route-address` | Sets destination ranges to include in the tunnel. Client routing options, IPv6, and system VPN settings also apply. |
 | `route-exclude-address` | Sets destination ranges to exclude from tunnel routes. Client routing options, IPv6, and system VPN settings also apply. |
-| `route-address-set` | Accepted, but rule sets are not converted into system routes. Ordinary RULE-SET routing remains available. |
-| `route-exclude-address-set` | Accepted, but rule sets are not converted into system routes. Ordinary RULE-SET routing remains available. |
+| `route-address-set` | Name an `ipcidr` rule set, and its address ranges are added to `route-address`. Other rule set types have no effect here. |
+| `route-exclude-address-set` | Name an `ipcidr` rule set, and its address ranges are added to `route-exclude-address`. Other rule set types have no effect here. |
 | `auto-redirect` | Linux-specific; has no effect in Clash on Apple platforms. |
 | `iproute2-table-index` | Linux-specific; has no effect in Clash on Apple platforms. |
 | `iproute2-rule-index` | Linux-specific; has no effect in Clash on Apple platforms. |
@@ -120,9 +120,9 @@ do not change your saved YAML.
 
 | Field | How it works |
 | --- | --- |
-| `dns-hijack` | Managed by Clash as 0.0.0.0:53 for TCP/UDP port-53 DNS requests entering the tunnel. Does not decrypt DoH/DoT. |
+| `dns-hijack` | When omitted, Clash handles every port-53 DNS request entering the tunnel. When set, it runs as you write it, and system DNS is still handled. Does not decrypt DoH/DoT. |
 | `dns-mode` | Accepted, but Clash always leaves it unset: on Apple devices the VPN's network settings decide the system DNS. Port-53 DNS entering the tunnel is still handled through `dns-hijack`. |
-| `inet6-address` | Sets tunnel IPv6 addresses; a default address is used when omitted, and an empty value means no IPv6 capture. iPhone, iPad, and Mac follow the configuration: the tunnel captures IPv6 only when `ipv6` is true (the default), this field is not empty, and the device has IPv6 when Clash connects; after that it follows the current network. On Apple TV, the IPv6 group under More › IP Stack also applies; see [Which IPv6 settings are separate?](#which-ipv6-settings-are-separate) |
+| `inet6-address` | Sets tunnel IPv6 addresses; a default address is used when omitted, and an empty value means no IPv6 capture. iPhone, iPad, and Mac follow the configuration: when `ipv6` is true (the default) and this field is not empty, the tunnel follows the current network, capturing IPv6 when the network has it and pausing when it doesn't. On Apple TV, the IPv6 group under More › IP Stack also applies; see [Which IPv6 settings are separate?](#which-ipv6-settings-are-separate) |
 | `udp-timeout` | UDP session-state timeout in seconds; does not limit how long the VPN can stay connected. |
 | `endpoint-independent-nat` | Accepted, but changing it does not change current NAT behavior. |
 | `disable-icmp-forwarding` | Always true, with local ICMP replies. Verify the proxy by accessing a destination, rather than relying on ping alone. |
@@ -175,12 +175,10 @@ do not change your saved YAML.
 
 iPhone, iPad, and Mac no longer have IP Stack settings, and choices saved
 earlier no longer apply: the configuration's `ipv6`, `dns.ipv6`, and
-`tun.inet6-address` run as written. The tunnel captures IPv6 only when `ipv6`
-is true (the default), `tun.inet6-address` is not empty (it has a default), and
-the device has IPv6 when Clash connects. After that it follows the current
-network and pauses IPv6 capture while the network has no IPv6. If the device
-had no IPv6 when Clash connected, reconnect after moving to a network with
-IPv6.
+`tun.inet6-address` run as written. When `ipv6` is true (the
+default) and `tun.inet6-address` is not empty (it has a default), the tunnel
+follows the current network: it captures IPv6 when the network has it and pauses
+when it doesn't. No need to reconnect when you change networks.
 
 Apple TV still has its **More › IP Stack** page, with two independent groups,
 both set to Follow Configuration by default. Only Follow Configuration runs the
@@ -247,9 +245,11 @@ This applies to Clash for macOS 1.0.16 and tvOS 1.0.17 and later.
 
 Local proxy ports, `allow-lan`, listeners, and external controllers provide local
 services; configure them when needed. You can also turn on the external controller
-in the app under **More › Client Settings › External Controller** and control
+in the app under **More › Client Settings › External Controller** (on Apple TV,
+**More › External Controller**) and control
 Clash from Terminal with [clash-cli](/guide/clash-cli). Linux `routing-mark`, iptables, TPROXY
-routing, and selecting an outbound interface with `interface-name` do not apply here.
+routing, and the top-level `interface-name` do not apply here; an `interface-name`
+on a node does.
 
 Search other fields in the [complete configuration reference](/guide/config/).
 

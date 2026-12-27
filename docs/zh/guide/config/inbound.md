@@ -32,8 +32,8 @@ tun:
 
 可选 `cubic`（默认）、`reno` 与 `bbr`；写 `bbr3` 时按 `bbr` 运行。
 
-协议栈和 Rule、Global、Direct 是两回事：后者决定流量如何选路。日常按规则使用时，
-选择 Rule 即可。
+协议栈和规则、全局、直连是两回事：后者决定流量如何选路。日常按规则使用时，
+选择规则模式即可。
 
 修改隧道设置后，断开并重新连接，再访问目标服务确认效果。
 需要完整配置，可参考[配置最佳实践](/zh/guide/config/best-practice)。
@@ -79,7 +79,7 @@ macOS 的进程/UID 分流使用规则配置；`tun.include-uid` 等字段在三
 | `file-descriptor` | 由 Clash 管理，无需填写。 |
 | `gso` | 不生效，Clash 不启用 GSO 分段卸载。 |
 | `gso-max-size` | 不生效，Clash 不启用 GSO 分段卸载。 |
-| `recvmsgx` | 固定关闭，无需填写。 |
+| `recvmsgx` | 由 Clash 启动时决定，无需填写。 |
 | `sendmsgx` | 固定关闭，无需填写。 |
 
 :::
@@ -93,8 +93,8 @@ macOS 的进程/UID 分流使用规则配置；`tun.include-uid` 等字段在三
 | `strict-route` | 没有为某个地址族指定 route-address 时，影响该地址族的默认路由拆分方式。与「包括所有网络」是不同设置。 |
 | `route-address` | 指定进入隧道的目标网段。还需结合客户端路由选项、IPv6 和系统 VPN 设置。 |
 | `route-exclude-address` | 指定从隧道路由中排除的目标网段。还需结合客户端路由选项、IPv6 和系统 VPN 设置。 |
-| `route-address-set` | 配置可以读取，但不会把规则集转换为系统路由。普通 RULE-SET 分流仍可使用。 |
-| `route-exclude-address-set` | 配置可以读取，但不会把规则集转换为系统路由。普通 RULE-SET 分流仍可使用。 |
+| `route-address-set` | 填 `ipcidr` 规则集的名字，里面的网段会加进 `route-address`。其他类型的规则集不起作用。 |
+| `route-exclude-address-set` | 填 `ipcidr` 规则集的名字，里面的网段会加进 `route-exclude-address`。其他类型的规则集不起作用。 |
 | `auto-redirect` | Linux 专用设置，在 Clash 的 Apple 版本中不生效。 |
 | `iproute2-table-index` | Linux 专用设置，在 Clash 的 Apple 版本中不生效。 |
 | `iproute2-rule-index` | Linux 专用设置，在 Clash 的 Apple 版本中不生效。 |
@@ -108,9 +108,9 @@ macOS 的进程/UID 分流使用规则配置；`tun.include-uid` 等字段在三
 
 | 字段 | 使用说明 |
 | --- | --- |
-| `dns-hijack` | 由 Clash 统一设置为 0.0.0.0:53，接管进入隧道的 TCP/UDP 53 端口 DNS 请求。不解密 DoH/DoT。 |
+| `dns-hijack` | 不写时接管进入隧道的全部 53 端口 DNS 请求；写了就按你写的，系统 DNS 照样接管。不解密 DoH/DoT。 |
 | `dns-mode` | 可以写，但 Clash 始终将其置空：在 Apple 设备上，系统 DNS 由 VPN 的网络设置决定。进入隧道的 53 端口 DNS 请求仍由 `dns-hijack` 接管。 |
-| `inet6-address` | 设置隧道 IPv6 地址，不写时用默认地址；写成空就不接管 IPv6。iPhone、iPad 与 Mac 按配置运行：`ipv6` 为 true（默认）、这一项没被写空，并且连接时设备有 IPv6，隧道才接管 IPv6，之后跟着当前网络。Apple TV 还受「更多 › IP 栈」里「IPv6」一组影响，见[配置 IPv6 时要区分什么](#配置-ipv6-时要区分什么)。 |
+| `inet6-address` | 设置隧道 IPv6 地址，不写时用默认地址；写成空就不接管 IPv6。iPhone、iPad 与 Mac 按配置运行：`ipv6` 为 true（默认）、这一项没被写空时，隧道跟着当前网络，网络有 IPv6 就接管，没有就暂停。Apple TV 还受「更多 › IP 栈」里「IPv6」一组影响，见[配置 IPv6 时要区分什么](#配置-ipv6-时要区分什么)。 |
 | `udp-timeout` | UDP 会话状态超时，单位为秒；不影响 VPN 可以连接多久。 |
 | `endpoint-independent-nat` | 配置可以读取，但更改它不会改变当前 NAT 行为。 |
 | `disable-icmp-forwarding` | 固定为 true，ICMP 应答在本地生成。请用实际访问验证代理连接，不要只看 ping。 |
@@ -161,9 +161,8 @@ macOS 的进程/UID 分流使用规则配置；`tun.include-uid` 等字段在三
 
 iPhone、iPad 与 Mac 上已经没有「IP 栈」设置，以前存过的选择也不再生效，配置里的
 `ipv6`、`dns.ipv6` 与 `tun.inet6-address` 照写的运行。`ipv6` 为 true（默认）、
-`tun.inet6-address` 没被写空（有默认值），并且连接时设备有 IPv6，隧道才接管 IPv6；
-之后跟着当前网络，网络没有 IPv6 时暂停接管。连接时没有 IPv6 的，换到有 IPv6 的网络
-后要重新连接。
+`tun.inet6-address` 没被写空（有默认值）时，隧道跟着当前网络：网络有 IPv6 就接管，没有就暂停，
+换网络不用重新连接。
 
 Apple TV 仍有 **更多 › IP 栈** 页，分两组，各自独立，默认都是「跟随配置」。只有
 「跟随配置」完全按配置运行；其他选项只在运行时盖过配置，不会改配置文件。连接时改动，
@@ -173,8 +172,8 @@ Clash 会重新连接。
 | --- | --- | --- |
 | 跟随配置 | 照配置 | 照配置 |
 | 仅 IPv4 | 关 | 关 |
-| IPv4 与 IPv6、优先 IPv4 | 开 | 照配置 |
-| 优先 IPv6、仅 IPv6（谨慎使用） | 开 | 开 |
+| IPv4 & IPv6、IPv4 优先 | 开 | 照配置 |
+| IPv6 优先、仅 IPv6（谨慎选择） | 开 | 开 |
 
 「IPv6」一组决定隧道是否接管 IPv6：
 
@@ -220,9 +219,9 @@ tun:
 ## 其他入站设置
 
 本地代理端口、`allow-lan`、listeners 和外部控制器用于提供本地服务，按需设置即可。
-外部控制器也可以直接在 App 的 **更多 › 客户端设置 › 外部控制器** 中开启，配合
+外部控制器也可以直接在 App 的 **更多 › 客户端设置 › 外部控制器**（Apple TV 上是 **更多 › 外部控制器**）中开启，配合
 [clash-cli](/zh/guide/clash-cli) 在终端里操控 Clash。
-Linux 的 `routing-mark`、iptables、TPROXY 路由，以及用 `interface-name` 指定出口，在这里不适用。
+Linux 的 `routing-mark`、iptables、TPROXY 路由，以及顶层的 `interface-name`，在这里不适用；写在节点里的 `interface-name` 会生效。
 
 其他字段可在[完整配置参考](/zh/guide/config/)中搜索。
 

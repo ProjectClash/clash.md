@@ -2989,15 +2989,15 @@
       "type": "bool",
       "category": "tun",
       "ios": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       },
       "macos": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       },
       "tvos": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       }
     },
@@ -3023,15 +3023,15 @@
       "type": "[]string",
       "category": "tun",
       "ios": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       },
       "macos": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       },
       "tvos": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       }
     },
@@ -3057,15 +3057,15 @@
       "type": "[]string",
       "category": "tun",
       "ios": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       },
       "macos": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       },
       "tvos": {
-        "status": "unsupported",
+        "status": "limited",
         "note": "tun-audited"
       }
     },
