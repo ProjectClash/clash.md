@@ -119,8 +119,7 @@ Rule is the everyday pick. In Rule mode, different apps and sites can take
 different routes, so there's no single “current node” for all your traffic. In
 Direct mode the node screen is empty, and that's normal.
 
-If you switch to Global while connected and the `GLOBAL` group is set to DIRECT
-or REJECT, you'd either skip the proxy entirely or not connect to anything. So
+If you switch to Global and the `GLOBAL` group is set to DIRECT or REJECT, you'd either skip the proxy entirely or not connect to anything. So
 Clash asks first: **Switch to Global Mode?** Tap **Choose Node** to pick a node
 for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't be
 used at all, you'll see **Global Mode Unavailable** and the reason why.
@@ -150,14 +149,14 @@ Home says so, like **Wi-Fi “Home” automatically uses Direct**.
 
 Open **Proxies**, find the policy group that handles the traffic you care about,
 and tap a node (a proxy server). The node in use has a checkmark. Each node
-shows its latency on the right, or that the test failed or timed out.
+shows its latency on the right, or a red dot if the test failed.
 
 To choose which sources this profile uses and which nodes to take from each, tap
 **⋯ › Node Sources** at the top right.
 
-Once connected, tap **Test All** to see which nodes respond fastest right now.
-If you've searched, it tests only the matches. **Jump to Current Node** on a
-group header takes you straight to the node in use. Lower latency doesn't always
+Once connected, tap the lightning bolt in the toolbar (**Test All**) to see which nodes respond fastest right now.
+If you've searched, it tests only the matches. The crosshair on a
+group header (**Jump to Current Node**) takes you straight to the node in use. Lower latency doesn't always
 mean faster speeds; your route and network still have the final say.
 
 Not connected yet? Starting with version 1.0.22, you can still check which nodes
