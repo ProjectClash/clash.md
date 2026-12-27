@@ -30,7 +30,7 @@ jsonLd:
     - "@type": HowToStep
       position: 3
       name: Connect
-      text: Go back to Home and tap START. The first time, your device asks to add a VPN configuration; allow it. On Mac, the button may say Set Up or Activate the first time. Click it and follow the system prompts.
+      text: Go back to Home and tap START. The first time, your device asks to add a VPN configuration; allow it.
       url: https://clash.md/guide/#_3-connect
 ---
 
@@ -87,8 +87,7 @@ leave those alone.
 ### 3. Connect
 
 Go back to Home and tap **START**. The first time, your device asks to add a VPN
-configuration; allow it. On Mac, the button may say **Set Up** or **Activate**
-the first time. Click it and follow the system prompts.
+configuration; allow it.
 
 For everyday use, stick with **Rule** mode: what goes through a proxy and what
 goes direct is all up to your configuration.
