@@ -86,7 +86,7 @@ Tap a row's ⓘ to open its configuration page:
     from Profile URLs, and from files. Tap one to switch. If you change the built-in Lazy Rules or
     Default Rules, Clash saves your version separately, as **Lazy Rules
     (Modified)** for example, and leaves the built-in one alone. Starting with
-    1.0.22 (268), the next one you make gets a number, like **Lazy Rules
+    1.0.22, the next one you make gets a number, like **Lazy Rules
     (Modified) 2**.
   - **Custom Rules** opens this profile's rules. Tap **Edit** to delete rules or
     drag them into a new order.
@@ -185,9 +185,7 @@ with version 1.0.22, touch and hold a group to:
 - **Delete**: the group is gone right away. Deleted the wrong one? Tap **Undo**
   within 10 seconds.
 
-Versions before 1.0.22 (268) may ask before sorting or deleting.
-
-**Moving to a new iPhone, iPad, or Mac?** (1.0.22 (269) and later) Your icon libraries
+**Moving to a new iPhone, iPad, or Mac?** (1.0.22 and later) Your icon libraries
 and the icons you chose for policy groups are part of your backup. Restore with
 **All data** to get both back; **Profiles only** brings back the group icons but
 not the libraries. Older backups don't have them, so back up again after you
@@ -196,7 +194,7 @@ update.
 **Can't delete it?** Something still uses the group. Clash tells you what; change
 that first, then delete.
 
-**Can't find a hidden group?** (1.0.22 (269) and later) In **Proxies**, tap **⋯ › Show
+**Can't find a hidden group?** (1.0.22 and later) In **Proxies**, tap **⋯ › Show
 Hidden Groups**. Hidden groups appear with gray names, and you can pick nodes in
 them right away. They're put away again when you leave the page. To keep one
 showing, touch and hold it and tap **Unhide**. If you don't see this
@@ -204,7 +202,7 @@ item, your profile has no hidden groups.
 
 **Edit and Delete are gray?** If the menu says **Taken over by the override
 script**, your override script added this group. To change it, edit the script.
-You can still change its icon. (1.0.22 (268) and later)
+You can still change its icon. (1.0.22 and later)
 
 **Says it no longer follows its link?** This profile came from a URL. Once you
 change it, it stops updating from that URL so your changes aren't overwritten. To
