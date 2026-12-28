@@ -20,7 +20,7 @@ jsonLd:
     - "@type": HowToStep
       position: 3
       name: Add the subscription URL
-      text: Open Edit Source, find proxy-providers, and paste your subscription URL between the quotation marks for the matching url field.
+      text: Open Proxy Providers › Primary-VPS › Link in the configuration and paste your subscription URL.
     - "@type": HowToStep
       position: 4
       name: Save and enable
@@ -114,32 +114,33 @@ other devices on that network can connect in. See
 
 ## First use, step by step
 
-1. Download the `.yaml` file you need from the table. Don't copy pieces from a
-   browser preview.
-2. Import the file on Clash's **Profiles** page.
-3. Tap ⓘ next to the file, then choose **Edit Source**. On Mac, click **⋯** and
-   choose **Edit Source…**.
-4. Find `proxy-providers`. A single-provider file needs only `Primary-VPS`;
-   the dual-provider file also needs `Backup-VPS`. Paste your URL between the
-   quotation marks after `url`:
+::: tip Only one provider, and just want to get going?
+You don't need a template. Copy the subscription link from your provider, tap + at the top right of Clash's **Profiles** page, choose **Paste Link**, then tap the paste button next to the field. On Mac, paste it into the **Add Profile** card.
+:::
 
-   ```yaml
-   proxy-providers:
-     Primary-VPS:
-       type: http
-       url: "https://example.com/your-private-subscription"
-   ```
+To use a template from the table, follow these five steps:
 
-   Keep the quotation marks. Subscription URLs often contain `?`, `&`, or `#`,
-   and without quotes part of the URL can get cut off, so the subscription
-   won't work. Don't use the example URL above.
-5. Save, go back to the configuration list, select the file you edited, and
-   connect from **Home**.
-6. The first connection downloads nodes, rule sets, and icons, so it takes a
-   little longer than usual. If a download fails, check the status of your
-   proxy providers and rule sets instead of reconnecting over and over.
-7. Open the policy groups to make sure your nodes are there, then check DNS,
-   rule matches, and the actual exit route.
+1. Download the `.yaml` file you need from the table. Don't copy pieces
+   from a browser preview.
+2. On Clash's **Profiles** page, tap + at the top right, choose **Import File**,
+   and pick the file you downloaded, usually in the **Downloads** folder. On Mac, import it from the **Add Profile** card.
+3. Add the subscription link from your provider:
+   - iPhone and iPad: go back to **Profiles**, tap ⓘ next to the file, and scroll down. Open **Proxy Providers › Primary-VPS**, then tap **Link**, the row below **Type**. Paste the link and tap **Save**.
+   - Mac: click its row, open **Proxy Providers › Primary-VPS**, paste into **Link**, and press Return.
+
+   For the dual-provider file, open `Backup-VPS` too and add your second provider's link the same way.
+4. Go back to the list. On iPhone and iPad, a node count under the name means the
+   link works. If the file has no checkmark, tap it. Then tap **START** on **Home**. The first
+   connection downloads nodes, rule sets, and icons, so it takes a little longer
+   than usual.
+5. Open **Proxies** (on iPhone and iPad, it's on **Home**) to make sure your nodes are there, then check DNS, rule
+   matches, and the actual exit route. No nodes at all? Make sure you pasted the
+   whole link, then check the status of your proxy providers and rule sets
+   instead of reconnecting over and over.
+
+If you prefer editing the source, open **Edit Source** and paste the link between
+the quotation marks after `url`. Keep the quotation marks, or part of the link
+can get cut off.
 
 A subscription URL is usually as sensitive as a password: anyone who has it can
 use your data. Delete the whole URL before you share a screenshot, post in a
