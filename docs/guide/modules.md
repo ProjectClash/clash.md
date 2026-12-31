@@ -203,8 +203,8 @@ the Modules page shows **Install Certificate**:
 
 1. Tap **Install Certificate** and allow the download, then install **Clash
    Module Certificate** in Settings > General > VPN & Device Management.
-2. In Settings > General > About > Certificate Trust Settings, turn on **Clash
-   Module Certificate**.
+2. In Settings > General > About > Certificate Trust Settings, turn on the
+   certificate whose name starts with **Clash Module CA**.
 
 ### Install the certificate on Mac
 
