@@ -29,7 +29,7 @@ jsonLd:
 
 # Privacy Policy
 
-**Last updated: 27 December 2026**
+**Last updated: 2 January 2027**
 
 This policy explains how Clash handles information on iPhone, iPad, Mac, and
 Apple TV, with a separate section for visits to this website. Clash is an
@@ -76,11 +76,14 @@ recipients selected by us.
   they also sync to your other devices through it. **Profile Port** uses the
   username and password written in your profile, which are stored with the
   profile.
-- **Wi-Fi network name**: on iPhone and iPad, Clash reads the name and access
-  point address (BSSID) of the Wi-Fi network you are on, solely to match the
-  rules, DNS servers, and **Mode by Network** settings you have set. They stay on
-  the device and are never uploaded. When the log level is debug, they are also
-  written to the logs on your device.
+- **Wi-Fi network name**: on iPhone, iPad, and Mac, Clash reads the name and
+  access point address (BSSID) of the Wi-Fi network you are on, solely to match
+  the rules, DNS servers, and (on iPhone and iPad) **Mode by Network** settings
+  you have set. They stay on the device and are never uploaded. When the log level
+  is debug, they are also written to the logs on your device. macOS makes the
+  Wi-Fi name part of its location permission, so Clash asks for that permission
+  on Mac, only when your profile, modules, or rule providers use a Wi-Fi name or
+  BSSID. Clash does not read your location.
 - **Connection and request activity** is bounded operational information shown
   in the app. Live and recent connection data is held locally and is not
   uploaded by Clash. Clash does not record the contents of your traffic. With
