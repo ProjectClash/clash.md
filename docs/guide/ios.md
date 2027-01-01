@@ -121,7 +121,8 @@ Direct mode the node screen is empty, and that's normal.
 
 If you switch to Global and the `GLOBAL` group is set to DIRECT or REJECT, you'd either skip the proxy entirely or not connect to anything. So
 Clash asks first: **Switch to Global Mode?** Tap **Choose Node** to pick a node
-for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't be
+for `GLOBAL`, and Clash
+switches to Global right away. Or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't be
 used at all, you'll see **Global Mode Unavailable** and the reason why.
 
 ### Mode by Network {#mode-by-network}

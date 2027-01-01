@@ -29,7 +29,7 @@ rules:
   - MATCH,Proxy
 ```
 
-Replace both endpoints and credentials. Set dialer-proxy on Exit because Entry establishes the connection to Exit. A group name is also allowed, but must not lead back to the same node.
+Replace both endpoints and credentials. Set dialer-proxy on Exit because Entry establishes the connection to Exit. A group name is also allowed, but the node chosen in it must not lead back to the same node. If it does, this node can't connect until the group uses another one; other nodes aren't affected. Before 1.0.23, the whole VPN disconnected.
 
 For outer transports requiring UDP, such as QUIC, the intermediate outbound must carry the required UDP traffic. Start with an ordinary TCP chain like this example; individually working nodes are not necessarily compatible in every chain.
 

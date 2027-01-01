@@ -83,6 +83,10 @@ Open a profile to change any of its settings. Changes apply right away:
   Groups, and Route Rules. If you change the built-in Lazy Rules or Default
   Rules, Clash saves your version separately, as **Lazy Rules (Modified)** for
   example. Starting with 1.0.22 (221), the next one you make gets a number.
+  A scheme from a URL can be updated even after you change it (1.0.23 (229) and
+  later): under **Rules** below the list, Control-click it and choose **Update**. Your
+  changes stay. If you and the URL changed the same thing, Clash asks first;
+  **Update Anyway** replaces your changes with what the URL has.
 - At the bottom are **Edit Source…**, **Check Configuration**, **Save as Rule
   Scheme…**, **Duplicate**, and **Export…**. If a configuration is too large to
   edit, **Edit Source…** becomes **View Source…**: you can read it, but not
@@ -122,7 +126,8 @@ Direct mode the node screen is empty, and that's normal.
 
 If you switch to Global and the `GLOBAL` group is set to DIRECT or REJECT, you'd either skip the proxy entirely or not connect to anything. So
 Clash asks first: **Switch to Global Mode?** Choose **Choose Node** to pick a
-node for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't
+node for `GLOBAL`, and Clash
+switches to Global right away. Or choose **Switch Anyway** or **Cancel**. If `GLOBAL` can't
 be used at all, you'll see **Global Mode Unavailable** and the reason why.
 
 ## Choose a route
@@ -143,6 +148,11 @@ speeds.
 When a test fails, the node card shows a short word such as **Timed out** or
 **Refused**. Click ⓘ to open **Node Details** and see exactly why, like an MTU
 out of range.
+
+**Can't find a node?** If your configuration has policy groups, only the nodes in
+them are listed here (1.0.23 (229) and later). To see one that isn't in any
+group, such as a “data left” notice your provider wrote as a node, switch to
+Global and look in `GLOBAL`.
 
 ## Manage policy groups {#policy-groups}
 
@@ -225,6 +235,9 @@ mode. The External IP page lists each exit address, the routes that use it, and
 the node each route ends up on, plus the region and ISP. Next time you open it,
 it only looks up nodes it hasn't checked yet; to recheck them all, click Refresh
 or press ⌘R.
+
+Don't want Clash to look up your IP address by itself? Remove the card in
+**Customize Home** (1.0.23 (229) and later).
 
 ## What happens to existing connections?
 

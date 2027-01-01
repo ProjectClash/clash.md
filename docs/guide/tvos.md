@@ -118,7 +118,8 @@ bottom of the screen also shows **Currently in force**.
 If you choose Global while connected and the `GLOBAL` group is set to DIRECT or
 REJECT, you'd either skip the proxy entirely or not connect to anything. So
 Clash asks first: **Switch to Global Mode?** Choose **Choose Node** to pick a
-node for `GLOBAL`, or choose **Switch Anyway** or **Cancel**. If `GLOBAL` has
+node for `GLOBAL`, and Clash
+switches to Global right away. Or choose **Switch Anyway** or **Cancel**. If `GLOBAL` has
 no node or policy group to choose, Clash keeps your current mode and tells you
 why.
 
