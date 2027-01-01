@@ -115,6 +115,14 @@ Clash makes network connections to provide features you configure or start:
   run, scripts in modules you turn on can make network requests of their own,
   with destinations and content decided by the module's author. Add modules
   only from sources you trust.
+- **Agent (iPhone, iPad, and Mac).** An agent is an AI tool of your own. None can
+  connect this way until you copy the message from the **Agent** card and give it
+  to one. An agent you connect can read your profiles, modules, settings, and logs as
+  they are, including the servers and passwords in them, and can change your
+  profiles, modules, and settings. It may send what it reads to the AI service it
+  uses. You choose the agent and its service. Clash itself sends nothing to any AI
+  service. Turning off **Agent** in the card ends its access to your profiles,
+  modules, and settings.
 
 ## Connections Clash makes on its own {#automatic-connections}
 
