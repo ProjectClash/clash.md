@@ -1,12 +1,12 @@
 ---
 title: clash-cli 命令行工具
-description: Clash Mac 版内置 clash-cli。在终端里查看状态、切换节点、查看连接、检查规则走向，还能从 Mac 操控 iPhone、iPad 与 Apple TV 上的 Clash，或交给 AI 助手代劳。
+description: Clash Mac 版内置 clash-cli。在终端里查看状态、切换节点、查看连接、检查规则走向，还能从 Mac 操控 iPhone、iPad 与 Apple TV 上的 Clash，或交给智能体代劳。
 keywords:
   - clash-cli
   - Clash命令行
   - Clash终端
   - Clash外部控制器
-  - Clash AI助手
+  - Clash AI 智能体
 jsonLd:
   "@context": https://schema.org
   "@type": HowTo
@@ -32,7 +32,7 @@ jsonLd:
 
 不开窗口，在终端里就能把 Clash 安排明白：看状态、换节点、查连接，看一个网址会走
 哪条规则。坐在 Mac 前，还能遥控家里 iPhone、iPad 和 Apple TV 上的 Clash；懒得
-动手，就交给脚本或 AI 助手。
+动手，就交给脚本或智能体。
 
 clash-cli 就装在 Clash Mac 版里，跟着 App 一起更新，不用另外下载。
 
@@ -103,12 +103,13 @@ clash-cli 就装在 Clash Mac 版里，跟着 App 一起更新，不用另外下
 | 命令 | 说明 |
 | --- | --- |
 | `clash-cli test <节点> [测试网址] [超时毫秒]` | 测一个节点的延迟 |
+| `clash-cli speed <节点\|策略组\|DIRECT>` | 测一个节点的下载速度，最多用 5 MB 流量。1.0.23 起支持 |
 | `clash-cli grouptest <策略组> [测试网址] [超时毫秒]` | 逐个测这个策略组里每个成员的延迟 |
 | `clash-cli group test <策略组> [测试网址] [超时毫秒]` | 按策略组自己的方式测速 |
 | `clash-cli provider test <代理集合>` | 对一个代理集合做一次健康检查 |
 
 测试网址默认是 `https://www.gstatic.com/generate_204`，超时默认 5000 毫秒。
-`test` 和 `grouptest` 只测速，不动你的任何选择；`group test` 会先取消自动测速组
+`test`、`speed` 和 `grouptest` 只测速，不动你的任何选择；`group test` 会先取消自动测速组
 （URLTest、Fallback）的固定选择，只想看看延迟就用 `grouptest`。
 
 ### 连接 {#connections}
@@ -189,10 +190,33 @@ clash-cli 会告诉你命中哪条规则、会走哪个策略组和节点。只�
 | --- | --- |
 | `clash-cli forget <地址:端口>` | 忘记这台设备的证书指纹，也可以直接写设备的 `https://` 地址。下次连接时会重新请你确认。这条命令不会连接任何设备 |
 
+### 配置、模块与设置 {#app}
+
+Mac 测试版 1.0.23 (229) 起能用，可以对这台 Mac 和局域网里别的 Mac 用；iPhone 和 iPad 现在不行。
+要先在“智能体”里连上，步骤见
+[智能体](/zh/guide/ai-agent#connect)。
+
+| 命令 | 说明 |
+| --- | --- |
+| `clash-cli pair` | 连上一台设备。不用自己写：在它首页点开“智能体”卡片，点 **复制**，整段粘贴给智能体 |
+| `clash-cli devices` | 列出接过的设备 |
+| `clash-cli unpair <名字>` | 忘掉一台接过的设备 |
+| `clash-cli app tools` | 列出能做哪些事 |
+| `clash-cli app help <工具>` | 查看一个工具怎么用 |
+| `clash-cli app call <工具> [动作] [参数=值 …]` | 用一个工具，结果是一行 JSON |
+| `clash-cli check - < <配置文件>` | 检查一份配置，不保存 |
+| `clash-cli mcp` | 给支持 MCP 的智能体用，不用自己运行 |
+
+这些要那台 Mac 上的 Clash 开着。没开时，你在终端里敲的会等
+45 秒，打开就接着做；脚本和智能体最多等 10 秒，等不到就以退出码 7 结束，什么都没改。
+
+VPN 连着时，查状态、切节点、换出站模式、断开连接和清空 DNS 缓存不用打开 Clash。
+
 ### 不在 clash-cli 里做的事 {#not-provided}
 
-切换、更新和检查配置，请到 Clash App 里做。`clash-cli reload` 和
-`clash-cli check` 只会提示你去 App 里操作。
+没有 `clash-cli reload`。从 1.0.23 (229) 起，换一份配置可以用
+`clash-cli app call clash_switch configuration id=<配置的 id>`，id 用
+`clash-cli app call clash_list configurations` 查；或者到 Clash App 里换。
 
 ### 通用选项 {#options}
 
@@ -204,20 +228,22 @@ clash-cli 会告诉你命中哪条规则、会走哪个策略组和节点。只�
 | `--secret <密钥>` | `CLASH_SECRET` | 外部控制器页上的密钥 |
 | `--secret-stdin` | — | 从标准输入读取密钥，避免密钥留在终端历史里 |
 | `--fingerprint <指纹>` | `CLASH_FINGERPRINT` | 其他设备的证书指纹；用它连上一次后就会记住，之后不用再带。不写时，第一次连接会请你确认并记住 |
+| `--device <名字>` | — | 对哪台接过的设备做；不写就是这台 Mac。自带地址、密钥和指纹，不能和上面几项一起用。1.0.23 起支持 |
 | `--json` | — | 以 JSON 输出结果，方便脚本读取 |
 | `--timeout <时长>` | `CLASH_TIMEOUT` | 每次请求的超时，默认 8 秒，可写 `8`、`8s` 或 `500ms` |
 | `-h`, `--help` | — | 显示帮助 |
 
-## 交给 AI 助手与脚本 {#ai}
+## 交给智能体与脚本 {#ai}
 
-运行 `clash-cli skill`，拿到一份现成的技能说明。交给你的 AI 助手装上，就能直接用
-大白话让它看状态、换节点或排查规则：
+运行 `clash-cli skill`，拿到一份现成的技能说明。交给智能体装上，就能直接用
+大白话让它看状态、换节点或排查规则。想让它也能改配置、写模块，见
+[智能体](/zh/guide/ai-agent)。
 
 ```sh
 clash-cli skill > SKILL.md
 ```
 
-在 iPhone 和 iPad 上选了“本机”，同一台设备上的 AI 助手也能通过外部控制器操控 Clash。
+在 iPhone 和 iPad 上选了“本机”，同一台设备上的智能体也能通过外部控制器操控 Clash。
 
 写脚本时，在命令后加 `--json`。每条命令都输出一行 JSON：成功时 `ok` 为 `true`
 并带上 `data`，失败时为 `false` 并带上 `error`；持续输出的命令每行一条。也可以看
@@ -226,12 +252,14 @@ clash-cli skill > SKILL.md
 | 退出码 | 含义 |
 | --- | --- |
 | 0 | 成功 |
-| 1 | Clash 返回了错误 |
+| 1 | Clash 返回了错误，或配置没通过检查 |
 | 2 | 命令或参数写法有误 |
 | 3 | 连不上设备 |
 | 4 | 密钥不对，或已经换了新密钥 |
 | 5 | 连到的不是 Clash，或这条命令不在 clash-cli 中提供 |
 | 6 | 证书指纹不一致，或还没有确认 |
+| 7 | 那台设备上没打开 Clash，什么都没改（1.0.23 起） |
+| 8 | 连接中途断了，不知道改成没有，先重新读一遍（1.0.23 起） |
 
 在脚本里运行 `traffic`、`logs` 这类持续输出的命令，不写秒数默认读 3 秒就结束。
 脚本连接其他设备时，clash-cli 不会弹出确认。请用外部控制器页复制的终端命令（已带

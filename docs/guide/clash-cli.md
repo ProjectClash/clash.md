@@ -1,12 +1,12 @@
 ---
 title: clash-cli command-line tool
-description: clash-cli comes built into Clash for Mac. Check status, switch nodes, inspect connections, and see which rule a site will use from Terminal — control Clash on your iPhone, iPad, and Apple TV from your Mac, or let an AI assistant do it for you.
+description: clash-cli comes built into Clash for Mac. Check status, switch nodes, inspect connections, and see which rule a site will use from Terminal — control Clash on your iPhone, iPad, and Apple TV from your Mac, or let an agent do it for you.
 keywords:
   - clash-cli
   - Clash command line
   - Clash Terminal
   - Clash External Controller
-  - Clash AI assistant
+  - Clash AI agent
 jsonLd:
   "@context": https://schema.org
   "@type": HowTo
@@ -33,7 +33,7 @@ jsonLd:
 Drive Clash without leaving Terminal: check status, switch nodes (proxy
 servers), inspect connections, and see which rule a site will use. From your
 Mac, you can also control Clash on the iPhone, iPad, and Apple TV around your
-home, or hand the whole job to a script or an AI assistant.
+home, or hand the whole job to a script or an agent.
 
 clash-cli comes built into Clash for Mac and updates with the app. Nothing
 else to download.
@@ -115,12 +115,13 @@ quotes around names with spaces, for example
 | Command | What it does |
 | --- | --- |
 | `clash-cli test <node> [test URL] [timeout ms]` | Test one node's latency |
+| `clash-cli speed <node\|group\|DIRECT>` | Measure how fast one node downloads, using up to 5 MB of data (1.0.23 and later) |
 | `clash-cli grouptest <group> [test URL] [timeout ms]` | Test each member of a policy group in turn |
 | `clash-cli group test <group> [test URL] [timeout ms]` | Test the group the way it tests itself (see the note below) |
 | `clash-cli provider test <proxy provider>` | Run one health check on a proxy provider |
 
 The test URL defaults to `https://www.gstatic.com/generate_204` and the timeout
-to 5000 ms. `test` and `grouptest` only measure; they never touch a selection.
+to 5000 ms. `test`, `speed`, and `grouptest` only measure; they never touch a selection.
 `group test` first clears the fixed choice of auto-test groups (URLTest and
 Fallback), so if you just want to see latency, use `grouptest`.
 
@@ -206,10 +207,35 @@ so does anything with `-f`.
 | --- | --- |
 | `clash-cli forget <address:port>` | Forget a device's certificate fingerprint; the device's `https://` address works too. The next connection asks you to confirm again. This command does not connect to any device |
 
+### Profiles, modules, and settings {#app}
+
+Available in the Mac beta, 1.0.23 (229) or later, for this Mac and other Macs on your
+local network; not for iPhone or iPad for now. Connect the Mac in Agent first; see
+[Agent](/guide/ai-agent#connect).
+
+| Command | What it does |
+| --- | --- |
+| `clash-cli pair` | Connect a device. You don't write this yourself: on its Home, open the Agent card, choose **Copy**, and paste the whole message to your agent |
+| `clash-cli devices` | List the connected devices |
+| `clash-cli unpair <name>` | Forget a connected device |
+| `clash-cli app tools` | List what can be done |
+| `clash-cli app help <tool>` | Show how to use one tool |
+| `clash-cli app call <tool> [action] [parameter=value …]` | Use a tool; the result is one line of JSON |
+| `clash-cli check - < <profile>` | Check a profile without saving it |
+| `clash-cli mcp` | For agents that support MCP; you don't run it yourself |
+
+Clash has to be open on that Mac for these. If it isn't, a command you type in Terminal waits 45 seconds and carries on once
+you open it. Scripts and agents wait 10 seconds at most, then get exit code 7,
+and nothing has been changed.
+
+With the VPN connected, checking the status, switching nodes or the outbound
+mode, closing connections, and clearing the DNS cache work without opening Clash.
+
 ### Not in clash-cli {#not-provided}
 
-Switching, updating, and checking configurations happen in the Clash app.
-`clash-cli reload` and `clash-cli check` just point you there.
+There is no `clash-cli reload`. To switch profiles in 1.0.23 (229) or later, use
+`clash-cli app call clash_switch configuration id=<profile id>`, with the ID that
+`clash-cli app call clash_list configurations` shows, or switch in the Clash app.
 
 ### Common options {#options}
 
@@ -222,21 +248,23 @@ stop typing it.
 | `--secret <secret>` | `CLASH_SECRET` | The secret from the External Controller page |
 | `--secret-stdin` | — | Read the secret from standard input so it stays out of your shell history |
 | `--fingerprint <fingerprint>` | `CLASH_FINGERPRINT` | The other device's certificate fingerprint. After one successful connection it's remembered, so you can leave this out. If you leave it out the first time, clash-cli asks you to confirm the fingerprint, then remembers it |
+| `--device <name>` | — | Which connected device to use; this Mac when omitted. It carries the address, secret, and fingerprint, so it can't be combined with the options above. 1.0.23 or later |
 | `--json` | — | Output results as JSON for scripts |
 | `--timeout <duration>` | `CLASH_TIMEOUT` | Timeout for each request, 8 seconds by default; write `8`, `8s`, or `500ms` |
 | `-h`, `--help` | — | Show help |
 
-## AI assistants and scripts {#ai}
+## Agents and scripts {#ai}
 
-Run `clash-cli skill` to get a ready-made skill file. Hand it to your AI
-assistant to install, and you can just ask, in plain words, to check status,
-switch nodes, or look into a rule:
+Run `clash-cli skill` to get a ready-made skill file. Hand it to your
+agent to install, and you can just ask, in plain words, to check status,
+switch nodes, or look into a rule. To let it change profiles and write modules
+too, see [Agent](/guide/ai-agent).
 
 ```sh
 clash-cli skill > SKILL.md
 ```
 
-On iPhone and iPad, choosing This Device also lets an AI assistant on the same
+On iPhone and iPad, choosing This Device also lets an agent on the same
 device control Clash through the External Controller.
 
 For scripts, add `--json`. Every command prints one line of JSON: `ok` is
@@ -246,12 +274,14 @@ commands print one such line per update. Or check the exit code:
 | Exit code | Meaning |
 | --- | --- |
 | 0 | Success |
-| 1 | Clash returned an error |
+| 1 | Clash returned an error, or a profile did not pass the check |
 | 2 | The command or its arguments are written incorrectly |
 | 3 | Could not reach the device |
 | 4 | Wrong secret, or the secret has been changed |
 | 5 | Something other than Clash answered at that address, or clash-cli doesn't offer that command |
 | 6 | The certificate fingerprint does not match or has not been confirmed |
+| 7 | Clash isn't open on that device; nothing was changed (1.0.23 or later) |
+| 8 | The connection dropped partway, so it's unclear whether the change was made; read it again first (1.0.23 or later) |
 
 In a script, streaming commands such as `traffic` and `logs` stop after 3
 seconds unless you give a number of seconds. clash-cli doesn't ask for

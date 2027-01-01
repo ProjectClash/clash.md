@@ -1,12 +1,12 @@
 ---
 title: コマンドラインツールclash-cli
-description: clash-cliはMac版Clashに内蔵されています。ターミナルから状態の確認、ノードの切り替え、接続の確認ができ、サイトがどのルールを使うかも調べられます。MacからiPhone、iPad、Apple TVのClashを操作したり、AIアシスタントに任せたりもできます。
+description: clash-cliはMac版Clashに内蔵されています。ターミナルから状態の確認、ノードの切り替え、接続の確認ができ、サイトがどのルールを使うかも調べられます。MacからiPhone、iPad、Apple TVのClashを操作したり、エージェントに任せたりもできます。
 keywords:
   - clash-cli
   - Clash コマンドライン
   - Clash ターミナル
   - Clash 外部コントローラ
-  - Clash AIアシスタント
+  - Clash AIエージェント
 jsonLd:
   "@context": https://schema.org
   "@type": HowTo
@@ -30,7 +30,7 @@ jsonLd:
 
 # コマンドラインツールclash-cli {#clash-cli-command-line-tool}
 
-ターミナルだけでClashを操作できます。状態の確認、ノード（プロキシサーバ）の切り替え、接続の確認はもちろん、サイトがどのルールを使うかも調べられます。家にあるiPhone、iPad、Apple TVのClashをMacから操作したり、スクリプトやAIアシスタントに丸ごと任せたりもできます。
+ターミナルだけでClashを操作できます。状態の確認、ノード（プロキシサーバ）の切り替え、接続の確認はもちろん、サイトがどのルールを使うかも調べられます。家にあるiPhone、iPad、Apple TVのClashをMacから操作したり、スクリプトやエージェントに丸ごと任せたりもできます。
 
 clash-cliはMac版Clashに内蔵されていて、アプリと一緒に更新されます。ほかにダウンロードするものはありません。
 
@@ -89,11 +89,12 @@ clash-cliの全コマンドです。`<…>`は必須、`[…]`は省略できま
 | コマンド | できること |
 | --- | --- |
 | `clash-cli test <node> [test URL] [timeout ms]` | 1つのノードのレイテンシをテスト |
+| `clash-cli speed <node\|group\|DIRECT>` | ノード1つのダウンロード速度を測定。通信量は最大5MB（1.0.23以降） |
 | `clash-cli grouptest <group> [test URL] [timeout ms]` | プロキシグループのメンバーを順番にテスト |
 | `clash-cli group test <group> [test URL] [timeout ms]` | グループ自身のテストと同じ方法でテスト（下の注意を参照） |
 | `clash-cli provider test <proxy provider>` | プロキシプロバイダのヘルスチェックを1回実行 |
 
-テスト用URLのデフォルトは`https://www.gstatic.com/generate_204`、タイムアウトは5000msです。`test`と`grouptest`は測るだけで、選択には影響しません。`group test`は、自動テストのグループ（URLTestとFallback）で固定した選択を先に解除します。レイテンシを見たいだけなら`grouptest`を使ってください。
+テスト用URLのデフォルトは`https://www.gstatic.com/generate_204`、タイムアウトは5000msです。`test`、`speed`、`grouptest`は測るだけで、選択には影響しません。`group test`は、自動テストのグループ（URLTestとFallback）で固定した選択を先に解除します。レイテンシを見たいだけなら`grouptest`を使ってください。
 
 ### 接続 {#connections}
 
@@ -169,9 +170,28 @@ clash-cli rule match example.com --resolve
 | --- | --- |
 | `clash-cli forget <address:port>` | 記憶したデバイスの証明書のフィンガープリントを削除。デバイスの`https://`アドレスでも指定できます。次に接続するとき、もう一度確認を求められます。このコマンドはどのデバイスにも接続しません |
 
+### プロファイル、モジュール、設定 {#app}
+
+Macのベータ版、1.0.23（229）以降で使えます。操作できるのは、このMacと、ローカルネットワークにあるほかのMacです。iPhoneとiPadには、現在は使えません。先に「エージェント」で接続しておきます。手順は[エージェント](/ja/guide/ai-agent#connect)をご覧ください。
+
+| コマンド | できること |
+| --- | --- |
+| `clash-cli pair` | デバイスを接続する。自分で入力する必要はありません。そのデバイスのホームで「エージェント」のカードを開いて**コピー**を選び、メッセージ全体をエージェントに貼り付けます |
+| `clash-cli devices` | 接続済みのデバイスを一覧表示する |
+| `clash-cli unpair <name>` | 接続済みのデバイスの登録を消す |
+| `clash-cli app tools` | できることを一覧表示する |
+| `clash-cli app help <tool>` | ツールの使い方を表示する |
+| `clash-cli app call <tool> [action] [parameter=value …]` | ツールを使う。結果はJSON 1行です |
+| `clash-cli check - < <profile>` | プロファイルを保存せずにチェックする |
+| `clash-cli mcp` | MCP対応のエージェント用。自分で実行する必要はありません |
+
+これらを使うには、そのMacでClashが開いている必要があります。開いていないとき、ターミナルで入力したコマンドは45秒待ち、開くと続きを行います。スクリプトとエージェントが待つのは最長10秒で、開かれなければ終了コード7で終わり、何も変更されません。
+
+VPNの接続中なら、状態の確認、ノードやアウトバウンドモードの切り替え、接続の切断、DNSキャッシュの消去は、Clashを開かなくてもできます。
+
 ### clash-cliではできないこと {#not-provided}
 
-構成の切り替え、更新、チェックはClashアプリで行います。`clash-cli reload`と`clash-cli check`は、アプリでの操作を案内するだけです。
+`clash-cli reload`はありません。1.0.23（229）以降でプロファイルを切り替えるには、`clash-cli app call clash_switch configuration id=<profile id>`を使うか、Clashアプリで切り替えます。IDは`clash-cli app call clash_list configurations`で確認できます。
 
 ### 共通オプション {#options}
 
@@ -183,31 +203,34 @@ clash-cli rule match example.com --resolve
 | `--secret <secret>` | `CLASH_SECRET` | 外部コントローラのページにあるシークレット |
 | `--secret-stdin` | — | シークレットを標準入力から読み取り、シェルの履歴に残さない |
 | `--fingerprint <fingerprint>` | `CLASH_FINGERPRINT` | 接続先デバイスの証明書のフィンガープリント。一度接続に成功すると記憶されるので、以後は省略できます。初回に省略した場合は、フィンガープリントの確認を求めたうえで記憶します |
+| `--device <name>` | — | 操作する接続済みのデバイス。省略するとこのMac。アドレス、シークレット、フィンガープリントを含むため、上のオプションとは一緒に使えません。1.0.23以降 |
 | `--json` | — | スクリプト向けに結果をJSONで出力 |
 | `--timeout <duration>` | `CLASH_TIMEOUT` | リクエストごとのタイムアウト。デフォルトは8秒。`8`、`8s`、`500ms`のように書きます |
 | `-h`、`--help` | — | ヘルプを表示 |
 
-## AIアシスタントとスクリプト {#ai}
+## エージェントとスクリプト {#ai}
 
-`clash-cli skill`を実行すると、すぐに使えるスキルファイルが手に入ります。AIアシスタントに渡してインストールしてもらえば、状態の確認、ノードの切り替え、ルールの調査をふだんの言葉で頼めます。
+`clash-cli skill`を実行すると、すぐに使えるスキルファイルが手に入ります。エージェントに渡してインストールしてもらえば、状態の確認、ノードの切り替え、ルールの調査をふだんの言葉で頼めます。プロファイルの変更やモジュールの作成も任せたいときは、[エージェント](/ja/guide/ai-agent)をご覧ください。
 
 ```sh
 clash-cli skill > SKILL.md
 ```
 
-iPhoneとiPadで「このデバイス」を選ぶと、同じデバイス上のAIアシスタントも外部コントローラ経由でClashを操作できます。
+iPhoneとiPadで「このデバイス」を選ぶと、同じデバイス上のエージェントも外部コントローラ経由でClashを操作できます。
 
 スクリプトでは`--json`を付けてください。どのコマンドもJSONを1行出力します。成功すると`ok`が`true`になり`data`が付き、失敗すると`false`になり`error`が付きます。表示を続けるコマンドは、更新のたびに1行出力します。終了コードで判断することもできます。
 
 | 終了コード | 意味 |
 | --- | --- |
 | 0 | 成功 |
-| 1 | Clashがエラーを返した |
+| 1 | Clashがエラーを返した、またはプロファイルがチェックを通らなかった |
 | 2 | コマンドまたは引数の書き方が正しくない |
 | 3 | デバイスに接続できない |
 | 4 | シークレットが違う、または変更されている |
 | 5 | そのアドレスで応答したのがClashではない、またはclash-cliにないコマンド |
 | 6 | 証明書のフィンガープリントが一致しない、または未確認 |
+| 7 | そのデバイスでClashが開いていない。何も変更されていない（1.0.23以降） |
+| 8 | 途中で接続が切れ、変更できたか分からない。先に読み直す（1.0.23以降） |
 
 スクリプト内では、`traffic`や`logs`のように表示を続けるコマンドは、秒数を指定しないと3秒で終わります。スクリプトからほかのデバイスに接続するとき、clash-cliは確認を求めません。外部コントローラのページでコピーしたターミナルコマンド（フィンガープリント入り）を使うか、先にターミナルから手動で一度接続してください。
 
