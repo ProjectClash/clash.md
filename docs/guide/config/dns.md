@@ -29,6 +29,7 @@ dns:
 | `default-nameserver` | DNS service hostnames | IP-based bootstrap resolver for named DoH/DoT endpoints |
 | `nameserver` | Ordinary destinations | Default resolver list |
 | `nameserver-policy` | Matching domains | Separate DNS for intranet domains or specific sites |
+| `x-clash-ssid-nameservers` | Ordinary destination domains on a given Wi-Fi network | Use a network's own DNS while you're on it; see [Choose DNS by SSID](#choose-dns-by-ssid) |
 | `proxy-server-nameserver` | Proxy server hostnames | Prevent DNS/proxy dependency loops, especially with rule-following DNS |
 | `proxy-server-nameserver-policy` | Specific proxy hostnames | Requires nonempty `proxy-server-nameserver` |
 | `direct-nameserver` | Direct outbound destinations | Separate resolvers for direct connections |
@@ -51,6 +52,25 @@ dns:
 Merge this into your configuration: `hosts` is top-level; put `nameserver-policy` inside the existing `dns` section instead of adding a duplicate section. Replace LAN addresses with your device and resolver addresses.
 
 `enhanced-mode: fake-ip` returns mapped addresses; `redir-host` uses real answers. With `fake-ip-filter-mode: blacklist`, matching domains receive real IPs. With `whitelist`, only matching domains receive Fake IPs. Usually leave the range and TTL unchanged.
+
+## Choose DNS by SSID
+
+```yaml
+dns:
+  x-clash-ssid-nameservers:
+    Home: 192.168.1.1
+    Office:
+      - 10.0.0.53
+      - https://dns.example.com/dns-query
+```
+
+On `Home`, domains are resolved by `192.168.1.1`. When you change Wi-Fi networks, the DNS servers follow, and Clash clears its DNS cache once. Merge this into your existing `dns` section, and use your own Wi-Fi names and DNS servers.
+
+- Write the whole Wi-Fi name; it's case-sensitive, and patterns don't work here. Each name needs at least one server, or the configuration won't load.
+- Domains in `nameserver-policy` still go where it says. Everything else uses these servers instead of `nameserver` and `fallback`.
+- If you set `proxy-server-nameserver` or `direct-nameserver`, they still resolve proxy servers and direct connections. To use these servers for direct connections too, turn on `direct-nameserver-follow-policy`.
+
+Only Clash reads this field; other clients don't. For the platforms and versions it works on, see [Route by SSID](./rules#route-by-ssid).
 
 ## EasyTier overlay DNS on macOS
 

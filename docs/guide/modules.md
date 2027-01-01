@@ -91,7 +91,7 @@ wasn't added."
 
 | Content | What happens |
 | --- | --- |
-| Rules | Take effect, ahead of your configuration's own rules. If a rule names a policy group your current configuration doesn't have, it goes to the configuration's catch-all (MATCH) target or its first `select` group instead |
+| Rules | Take effect, ahead of your configuration's own rules. If a rule names a policy group your current configuration doesn't have, it goes to the configuration's catch-all (MATCH) target or its first `select` group instead. To use another group, see [Proxy Route](#proxy-route) |
 | URL, header, and body rewrites; local mappings | Take effect. On HTTPS sites, they wait for HTTPS decryption to be ready |
 | Scripts | Run when their trigger comes up; see [Scripts](#scripts) |
 | Sites to decrypt | Added to what HTTPS decryption covers; see [Which sites are decrypted](#which-sites-are-decrypted) |
@@ -153,6 +153,18 @@ Tap a module's ⓘ. From top to bottom:
 On Mac, press Return to save a new name; **Delete Module…** is at the bottom of
 the window.
 
+### Choose the policy group {#proxy-route}
+
+In the Mac beta, 1.0.23 (229) and later, you can choose which policy group a module's
+proxy rules use. This isn't on iPhone or iPad for now. In module details, click
+**Proxy Route** at the top of **Rules** and pick a group.
+
+- Until you pick one, it says **Automatic**, with the group in use in parentheses.
+- Each profile keeps its own choice, so switching profiles doesn't change it. If
+  the group you picked is gone, the automatic one is used until it's back.
+- Rules that go direct or reject aren't affected. If you don't see this row, the
+  module has no rules that need a group.
+
 ## Scripts
 
 Module scripts run as they are. Clash doesn't cap how large they are or how
@@ -174,6 +186,12 @@ when the module also has request or response scripts), so there's no separate
 screen to hunt for. To run one right now while Clash is connected: on iPhone
 and iPad, swipe left on its row or touch and hold it; on Mac, click **Run Now**
 under it. Tap a script row (**Show Script…** on Mac) to read the script.
+
+Don't want one of the scripts? Turn off the switch on its row and leave the rest
+of the module on. This is in the Mac beta, 1.0.23 (229) and later, and not on iPhone or iPad for now. Request,
+response, schedule, and network change scripts have a switch, and one you turned
+off stays off when the module updates. You can still run a scheduled script
+yourself while it's off.
 
 Script notifications are regular system notifications. Tap one to see
 its full text, which you can copy; if it carries a link, the link opens instead.
@@ -291,11 +309,15 @@ written).
 | `[Script]` | Scripts; see below | Only request and response scripts, on HTTPS sites |
 | `[MITM]` | `hostname = %APPEND% site, site`: the sites to decrypt. `*` is a wildcard, and a leading `-` excludes a site | — |
 | `[Panel]` | `name = title=Title, content=Text, script-name=Script, update-interval=seconds` | No |
-| `[Host]` | `domain = IP address`: resolves the domain to that address | No |
+| `[Host]` | `domain = IP address`: resolves the domain to that address. `ssid:Wi-Fi name = server:DNS server`: uses that DNS server while you're on that Wi-Fi network | No |
 | `[General]` | Some general settings; see [What takes effect](#what-takes-effect) | No |
 
 Write `%APPEND%` in `[MITM]`'s `hostname`. Without it, the line wipes out the
 sites from modules ahead of it instead of adding to them.
+
+To route by SSID, write `SUBNET,SSID:Wi-Fi name,policy` in `[Rule]`. `SUBNET,BSSID:…` and
+the short form with just the name work too; see
+[Route by SSID](/guide/config/rules#route-by-ssid) for the details and the platforms.
 
 ### Write a script
 

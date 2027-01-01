@@ -53,6 +53,7 @@ Loon 插件（`.plugin`、`.lpx`）可以直接导入 Clash 的[模块](/zh/guid
 
 - `[Argument]` 变成模块详情里的**设置**，可以直接改；
 - 规则、复写、脚本和 HTTPS 解密的主机名都能用，经典写法和条件写法都认；
+- `[Host]` 里的 `ssid:` 能用，支持的平台见[按 SSID 分流](/zh/guide/config/rules#route-by-ssid)；
 - `[General]` 只认一部分，比如跳过代理的地址和 DNS 服务器；
 - DNS 脚本和换证书的写法会跳过，原因见模块详情里的**已跳过**。
 

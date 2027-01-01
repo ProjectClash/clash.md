@@ -16,6 +16,7 @@ does not make every operating-system capability identical.
 | [EasyTier](./outbound/easytier) | REJECT placeholder; connections refused | Implementation included; IPv4 overlay | REJECT placeholder; connections refused |
 | `tun.stack` | No effect from 1.0.14; one network stack | No effect from 1.0.16; one network stack | No effect from 1.0.17; one network stack |
 | Process name, path, and UID routing | No reliable process identification | Supported where connection information is available | No reliable process identification |
+| [Routing by SSID](./rules#route-by-ssid) | Not supported for now | In the beta, 1.0.23 (229) and later; needs location access | Unsupported; match the router's address instead |
 | App signing or team-ID rules | Unsupported | Unsupported | Unsupported |
 | Add configuration | Profile URL, QR code, configuration file, or Use Custom Nodes | Profile URL, pasted configuration text, QR code (including from an image), configuration file, or the Add Profile flow | Profile URL, or restore configurations an iPhone, iPad, or Mac syncs through iCloud |
 | [Modules and HTTPS decryption](/guide/modules) | Supported from 1.0.13 | Supported from 1.0.15 | Unsupported; modules turned on elsewhere do not apply on Apple TV |

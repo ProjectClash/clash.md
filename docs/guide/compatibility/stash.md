@@ -51,6 +51,8 @@ of these come along:
 ## What to set up again in Clash {#recreate-stash-features-in-clash}
 
 - overrides: install them as modules, as described below;
+- groups that switch by Wi-Fi network (`ssid-policy`): rewrite them as
+  [SSID rules](/guide/config/rules#route-by-ssid);
 - on-demand behavior, sync, remote control, and app preferences: set them up
   in Clash the way you like.
 

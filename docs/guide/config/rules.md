@@ -33,6 +33,7 @@ Rules run from top to bottom, so the domain rule precedes the UDP 443 rule. Put 
 | `GEOSITE` | `category-ads-all` | Available domain dataset category |
 | `DST-PORT` / `SRC-PORT` | `443` / `10000-20000` | Destination or source ports |
 | `NETWORK` | `TCP` / `UDP` | Transport type |
+| `SUBNET` | `SSID:Home` | The Wi-Fi network you're on; see [Route by SSID](#route-by-ssid) |
 | `RULE-SET` | `Work` | Reference a [rule provider](./rule-providers) |
 | `SUB-RULE` | `(NETWORK,UDP),UDP-Traffic` | Enter [sub-rules](./sub-rules) |
 
@@ -48,6 +49,40 @@ is skipped.
 `AND` requires all conditions, `OR` any condition, and `NOT` inverts one. Put the outbound after the nested conditions, as in `AND,((NETWORK,UDP),(DST-PORT,443)),REJECT`.
 
 `SRC-IP-CIDR`, `SRC-GEOIP`, and `SRC-IP-ASN` match source addresses. `IN-NAME`, `IN-TYPE`, `IN-PORT`, and `IN-USER` match inbound metadata, whose availability depends on the actual entry point. They do not identify an app. See process-routing platform differences below.
+
+## Route by SSID
+
+To route traffic differently on a particular Wi-Fi network, use a `SUBNET` rule. Here, `example.com` connects directly on `Home` and goes through `Proxy` on every other network. Replace `Home` with your Wi-Fi name.
+
+```yaml
+rules:
+  - AND,((DOMAIN-SUFFIX,example.com),(SUBNET,SSID:Home)),DIRECT
+  - DOMAIN-SUFFIX,example.com,Proxy
+  - MATCH,DIRECT
+```
+
+| Rule | Matches when |
+| --- | --- |
+| `SUBNET,SSID:Home` | You're on the Wi-Fi network named `Home`; case-sensitive |
+| `SUBNET,SSID:Office*` | The name fits the pattern: `*` is any run of characters, `?` is one Latin letter, digit, or symbol |
+| `SUBNET,BSSID:00:11:22:33:44:55` | You're on that access point; not case-sensitive, and patterns work too |
+| `SUBNET,Home` | Short form: the name, the BSSID, or the router's IP address is exactly this |
+
+| Platform | Route by SSID |
+| --- | --- |
+| iPhone and iPad | Not supported for now; `SSID:` and `BSSID:` never match |
+| Mac | In the beta, 1.0.23 (229) and later. Allow location access when macOS asks: macOS gives the Wi-Fi name only to apps that have it. Clash doesn't read your location |
+| Apple TV | Unsupported: the system doesn't share the Wi-Fi name. You can match the router's address instead, as in `SUBNET,ROUTER:192.168.1.1`, but other networks whose router has the same address match too |
+
+- When you change Wi-Fi networks, the rules follow, for new connections only. Right after you join one, `SSID:` rules don't match until Clash has read its name.
+- `NOT,((SUBNET,SSID:Home))` means "not on `Home`". It also matches when the name can't be read, so it always matches on iPhone, iPad, and Apple TV, and on a Mac without location access.
+- Said no on your Mac? Turn on Clash in **System Settings › Privacy & Security › Location Services**. Until then, `SSID:` and `BSSID:` never match; everything else works as usual.
+- On a Mac, keep Clash open; closing its window is fine. A few seconds after you choose **Quit (Leave VPN Active)**, `SSID:` and `BSSID:` stop matching. Open Clash again and they work.
+- If the name contains a comma, write `?` in its place. Inside `AND`, `OR`, and `NOT`, do the same for parentheses.
+- If several access points share one name, use `SSID:`. The system may not tell Clash when you move between them, so `BSSID:` can lag behind.
+- Stash's `ssid-policy` and Quantumult X's `ssid=` policies have no effect here. Rewrite them as the rules above.
+
+These rules also work in [rule providers](./rule-providers), [sub-rules](./sub-rules), and [modules](/guide/modules#write-a-module). To choose DNS servers the same way, see [Choose DNS by SSID](./dns#choose-dns-by-ssid).
 
 ## Process routing
 

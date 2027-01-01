@@ -29,6 +29,7 @@ dns:
 | `default-nameserver` | DNS 服务自身的域名 | 使用带域名的 DoH/DoT 地址时提供 IP 形式的引导解析器 |
 | `nameserver` | 普通目标域名 | 默认解析器列表 |
 | `nameserver-policy` | 符合条件的指定域名 | 需要内网域名或特定网站使用另一组 DNS 时 |
+| `x-clash-ssid-nameservers` | 连着指定 Wi-Fi 时的普通目标域名 | 想在家里或公司用那里的 DNS 时，见[按 SSID 选 DNS](#choose-dns-by-ssid) |
 | `proxy-server-nameserver` | 代理服务器的域名 | 尤其在 DNS 需要走代理或遵循规则时，避免先有代理还是先有 DNS 的循环依赖 |
 | `proxy-server-nameserver-policy` | 指定代理服务器域名 | 配合非空的 `proxy-server-nameserver` 使用 |
 | `direct-nameserver` | 直连出口的域名 | 需要单独指定直连解析器时 |
@@ -51,6 +52,25 @@ dns:
 将这段合并到已有配置中：`hosts` 是顶层字段；`nameserver-policy` 放进已有的 `dns`，不要重复创建两个 `dns` 段。上述内网地址需替换为自己的设备和 DNS 地址。
 
 `enhanced-mode: fake-ip` 给应用返回映射地址；`redir-host` 使用真实解析结果。`fake-ip-filter-mode: blacklist` 时，过滤列表里的域名使用真实 IP；`whitelist` 则只有命中的域名使用 Fake IP。通常无需改动 `fake-ip-range` 和 `fake-ip-ttl`。
+
+## 按 SSID 选 DNS {#choose-dns-by-ssid}
+
+```yaml
+dns:
+  x-clash-ssid-nameservers:
+    Home: 192.168.1.1
+    Office:
+      - 10.0.0.53
+      - https://dns.example.com/dns-query
+```
+
+连着 `Home` 时，域名交给 `192.168.1.1` 解析。换了 Wi-Fi，DNS 服务器自动跟着换，DNS 缓存也会清一次。将这段合并到已有的 `dns` 中，换成你自己的 Wi-Fi 名称和 DNS 服务器。
+
+- 要写完整的 Wi-Fi 名称，区分大小写，这里不能用通配。每个名称至少写一台服务器，否则整份配置加载不了。
+- `nameserver-policy` 里写了的域名照旧；其余的域名用这里的服务器，不用 `nameserver` 和 `fallback`。
+- 填了 `proxy-server-nameserver` 或 `direct-nameserver` 时，代理服务器和直连出口的域名仍由它们解析。想让直连出口也用这里的服务器，打开 `direct-nameserver-follow-policy`。
+
+这是 Clash 自己的字段，其他客户端不认。哪个平台、哪一版起能用，见[按 SSID 分流](./rules#route-by-ssid)。
 
 ## macOS 上的 EasyTier 虚拟网络 DNS
 

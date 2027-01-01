@@ -15,6 +15,7 @@ description: 对比 Clash Core 配置在 iPhone、iPad、Mac 与 Apple TV 上的
 | [EasyTier](./outbound/easytier) | REJECT 占位，拒绝连接 | 包含实现，虚拟网络仅 IPv4 | REJECT 占位，拒绝连接 |
 | `tun.stack` | 1.0.14 起不生效，只有一种协议栈 | 1.0.16 起不生效，只有一种协议栈 | 1.0.17 起不生效，只有一种协议栈 |
 | 进程名 / 路径 / UID 分流 | 无法可靠按进程识别 | 支持，取决于连接信息 | 无法可靠按进程识别 |
+| [按 SSID 分流](./rules#route-by-ssid) | 现在不支持 | 测试版已有，1.0.23 (229) 起，要允许定位 | 不支持，可改为匹配路由器地址 |
 | App signing / team ID 规则 | 不支持 | 不支持 | 不支持 |
 | 添加配置 | 配置链接、二维码、配置文件，或“用自建节点” | 配置链接、粘贴配置内容、二维码（含图片）、配置文件，或“添加配置”向导 | 配置地址，或从 iCloud 恢复 iPhone、iPad、Mac 同步的配置 |
 | [模块与 HTTPS 解密](/zh/guide/modules) | 1.0.13 起支持 | 1.0.15 起支持 | 不支持；其他设备上开启的模块不会在 Apple TV 生效 |

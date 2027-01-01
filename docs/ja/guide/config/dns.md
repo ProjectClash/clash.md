@@ -29,6 +29,7 @@ dns:
 | `default-nameserver` | DNSサービス自体のホスト名 | DoH／DoTのアドレスをドメイン名で書くとき、IPで指定するブートストラップ用リゾルバ |
 | `nameserver` | 通常の宛先 | 既定のリゾルバのリスト |
 | `nameserver-policy` | 条件に一致するドメイン | 社内ドメインや特定のサイトだけ別のDNSを使うとき |
+| `x-clash-ssid-nameservers` | 指定したWi-Fiに接続中の、通常の宛先ドメイン | 自宅や職場でそこのDNSを使うとき。[SSIDでDNSを選ぶ](#choose-dns-by-ssid)を参照 |
 | `proxy-server-nameserver` | プロキシサーバのホスト名 | DNSとプロキシが互いを待つ循環を防ぐ。DNSもルールに従わせる場合は特に重要 |
 | `proxy-server-nameserver-policy` | 特定のプロキシのホスト名 | `proxy-server-nameserver`が空でないことが条件 |
 | `direct-nameserver` | 直接接続の宛先 | 直接接続だけ別のリゾルバを使うとき |
@@ -51,6 +52,25 @@ dns:
 この内容を既存の構成に統合します。`hosts`は最上位に置き、`nameserver-policy`は既存の`dns`セクションの中に入れます。同じセクションを重ねて作らないでください。LANのアドレスは、実際の機器とリゾルバのアドレスに置き換えます。
 
 `enhanced-mode: fake-ip`はマッピングされたアドレスを返し、`redir-host`は実際の応答を使います。`fake-ip-filter-mode: blacklist`では、一致したドメインに実IPを返します。`whitelist`では、一致したドメインだけにFake-IPを返します。範囲とTTLは、通常は変更不要です。
+
+## SSIDでDNSを選ぶ {#choose-dns-by-ssid}
+
+```yaml
+dns:
+  x-clash-ssid-nameservers:
+    Home: 192.168.1.1
+    Office:
+      - 10.0.0.53
+      - https://dns.example.com/dns-query
+```
+
+`Home`につないでいるときは、`192.168.1.1`がドメインを解決します。Wi-Fiを切り替えるとDNSサーバも自動で切り替わり、DNSキャッシュが一度消去されます。この内容を既存の`dns`セクションに統合し、Wi-Fiの名前とDNSサーバはご自身のものに置き換えてください。
+
+- Wi-Fiの名前は全体を書きます。大文字と小文字は区別され、ここではパターンを使えません。名前ごとに少なくとも1つのサーバが必要です。ないと、構成全体を読み込めません。
+- `nameserver-policy`にあるドメインは、これまでどおりその設定に従います。それ以外は、`nameserver`と`fallback`の代わりにここのサーバを使います。
+- `proxy-server-nameserver`や`direct-nameserver`を設定している場合、プロキシサーバと直接接続のドメインは引き続きそちらで解決されます。直接接続にもここのサーバを使うには、`direct-nameserver-follow-policy`をオンにします。
+
+これはClash独自の項目で、ほかのクライアントでは使えません。対応するプラットフォームとバージョンは、[SSIDで振り分ける](./rules#route-by-ssid)をご覧ください。
 
 ## macOSでのEasyTier仮想ネットワークのDNS {#easytier-overlay-dns-on-macos}
 

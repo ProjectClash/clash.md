@@ -44,6 +44,7 @@ Stashで使っているのが標準のClashまたはmihomoの構成なら：
 ## Clashで設定し直すもの {#recreate-stash-features-in-clash}
 
 - オーバーライド：下の手順で、モジュールとしてインストールします
+- Wi-Fiに応じて切り替わるグループ（`ssid-policy`）：[SSIDのルール](/ja/guide/config/rules#route-by-ssid)に書き換えます
 - オンデマンドの動作、同期、リモート操作、アプリの設定：Clashで好みに合わせて設定します
 
 ## Stashのオーバーライドを読み込むには？ {#how-do-i-import-stash-overrides}

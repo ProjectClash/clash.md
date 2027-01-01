@@ -55,6 +55,8 @@ the module link.
 - **What's skipped**: `[Proxy]` and `[Proxy Group]`, plus DNS scripts, rule
   scripts, and certificate replacements. **Skipped** in module details shows
   what was left out and why.
+- `SUBNET` rules with an SSID or BSSID work, on the platforms listed under
+  [Route by SSID](/guide/config/rules#route-by-ssid). `[SSID Setting]` is skipped.
 - Anything that needs HTTPS decryption starts working once the certificate is
   installed and trusted.
 

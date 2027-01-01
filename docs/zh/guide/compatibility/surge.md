@@ -44,6 +44,7 @@ Surge 模块（`.sgmodule`）可以直接导入 Clash 的[模块](/zh/guide/modu
 
 - **能用**：规则、重写、本地映射、脚本、HTTPS 解密的主机名（`[MITM]`）、`[Host]` 和面板。
 - **会跳过**：`[Proxy]`、`[Proxy Group]`，以及 DNS 脚本、规则脚本和换证书的写法。跳过了哪些、为什么，看模块详情里的**已跳过**。
+- 带 SSID 或 BSSID 的 `SUBNET` 规则能用，支持的平台见[按 SSID 分流](/zh/guide/config/rules#route-by-ssid)。`[SSID Setting]` 会跳过。
 - 要 HTTPS 解密的部分，装好并信任证书后才生效。
 
 iPhone、iPad 1.0.13 和 Mac 1.0.15 及以后能用模块；Apple TV 不支持。

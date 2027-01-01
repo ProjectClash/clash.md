@@ -33,6 +33,7 @@ rules:
 | `GEOSITE` | `category-ads-all` | 用意されたドメインデータのカテゴリ |
 | `DST-PORT` / `SRC-PORT` | `443` / `10000-20000` | 宛先または送信元のポート |
 | `NETWORK` | `TCP` / `UDP` | トランスポートの種類 |
+| `SUBNET` | `SSID:Home` | 接続中のWi-Fi。[SSIDで振り分ける](#route-by-ssid)を参照 |
 | `RULE-SET` | `Work` | [ルールプロバイダ](./rule-providers)を参照 |
 | `SUB-RULE` | `(NETWORK,UDP),UDP-Traffic` | [サブルール](./sub-rules)に進む |
 
@@ -45,6 +46,40 @@ rules:
 `AND`はすべての条件、`OR`はいずれかの条件に一致したときに成立し、`NOT`は条件を反転します。アウトバウンドは、`AND,((NETWORK,UDP),(DST-PORT,443)),REJECT`のように、入れ子の条件の後に書きます。
 
 `SRC-IP-CIDR`、`SRC-GEOIP`、`SRC-IP-ASN`は送信元のアドレスを照合します。`IN-NAME`、`IN-TYPE`、`IN-PORT`、`IN-USER`はインバウンドの情報を照合します。どの情報が得られるかは、実際の入口によって変わります。アプリを識別するものではありません。プロセスによる振り分けのプラットフォーム差は次のとおりです。
+
+## SSIDで振り分ける {#route-by-ssid}
+
+特定のWi-Fiにつないでいるときだけ経路を変えるには、`SUBNET`ルールを使います。次の例では、`example.com`は`Home`につないでいるときは直接接続し、ほかのネットワークでは`Proxy`を通ります。`Home`はお使いのWi-Fiの名前に置き換えてください。
+
+```yaml
+rules:
+  - AND,((DOMAIN-SUFFIX,example.com),(SUBNET,SSID:Home)),DIRECT
+  - DOMAIN-SUFFIX,example.com,Proxy
+  - MATCH,DIRECT
+```
+
+| 書き方 | 一致する条件 |
+| --- | --- |
+| `SUBNET,SSID:Home` | `Home`という名前のWi-Fiに接続中。大文字と小文字を区別 |
+| `SUBNET,SSID:Office*` | 名前がパターンに一致。`*`は任意の長さの文字列、`?`は半角の英数字か記号1文字 |
+| `SUBNET,BSSID:00:11:22:33:44:55` | このアクセスポイントに接続中。大文字と小文字は区別せず、パターンも使用可 |
+| `SUBNET,Home` | 短い書き方。名前、BSSID、ルーターのIPアドレスのどれかと完全に一致 |
+
+| プラットフォーム | SSIDでの振り分け |
+| --- | --- |
+| iPhoneとiPad | 現在は非対応。`SSID:`と`BSSID:`は一致しない |
+| Mac | ベータ版、1.0.23（229）以降で対応。位置情報の許可を求められたら許可する。macOSは、許可されたアプリにだけWi-Fiの名前を提供するため。Clashが位置情報を読み取ることはない |
+| Apple TV | 非対応。システムがWi-Fiの名前を提供しないため。代わりに`SUBNET,ROUTER:192.168.1.1`のようにルーターのアドレスで照合できるが、ルーターのアドレスが同じほかのネットワークにも一致する |
+
+- Wi-Fiを切り替えるとルールも自動で切り替わります。対象は新しい接続だけです。つないだ直後は、Clashが名前を読み取るまで`SSID:`のルールは一致しません。
+- `NOT,((SUBNET,SSID:Home))`は「`Home`につないでいない」という意味です。名前を読み取れないときも一致するため、iPhone、iPad、Apple TVと、位置情報を許可していないMacでは常に一致します。
+- Macで許可しなかった場合は、**システム設定 › プライバシーとセキュリティ › 位置情報サービス**でClashをオンにしてください。それまで`SSID:`と`BSSID:`は一致しませんが、ほかのルールは通常どおり動作します。
+- Macでは、Clashを開いたままにしてください。ウィンドウは閉じてもかまいません。**終了（VPNは有効のまま）**を選ぶと、数秒後に`SSID:`と`BSSID:`は一致しなくなります。Clashを開き直せば元に戻ります。
+- 名前にカンマが含まれる場合は、カンマの代わりに`?`を書きます。`AND`、`OR`、`NOT`の中では、かっこも同じように置き換えます。
+- 複数のアクセスポイントが同じ名前を使っている場合は、`SSID:`を使ってください。その間を移動してもシステムがClashに知らせないことがあり、`BSSID:`は前のアクセスポイントのままになることがあります。
+- Stashの`ssid-policy`とQuantumult Xの`ssid=`ポリシーは、ここでは効果がありません。上のルールに書き換えてください。
+
+これらのルールは、[ルールプロバイダ](./rule-providers)、[サブルール](./sub-rules)、[モジュール](/ja/guide/modules#write-a-module)でも使えます。DNSサーバも同じように切り替えるには、[SSIDでDNSを選ぶ](./dns#choose-dns-by-ssid)をご覧ください。
 
 ## プロセスによる振り分け {#process-routing}
 

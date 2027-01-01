@@ -44,6 +44,7 @@ head:
 ## 要在 Clash 里重新设的 {#在-clash-中重新建立的-stash-功能}
 
 - 覆写：当模块导入，见下文；
+- 跟着 Wi-Fi 切换的策略组（`ssid-policy`）：改写成[按 SSID 分流](/zh/guide/config/rules#route-by-ssid)的规则；
 - 按需连接、同步、远程控制和 App 偏好：按你的习惯在 Clash 里重新设。
 
 ## Stash 覆写怎么导入？

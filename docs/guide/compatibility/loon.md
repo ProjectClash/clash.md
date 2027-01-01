@@ -67,6 +67,8 @@ the plugin link.
 - `[Argument]` becomes **Settings** in module details, where you can change it;
 - rules, rewrites, scripts, and hostnames for HTTPS decryption all work, in both
   the classic and conditional syntax;
+- `ssid:` lines in `[Host]` work, on the platforms listed under
+  [Route by SSID](/guide/config/rules#route-by-ssid);
 - `[General]` accepts only some keys, such as addresses that skip the proxy and
   DNS servers;
 - DNS scripts and certificate replacements are skipped; **Skipped** in module
